@@ -1,0 +1,738 @@
+{
+ "title": "What if everyone could hear your thoughts",
+ "fps": 30,
+ "end_pad": 0.8,
+ "lowercase": true,
+ "scenes": [
+  {
+   "id": "hook",
+   "start_word": 0,
+   "set": "street",
+   "mood": "day",
+   "cast": [
+    {
+     "id": "boss",
+     "type": "boss",
+     "x": 175,
+     "y": 1740,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": 0.4,
+     "pose": "stand",
+     "expr": "neutral",
+     "face_check": false
+    },
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 430,
+     "y": 1760,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": 0.1,
+     "pose": "think",
+     "expr": "sly"
+    },
+    {
+     "id": "mom",
+     "type": "mom",
+     "x": 690,
+     "y": 1740,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": -0.3,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral",
+     "face_check": false
+    },
+    {
+     "id": "crush",
+     "type": "cashier",
+     "x": 920,
+     "y": 1750,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral",
+     "face_check": false
+    },
+    {
+     "id": "bub",
+     "type": "thought",
+     "x": 480,
+     "y": 1040,
+     "scale": 0.9,
+     "z": 0.99,
+     "text": "HMM...",
+     "tx": -60,
+     "ty": 230
+    }
+   ],
+   "keys": [
+    {
+     "w": 0,
+     "frame": [
+      440,
+      1200,
+      900
+     ]
+    },
+    {
+     "w": 3,
+     "frame": [
+      545,
+      1330,
+      1820
+     ]
+    },
+    {
+     "w": 7,
+     "frame": [
+      545,
+      1350,
+      1760
+     ]
+    },
+    {
+     "w": 11,
+     "frame": [
+      545,
+      1340,
+      1720
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 8,
+     "who": "boss",
+     "expr": "angry"
+    },
+    {
+     "w": 10,
+     "who": "mom",
+     "expr": "shocked"
+    },
+    {
+     "w": 12,
+     "who": "crush",
+     "expr": "shocked"
+    },
+    {
+     "w": 12,
+     "who": "you",
+     "pose": "shrug",
+     "expr": "scared"
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "start_word": 13,
+   "set": "office",
+   "mood": "golden",
+   "cast": [
+    {
+     "id": "cal",
+     "type": "calendar",
+     "x": 790,
+     "y": 1270,
+     "scale": 0.75,
+     "z": 1.0,
+     "label": "THOUGHTS",
+     "d0": 0,
+     "d1": 6000,
+     "t0": 7.2,
+     "t1": 8.6,
+     "shadow": false
+    },
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 360,
+     "y": 1760,
+     "scale": 1.05,
+     "z": 0.95,
+     "face": 0.3,
+     "pose": "think",
+     "expr": "neutral"
+    },
+    {
+     "id": "t1",
+     "type": "thought",
+     "x": -3000,
+     "y": 1000,
+     "scale": 0.7,
+     "z": 0.94,
+     "text": "LUNCH?",
+     "tx": 60,
+     "ty": 260
+    },
+    {
+     "id": "t2",
+     "type": "thought",
+     "x": -3000,
+     "y": 1150,
+     "scale": 0.6,
+     "z": 0.94,
+     "text": "UGH.",
+     "tx": 160,
+     "ty": 140
+    },
+    {
+     "id": "t3",
+     "type": "thought",
+     "x": -3000,
+     "y": 830,
+     "scale": 0.6,
+     "z": 0.94,
+     "text": "NAP?",
+     "tx": -40,
+     "ty": 380
+    },
+    {
+     "id": "boss",
+     "type": "boss",
+     "x": 1350,
+     "y": 1760,
+     "scale": 1.05,
+     "z": 0.94,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "hold",
+     "expr": "angry",
+     "hold": "sign:FIRED!"
+    }
+   ],
+   "keys": [
+    {
+     "w": 13,
+     "frame": [
+      560,
+      1250,
+      1500
+     ]
+    },
+    {
+     "w": 18,
+     "frame": [
+      780,
+      1100,
+      950
+     ]
+    },
+    {
+     "w": 23,
+     "frame": [
+      460,
+      1150,
+      1300
+     ]
+    },
+    {
+     "w": 27,
+     "frame": [
+      600,
+      1300,
+      1450
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 20,
+     "who": "t1",
+     "x": 300,
+     "dur": 0.05
+    },
+    {
+     "w": 21,
+     "who": "t2",
+     "x": 210,
+     "dur": 0.05
+    },
+    {
+     "w": 23,
+     "who": "t3",
+     "x": 420,
+     "dur": 0.05
+    },
+    {
+     "w": 23,
+     "who": "you",
+     "expr": "smug"
+    },
+    {
+     "w": 26,
+     "who": "boss",
+     "x": 820,
+     "dur": 0.6
+    },
+    {
+     "w": 28,
+     "who": "you",
+     "pose": "stand",
+     "expr": "scared"
+    }
+   ]
+  },
+  {
+   "id": "haircut",
+   "start_word": 29,
+   "set": "street",
+   "mood": "day",
+   "cast": [
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 330,
+     "y": 1740,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": 0.4,
+     "pose": "point",
+     "expr": "happy"
+    },
+    {
+     "id": "pal",
+     "type": "everyman",
+     "x": 760,
+     "y": 1740,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "hips",
+     "expr": "smug",
+     "hair": "wild_white",
+     "torso": "#c85a8a"
+    },
+    {
+     "id": "bub",
+     "type": "thought",
+     "x": -3000,
+     "y": 1010,
+     "scale": 0.75,
+     "z": 0.99,
+     "text": "WHO DID|THIS TO YOU?",
+     "tx": -110,
+     "ty": 300,
+     "color": "#c8343c"
+    }
+   ],
+   "keys": [
+    {
+     "w": 29,
+     "frame": [
+      540,
+      1300,
+      1450
+     ]
+    },
+    {
+     "w": 30,
+     "frame": [
+      760,
+      1250,
+      950
+     ]
+    },
+    {
+     "w": 31,
+     "frame": [
+      480,
+      1150,
+      1200
+     ]
+    },
+    {
+     "w": 35,
+     "frame": [
+      700,
+      1250,
+      1050
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 29,
+     "who": "you",
+     "talk": true
+    },
+    {
+     "w": 31,
+     "who": "you",
+     "talk": false
+    },
+    {
+     "w": 31,
+     "who": "bub",
+     "x": 430,
+     "dur": 0.05
+    },
+    {
+     "w": 33,
+     "who": "pal",
+     "expr": "shocked",
+     "pose": "stand"
+    },
+    {
+     "w": 36,
+     "who": "pal",
+     "expr": "sad"
+    },
+    {
+     "w": 36,
+     "who": "you",
+     "expr": "scared"
+    }
+   ]
+  },
+  {
+   "id": "nap",
+   "start_word": 38,
+   "set": "office",
+   "mood": "interior",
+   "cast": [
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 340,
+     "y": 1760,
+     "scale": 1.05,
+     "z": 0.95,
+     "face": 0.3,
+     "pose": "stand",
+     "expr": "smug"
+    },
+    {
+     "id": "bub",
+     "type": "thought",
+     "x": 420,
+     "y": 1030,
+     "scale": 0.75,
+     "z": 0.94,
+     "text": "NAP AT 2PM",
+     "tx": -60,
+     "ty": 260
+    },
+    {
+     "id": "zzz",
+     "type": "zzz",
+     "x": 650,
+     "y": 960,
+     "scale": 0.8,
+     "z": 0.94
+    },
+    {
+     "id": "boss",
+     "type": "boss",
+     "x": 800,
+     "y": 1760,
+     "scale": 1.05,
+     "z": 0.95,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral"
+    }
+   ],
+   "keys": [
+    {
+     "w": 38,
+     "frame": [
+      560,
+      1250,
+      1500
+     ]
+    },
+    {
+     "w": 41,
+     "frame": [
+      480,
+      1100,
+      1050
+     ]
+    },
+    {
+     "w": 43,
+     "frame": [
+      780,
+      1300,
+      1000
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 40,
+     "who": "boss",
+     "pose": "arms_crossed",
+     "expr": "angry"
+    }
+   ]
+  },
+  {
+   "id": "crush",
+   "start_word": 45,
+   "set": "street",
+   "mood": "sunset",
+   "cast": [
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 320,
+     "y": 1740,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": 0.4,
+     "pose": "stand",
+     "expr": "scared"
+    },
+    {
+     "id": "crush",
+     "type": "cashier",
+     "x": 790,
+     "y": 1740,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral"
+    },
+    {
+     "id": "bub",
+     "type": "thought",
+     "x": 400,
+     "y": 1010,
+     "scale": 0.75,
+     "z": 0.99,
+     "text": "hi. hi! HI.|hi...",
+     "tx": -70,
+     "ty": 290
+    },
+    {
+     "id": "cnt",
+     "type": "calendar",
+     "x": -3000,
+     "y": 1180,
+     "scale": 0.55,
+     "z": 0.99,
+     "label": "HI x",
+     "d0": 1,
+     "d1": 40,
+     "t0": 19.6,
+     "t1": 20.9,
+     "shadow": false
+    }
+   ],
+   "keys": [
+    {
+     "w": 45,
+     "frame": [
+      540,
+      1300,
+      1450
+     ]
+    },
+    {
+     "w": 47,
+     "frame": [
+      780,
+      1300,
+      1000
+     ]
+    },
+    {
+     "w": 50,
+     "frame": [
+      420,
+      1150,
+      1150
+     ]
+    },
+    {
+     "w": 52,
+     "frame": [
+      600,
+      1200,
+      1300
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 48,
+     "who": "crush",
+     "expr": "happy"
+    },
+    {
+     "w": 52,
+     "who": "cnt",
+     "x": 800,
+     "dur": 0.05
+    },
+    {
+     "w": 52,
+     "who": "crush",
+     "expr": "laughing"
+    },
+    {
+     "w": 53,
+     "who": "you",
+     "pose": "shrug",
+     "expr": "shocked"
+    }
+   ]
+  },
+  {
+   "id": "friend",
+   "start_word": 54,
+   "set": "kitchen",
+   "mood": "interior",
+   "cast": [
+    {
+     "id": "pal",
+     "type": "kid",
+     "x": 330,
+     "y": 1730,
+     "scale": 1.1,
+     "z": 1.0,
+     "face": 0.4,
+     "pose": "think",
+     "expr": "sly"
+    },
+    {
+     "id": "bub",
+     "type": "thought",
+     "x": 560,
+     "y": 900,
+     "scale": 1.0,
+     "z": 0.99,
+     "text": "WHAT IF|COWS COULD|FLY???",
+     "tx": -220,
+     "ty": 520,
+     "size": 72
+    },
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 820,
+     "y": 1740,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "shrug",
+     "expr": "deadpan"
+    }
+   ],
+   "keys": [
+    {
+     "w": 54,
+     "frame": [
+      560,
+      1250,
+      1600
+     ]
+    },
+    {
+     "w": 59,
+     "frame": [
+      560,
+      1050,
+      1300
+     ]
+    },
+    {
+     "w": 62,
+     "frame": [
+      680,
+      1250,
+      1150
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "start_word": 64,
+   "set": "field",
+   "mood": "dawn",
+   "cast": [
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 440,
+     "y": 1960,
+     "scale": 1.2,
+     "z": 0.9,
+     "face": 0.3,
+     "pose": "hold",
+     "expr": "happy",
+     "hold": "sign:SUBSCRIBE"
+    },
+    {
+     "id": "bub",
+     "type": "thought",
+     "x": -3000,
+     "y": 1180,
+     "scale": 0.75,
+     "z": 0.89,
+     "text": "should I|subscribe...?",
+     "tx": -120,
+     "ty": 260
+    }
+   ],
+   "keys": [
+    {
+     "w": 64,
+     "frame": [
+      560,
+      1550,
+      1450
+     ]
+    },
+    {
+     "w": 66,
+     "frame": [
+      520,
+      1500,
+      1150
+     ]
+    },
+    {
+     "w": 69,
+     "frame": [
+      560,
+      1400,
+      1250
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 69,
+     "who": "bub",
+     "x": 600,
+     "dur": 0.05
+    },
+    {
+     "w": 69,
+     "who": "you",
+     "expr": "sly"
+    },
+    {
+     "w": 72,
+     "who": "you",
+     "expr": "laughing"
+    }
+   ]
+  }
+ ]
+}

@@ -407,7 +407,7 @@ def draw_calendar(cv, x, y, s, t, mood, st):
     d0, d1 = st.get('d0', 1), st.get('d1', 11)
     u = max(0.0, min(1.0, (t - t0) / max(0.01, t1 - t0)))
     day = int(round(d0 + (d1 - d0) * u))
-    flip = ((d0 + (d1 - d0) * u) % 1.0) if 0 < u < 1 else 0
+    flip = ((d0 + (d1 - d0) * u) % 1.0) if (0 < u < 1 and abs(d1 - d0) <= 60) else 0
     cv.save(); cv.translate(x, y); cv.scale(s, s)
     page = rrect(-170, -460, 340, 440, 22)
     cv.drawPath(page, fill(g('#f8f2e2'))); cv.drawPath(page, ink(W))
@@ -1302,3 +1302,36 @@ def draw_tomb(cv, x, y, s, t, mood, st):
 DRAW.update({'phone': draw_phone_modes, 'battery': draw_battery, 'outlet': draw_outlet, 'nukebatt': draw_nukebatt,
              'powerbar': draw_powerbar, 'tomb': draw_tomb})
 SHADOW.update({'battery': 0, 'outlet': 0, 'nukebatt': 0, 'powerbar': 0, 'tomb': 240})
+
+
+# ----------------------------------------------------------------------------- thought bubble with text; dots trail toward (tx, ty) offset
+def draw_thought(cv, x, y, s, t, mood, st):
+    lines = str(st.get('text', '...')).split('|')
+    tx, ty = st.get('tx', -120), st.get('ty', 260)
+    wob = math.sin(t * 2.4 + (hash(st.get('id', '')) % 9)) * 6
+    size = st.get('size', 64)
+    from .paint import C as _C
+    font = skia.Font(_typeface(), size)
+    w = max(font.measureText(l) for l in lines) + 120
+    h = len(lines) * size * 1.15 + 90
+    cv.save(); cv.translate(x, y + wob); cv.scale(s, s)
+    for k, (fx, fr) in enumerate(((0.45, 30), (0.7, 20), (0.9, 13))):  # trail dots toward the head
+        cv.drawCircle(tx * fx, h * 0.45 + (ty - h * 0.45) * fx, fr, fill('#ffffff')); cv.drawCircle(tx * fx, h * 0.45 + (ty - h * 0.45) * fx, fr, ink(4))
+    pts = []
+    n = 14
+    for k in range(n):                                            # bumpy cloud outline
+        a = k / n * 2 * math.pi
+        r = 1.0 + (0.1 if k % 2 else 0.0)
+        pts.append((math.cos(a) * w * 0.55 * r, math.sin(a) * h * 0.62 * r))
+    cloud = path_smooth(pts)
+    cv.drawPath(path_smooth([(px + 8, py + 10) for px, py in pts]), fill('#2a2030', 0.25))
+    cv.drawPath(cloud, fill('#ffffff')); cv.drawPath(cloud, ink(W))
+    col = st.get('color', '#2a2030')
+    for i, l in enumerate(lines):
+        yy = (i - (len(lines) - 1) / 2) * size * 1.15 + size * 0.36
+        _txt(cv, l, 0, yy, size, col)
+    cv.restore()
+
+
+DRAW.update({'thought': draw_thought})
+SHADOW.update({'thought': 0})
