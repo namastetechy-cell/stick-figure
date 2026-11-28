@@ -1,0 +1,56 @@
+QA /home/user/stick-figure/videos/ravan-sita/ravan_sita_9x16.mp4: 48 FINDINGS
+SPECS h264 1080x1920 30.000 fps, 74.07 s (1.23 min); audio: aac 48000 Hz 2ch
+LOUDNESS integrated -14.0 LUFS, true peak -1.2 dBTP
+CUTS detected 13 (10.5/min); planned 0
+FLICKER frames with one-frame blips: 7
+!! flicker at 0:13.10 (f393) in tile r7c4
+!! flicker at 0:13.20 (f396) in tile r12c3, tile r12c4, tile r12c5, tile r12c6
+!! flicker at 0:13.27 (f398) in tile r12c2
+!! flicker at 0:13.50 (f405) in tile r10c2, tile r10c6
+!! flicker at 0:15.37 (f461) in tile r12c4
+!! flicker at 0:46.40 (f1392) in tile r12c4
+!! flicker at 1:09.53 (f2086) in tile r12c6
+!! frozen picture 0:00.03 (f1) -> 0:00.43 (f13) (0.4 s): every hold needs a creeping move
+!! frozen picture 0:01.70 (f51) -> 0:02.30 (f69) (0.6 s): every hold needs a creeping move
+!! frozen picture 0:04.03 (f121) -> 0:04.63 (f139) (0.6 s): every hold needs a creeping move
+!! frozen picture 0:05.90 (f177) -> 0:06.60 (f198) (0.7 s): every hold needs a creeping move
+!! frozen picture 0:08.57 (f257) -> 0:08.97 (f269) (0.4 s): every hold needs a creeping move
+!! frozen picture 0:14.87 (f446) -> 0:15.27 (f458) (0.4 s): every hold needs a creeping move
+!! frozen picture 0:20.73 (f622) -> 0:21.30 (f639) (0.6 s): every hold needs a creeping move
+!! frozen picture 0:28.03 (f841) -> 0:28.70 (f861) (0.7 s): every hold needs a creeping move
+!! frozen picture 0:31.23 (f937) -> 0:31.70 (f951) (0.5 s): every hold needs a creeping move
+!! frozen picture 0:35.77 (f1073) -> 0:36.20 (f1086) (0.4 s): every hold needs a creeping move
+!! frozen picture 0:38.00 (f1140) -> 0:38.47 (f1154) (0.5 s): every hold needs a creeping move
+!! frozen picture 0:38.73 (f1162) -> 0:39.20 (f1176) (0.5 s): every hold needs a creeping move
+!! frozen picture 0:40.43 (f1213) -> 0:40.97 (f1229) (0.5 s): every hold needs a creeping move
+!! frozen picture 0:48.57 (f1457) -> 0:49.00 (f1470) (0.4 s): every hold needs a creeping move
+!! frozen picture 1:01.37 (f1841) -> 1:01.80 (f1854) (0.4 s): every hold needs a creeping move
+!! frozen picture 1:03.40 (f1902) -> 1:03.83 (f1915) (0.4 s): every hold needs a creeping move
+!! frozen picture 1:04.33 (f1930) -> 1:05.00 (f1950) (0.7 s): every hold needs a creeping move
+!! frozen picture 1:07.33 (f2020) -> 1:07.87 (f2036) (0.5 s): every hold needs a creeping move
+!! frozen picture 1:08.10 (f2043) -> 1:08.50 (f2055) (0.4 s): every hold needs a creeping move
+!! frozen picture 1:11.17 (f2135) -> 1:11.60 (f2148) (0.4 s): every hold needs a creeping move
+!! frozen picture 1:12.43 (f2173) -> 1:12.83 (f2185) (0.4 s): every hold needs a creeping move
+!! frozen picture 1:13.60 (f2208) -> 1:14.03 (f2221) (0.4 s): every hold needs a creeping move
+MOTION mean frame diff 1.31/255; held frames (diff<0.3/255) 36%
+!! plan: 'Ravan ten heads' held 2.4 s from 0:00.00 (f0) (max 2.0 s)
+!! plan: 'Sita alone' held 2.4 s from 0:02.40 (f72) (max 2.0 s)
+!! plan: 'Ravan approaches, stops' held 2.6 s from 0:04.80 (f144) (max 2.0 s)
+!! plan: 'Ravan namaste' held 3.2 s from 0:07.40 (f222) (max 2.0 s)
+!! plan: 'pothi' held 3.0 s from 0:10.60 (f318) (max 2.0 s)
+!! plan: 'two flames' held 3.0 s from 0:13.60 (f408) (max 2.0 s)
+!! plan: 'Rambha walks' held 3.0 s from 0:16.60 (f498) (max 2.0 s)
+!! plan: 'Nalakubar learns' held 2.4 s from 0:28.80 (f864) (max 2.0 s)
+!! plan: 'curse water' held 4.4 s from 0:31.20 (f936) (max 2.0 s)
+!! plan: 'Ravan crown cracks' held 3.0 s from 0:35.60 (f1068) (max 2.0 s)
+!! plan: 'Ravan in court' held 3.0 s from 0:38.60 (f1158) (max 2.0 s)
+!! plan: 'Punjikasthala flees' held 3.1 s from 0:41.60 (f1248) (max 2.0 s)
+!! plan: 'Brahma' held 2.5 s from 0:44.70 (f1341) (max 2.0 s)
+!! plan: 'crack again' held 2.3 s from 0:48.40 (f1452) (max 2.0 s)
+!! plan: 'Ravan steps back' held 4.9 s from 0:50.70 (f1521) (max 2.0 s)
+!! plan: 'Sita tapas glow' held 7.1 s from 0:55.60 (f1668) (max 2.0 s)
+!! plan: 'Ram on shore' held 2.3 s from 1:02.70 (f1881) (max 2.0 s)
+!! plan: 'share' held 5.9 s from 1:05.00 (f1950) (max 2.0 s)
+!! plan: 'subscribe' held 3.2 s from 1:10.90 (f2127) (max 2.0 s)
+PLAN 25 beats, mean hold 2.96 s
+SHEETS 2 contact sheets in qa/ (look at every one)
