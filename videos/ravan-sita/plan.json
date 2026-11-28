@@ -1,0 +1,205 @@
+{
+ "aspect": "9:16",
+ "target_s": [
+  73.5,
+  74.5
+ ],
+ "max_hold_s": 2.0,
+ "cuts": [],
+ "planned": [
+  [
+   66,
+   78
+  ],
+  [
+   138,
+   150
+  ],
+  [
+   216,
+   228
+  ],
+  [
+   312,
+   324
+  ],
+  [
+   492,
+   504
+  ],
+  [
+   582,
+   594
+  ],
+  [
+   636,
+   648
+  ],
+  [
+   702,
+   714
+  ],
+  [
+   750,
+   762
+  ],
+  [
+   804,
+   816
+  ],
+  [
+   858,
+   870
+  ],
+  [
+   1062,
+   1074
+  ],
+  [
+   1152,
+   1164
+  ],
+  [
+   1242,
+   1254
+  ],
+  [
+   1335,
+   1347
+  ],
+  [
+   1446,
+   1458
+  ],
+  [
+   1515,
+   1527
+  ],
+  [
+   1662,
+   1674
+  ],
+  [
+   1875,
+   1887
+  ],
+  [
+   609,
+   627
+  ],
+  [
+   957,
+   975
+  ],
+  [
+   1101,
+   1119
+  ],
+  [
+   1476,
+   1494
+  ]
+ ],
+ "beats": [
+  {
+   "f": 0,
+   "subject": "Ravan ten heads"
+  },
+  {
+   "f": 72,
+   "subject": "Sita alone"
+  },
+  {
+   "f": 144,
+   "subject": "Ravan approaches, stops"
+  },
+  {
+   "f": 222,
+   "subject": "Ravan namaste"
+  },
+  {
+   "f": 318,
+   "subject": "pothi"
+  },
+  {
+   "f": 408,
+   "subject": "two flames"
+  },
+  {
+   "f": 498,
+   "subject": "Rambha walks"
+  },
+  {
+   "f": 588,
+   "subject": "Ravan blocks"
+  },
+  {
+   "f": 642,
+   "subject": "Rambha speaks"
+  },
+  {
+   "f": 708,
+   "subject": "Nalakubar"
+  },
+  {
+   "f": 756,
+   "subject": "Rambha pranam"
+  },
+  {
+   "f": 810,
+   "subject": "Ravan refuses"
+  },
+  {
+   "f": 864,
+   "subject": "Nalakubar learns"
+  },
+  {
+   "f": 936,
+   "subject": "curse water"
+  },
+  {
+   "f": 1068,
+   "subject": "Ravan crown cracks"
+  },
+  {
+   "f": 1158,
+   "subject": "Ravan in court"
+  },
+  {
+   "f": 1248,
+   "subject": "Punjikasthala flees"
+  },
+  {
+   "f": 1341,
+   "subject": "Brahma"
+  },
+  {
+   "f": 1416,
+   "subject": "Brahma curses"
+  },
+  {
+   "f": 1452,
+   "subject": "crack again"
+  },
+  {
+   "f": 1521,
+   "subject": "Ravan steps back"
+  },
+  {
+   "f": 1668,
+   "subject": "Sita tapas glow"
+  },
+  {
+   "f": 1881,
+   "subject": "Ram on shore"
+  },
+  {
+   "f": 1950,
+   "subject": "share"
+  },
+  {
+   "f": 2127,
+   "subject": "subscribe"
+  }
+ ]
+}
