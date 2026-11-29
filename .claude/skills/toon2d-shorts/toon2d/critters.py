@@ -1335,3 +1335,36 @@ def draw_thought(cv, x, y, s, t, mood, st):
 
 DRAW.update({'thought': draw_thought})
 SHADOW.update({'thought': 0})
+
+
+# ----------------------------------------------------------------------------- museum display case: back (frame + plinth) and front (glass + plaque)
+def draw_glassbox(cv, x, y, s, t, mood, st):
+    g = _g(mood)
+    cv.save(); cv.translate(x, y); cv.scale(s, s)
+    plinth = rrect(-330, -120, 660, 120, 10)
+    cv.drawPath(plinth, fill(g('#5a4a6a'))); cv.drawPath(plinth, ink(W))
+    cv.drawPath(rrect(-300, -900, 600, 780, 6), fill(g('#2a2438'), 0.35))
+    cv.restore()
+
+
+def draw_glassbox_front(cv, x, y, s, t, mood, st):
+    g = _g(mood)
+    cv.save(); cv.translate(x, y); cv.scale(s, s)
+    glass = rrect(-300, -900, 600, 780, 6)
+    cv.drawPath(glass, fill('#cfeeff', 0.14))
+    for k in range(2):
+        sh = skia.Path(); sh.moveTo(-260 + k * 110, -880); sh.lineTo(-190 + k * 110, -880); sh.lineTo(-20 + k * 110, -140); sh.lineTo(-90 + k * 110, -140)
+        cv.drawPath(sh, fill('#ffffff', 0.16))
+    frame = skia.Path(); frame.addRect(skia.Rect.MakeLTRB(-310, -910, 310, -110)); frame.addRect(skia.Rect.MakeLTRB(-290, -890, 290, -130))
+    frame.setFillType(skia.PathFillType.kEvenOdd)
+    cv.drawPath(frame, fill(g('#c8a040'))); cv.drawPath(frame, ink(5))
+    lines = str(st.get('text', 'HUMAN|EARLY 21ST CENTURY|DO NOT FEED')).split('|')
+    pl = rrect(-280, -90, 560, 70 + 46 * len(lines), 12)
+    cv.drawPath(pl, fill(g('#e8d8a8'))); cv.drawPath(pl, ink(5))
+    for i, l in enumerate(lines):
+        _txt(cv, l, 0, -38 + i * 46, 38 if i else 44, '#3a2a20')
+    cv.restore()
+
+
+DRAW.update({'glassbox': draw_glassbox, 'glassbox_front': draw_glassbox_front})
+SHADOW.update({'glassbox': 340, 'glassbox_front': 0})

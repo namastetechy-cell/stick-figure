@@ -1,0 +1,1110 @@
+{
+ "title": "What if you woke up in the year 3026",
+ "fps": 30,
+ "end_pad": 0.8,
+ "lowercase": true,
+ "scenes": [
+  {
+   "id": "wake",
+   "start_word": 0,
+   "set": "kitchen",
+   "mood": "dawn",
+   "cast": [
+    {
+     "id": "cal",
+     "type": "calendar",
+     "x": 820,
+     "y": 1150,
+     "scale": 0.7,
+     "z": 1.02,
+     "label": "YEAR",
+     "d0": 2026,
+     "d1": 3026,
+     "t0": 1.1,
+     "t1": 2.8,
+     "shadow": false
+    },
+    {
+     "id": "bedb",
+     "type": "bed_back",
+     "x": 470,
+     "y": 1760,
+     "scale": 1.0,
+     "z": 1.02
+    },
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 430,
+     "y": 1640,
+     "scale": 1.0,
+     "z": 1.01,
+     "face": 0.3,
+     "pose": "sit",
+     "expr": "asleep",
+     "shadow": false
+    },
+    {
+     "id": "bedf",
+     "type": "bed_front",
+     "x": 470,
+     "y": 1760,
+     "scale": 1.0,
+     "z": 1.0
+    }
+   ],
+   "keys": [
+    {
+     "w": 0,
+     "frame": "you:face"
+    },
+    {
+     "w": 3,
+     "frame": [
+      560,
+      1300,
+      1450
+     ]
+    },
+    {
+     "w": 6,
+     "frame": [
+      820,
+      1000,
+      900
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 3,
+     "who": "you",
+     "expr": "shocked",
+     "pose": "shrug"
+    },
+    {
+     "w": 8,
+     "who": "you",
+     "expr": "scared"
+    }
+   ]
+  },
+  {
+   "id": "future",
+   "start_word": 9,
+   "set": "street",
+   "mood": "dream",
+   "bloom": 0.7,
+   "cast": [
+    {
+     "id": "ufo1",
+     "type": "ufo",
+     "x": 260,
+     "y": 520,
+     "scale": 0.35,
+     "z": 1.0
+    },
+    {
+     "id": "ufo2",
+     "type": "ufo",
+     "x": 840,
+     "y": 380,
+     "scale": 0.28,
+     "z": 1.0,
+     "dir": -1
+    },
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 320,
+     "y": 1740,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": 0.4,
+     "pose": "stand",
+     "expr": "scared"
+    },
+    {
+     "id": "phone",
+     "type": "phone",
+     "x": 560,
+     "y": 1650,
+     "scale": 0.2,
+     "z": 0.98,
+     "expr": "dark",
+     "shadow": false
+    },
+    {
+     "id": "bot",
+     "type": "alien",
+     "x": 1350,
+     "y": 1740,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral",
+     "skin": "#c8d0dc",
+     "torso": "#4a5a7a"
+    },
+    {
+     "id": "bub",
+     "type": "thought",
+     "x": -3000,
+     "y": 1050,
+     "scale": 0.7,
+     "z": 0.99,
+     "text": "ZRRT KLOO?",
+     "tx": 80,
+     "ty": 280
+    }
+   ],
+   "keys": [
+    {
+     "w": 9,
+     "frame": [
+      450,
+      1350,
+      1000
+     ]
+    },
+    {
+     "w": 13,
+     "frame": [
+      540,
+      1300,
+      1500
+     ]
+    },
+    {
+     "w": 17,
+     "frame": [
+      700,
+      1150,
+      1200
+     ]
+    },
+    {
+     "w": 22,
+     "frame": "you:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 13,
+     "who": "phone",
+     "x": -3000,
+     "dur": 0.05
+    },
+    {
+     "w": 13,
+     "who": "you",
+     "pose": "hold",
+     "hold": "sign:$20",
+     "expr": "smug"
+    },
+    {
+     "w": 13,
+     "who": "bot",
+     "x": 780,
+     "dur": 0.7
+    },
+    {
+     "w": 15,
+     "who": "bot",
+     "expr": "laughing",
+     "pose": "shrug"
+    },
+    {
+     "w": 16,
+     "who": "you",
+     "expr": "sad"
+    },
+    {
+     "w": 18,
+     "who": "bub",
+     "x": 720,
+     "dur": 0.05
+    },
+    {
+     "w": 18,
+     "who": "bot",
+     "pose": "point",
+     "expr": "happy",
+     "talk": true
+    },
+    {
+     "w": 18,
+     "who": "you",
+     "hold": null,
+     "pose": "shrug",
+     "expr": "shocked"
+    },
+    {
+     "w": 22,
+     "who": "bot",
+     "talk": false
+    },
+    {
+     "w": 22,
+     "who": "you",
+     "expr": "scared"
+    }
+   ]
+  },
+  {
+   "id": "oldeng",
+   "start_word": 27,
+   "set": "castle_hall",
+   "mood": "interior",
+   "cast": [
+    {
+     "id": "king",
+     "type": "king",
+     "x": 380,
+     "y": 1700,
+     "scale": 1.1,
+     "z": 1.0,
+     "face": 0.4,
+     "pose": "point",
+     "expr": "happy"
+    },
+    {
+     "id": "bub",
+     "type": "thought",
+     "x": -3000,
+     "y": 1000,
+     "scale": 0.75,
+     "z": 0.99,
+     "text": "HW\u00c6T! WE|GARDENA...",
+     "tx": -60,
+     "ty": 300
+    },
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 1400,
+     "y": 1720,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral"
+    }
+   ],
+   "keys": [
+    {
+     "w": 27,
+     "frame": [
+      540,
+      1250,
+      1600
+     ]
+    },
+    {
+     "w": 31,
+     "frame": [
+      400,
+      1250,
+      1100
+     ]
+    },
+    {
+     "w": 35,
+     "frame": [
+      440,
+      1100,
+      1000
+     ]
+    },
+    {
+     "w": 39,
+     "frame": [
+      600,
+      1300,
+      1450
+     ]
+    },
+    {
+     "w": 44,
+     "frame": [
+      780,
+      1250,
+      1000
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 31,
+     "who": "king",
+     "talk": true
+    },
+    {
+     "w": 35,
+     "who": "bub",
+     "x": 440,
+     "dur": 0.05
+    },
+    {
+     "w": 39,
+     "who": "you",
+     "x": 790,
+     "dur": 0.6
+    },
+    {
+     "w": 42,
+     "who": "you",
+     "pose": "think",
+     "expr": "shocked"
+    },
+    {
+     "w": 45,
+     "who": "you",
+     "pose": "shrug",
+     "expr": "deadpan"
+    },
+    {
+     "w": 45,
+     "who": "king",
+     "talk": false,
+     "expr": "angry"
+    }
+   ]
+  },
+  {
+   "id": "hello",
+   "start_word": 48,
+   "set": "street",
+   "mood": "dream",
+   "bloom": 0.7,
+   "cast": [
+    {
+     "id": "ufo1",
+     "type": "ufo",
+     "x": 700,
+     "y": 450,
+     "scale": 0.35,
+     "z": 1.0
+    },
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 320,
+     "y": 1740,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": 0.4,
+     "pose": "wave",
+     "expr": "happy"
+    },
+    {
+     "id": "b1",
+     "type": "thought",
+     "x": -3000,
+     "y": 1040,
+     "scale": 0.7,
+     "z": 0.99,
+     "text": "HELLO!",
+     "tx": -60,
+     "ty": 280
+    },
+    {
+     "id": "bot",
+     "type": "alien",
+     "x": 780,
+     "y": 1740,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral",
+     "skin": "#c8d0dc",
+     "torso": "#4a5a7a"
+    },
+    {
+     "id": "b2",
+     "type": "thought",
+     "x": -3000,
+     "y": 1000,
+     "scale": 0.7,
+     "z": 0.99,
+     "text": "...GLRRB?",
+     "tx": 60,
+     "ty": 300
+    }
+   ],
+   "keys": [
+    {
+     "w": 48,
+     "frame": [
+      540,
+      1300,
+      1500
+     ]
+    },
+    {
+     "w": 51,
+     "frame": [
+      380,
+      1150,
+      1050
+     ]
+    },
+    {
+     "w": 54,
+     "frame": [
+      700,
+      1150,
+      1050
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 51,
+     "who": "b1",
+     "x": 380,
+     "dur": 0.05
+    },
+    {
+     "w": 51,
+     "who": "you",
+     "talk": true
+    },
+    {
+     "w": 53,
+     "who": "you",
+     "talk": false
+    },
+    {
+     "w": 53,
+     "who": "bot",
+     "expr": "shocked"
+    },
+    {
+     "w": 55,
+     "who": "b2",
+     "x": 720,
+     "dur": 0.05
+    },
+    {
+     "w": 55,
+     "who": "bot",
+     "pose": "shrug",
+     "expr": "deadpan"
+    }
+   ]
+  },
+  {
+   "id": "cloud",
+   "start_word": 57,
+   "set": "office",
+   "mood": "night",
+   "cast": [
+    {
+     "id": "lap",
+     "type": "laptop",
+     "x": 540,
+     "y": 1800,
+     "scale": 1.3,
+     "z": 0.96
+    },
+    {
+     "id": "c1",
+     "type": "thought",
+     "x": -3000,
+     "y": 1150,
+     "scale": 0.8,
+     "z": 0.95,
+     "text": "PHOTOS",
+     "tx": 120,
+     "ty": 380
+    },
+    {
+     "id": "c2",
+     "type": "thought",
+     "x": -3000,
+     "y": 980,
+     "scale": 0.8,
+     "z": 0.95,
+     "text": "CHATS",
+     "tx": -80,
+     "ty": 520
+    },
+    {
+     "id": "c3",
+     "type": "thought",
+     "x": -3000,
+     "y": 760,
+     "scale": 0.9,
+     "z": 0.95,
+     "text": "THE CLOUD",
+     "tx": 0,
+     "ty": 740
+    },
+    {
+     "id": "smk",
+     "type": "smoke",
+     "x": -3000,
+     "y": 1560,
+     "scale": 1.0,
+     "z": 0.95
+    },
+    {
+     "id": "d1",
+     "type": "dust",
+     "x": 330,
+     "y": 1250,
+     "scale": 1.2,
+     "z": 0.94,
+     "t0": 32.1
+    },
+    {
+     "id": "d2",
+     "type": "dust",
+     "x": 720,
+     "y": 1080,
+     "scale": 1.2,
+     "z": 0.94,
+     "t0": 32.1
+    },
+    {
+     "id": "d3",
+     "type": "dust",
+     "x": 540,
+     "y": 880,
+     "scale": 1.3,
+     "z": 0.94,
+     "t0": 32.1
+    }
+   ],
+   "keys": [
+    {
+     "w": 57,
+     "frame": [
+      540,
+      1450,
+      1200
+     ]
+    },
+    {
+     "w": 60,
+     "frame": [
+      540,
+      1150,
+      1500
+     ]
+    },
+    {
+     "w": 64,
+     "frame": [
+      540,
+      1050,
+      1600
+     ]
+    },
+    {
+     "w": 67,
+     "frame": [
+      540,
+      1300,
+      1400
+     ]
+    },
+    {
+     "w": 72,
+     "frame": [
+      540,
+      1550,
+      1000
+     ]
+    },
+    {
+     "w": 76,
+     "frame": [
+      540,
+      1150,
+      1500
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 61,
+     "who": "c1",
+     "x": 330,
+     "dur": 0.05
+    },
+    {
+     "w": 63,
+     "who": "c2",
+     "x": 720,
+     "dur": 0.05
+    },
+    {
+     "w": 66,
+     "who": "c3",
+     "x": 540,
+     "dur": 0.05
+    },
+    {
+     "w": 72,
+     "who": "lap",
+     "expr": "fried"
+    },
+    {
+     "w": 72,
+     "who": "smk",
+     "x": 540,
+     "dur": 0.05
+    },
+    {
+     "w": 82,
+     "who": "c1",
+     "x": -3000,
+     "dur": 0.05
+    },
+    {
+     "w": 82,
+     "who": "c2",
+     "x": -3000,
+     "dur": 0.05
+    },
+    {
+     "w": 82,
+     "who": "c3",
+     "x": -3000,
+     "dur": 0.05
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "start_word": 83,
+   "set": "street",
+   "mood": "golden",
+   "cast": [
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 320,
+     "y": 1740,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": 0.4,
+     "pose": "hold",
+     "expr": "happy",
+     "hold": "sign:$100"
+    },
+    {
+     "id": "bot",
+     "type": "alien",
+     "x": 780,
+     "y": 1740,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "hold",
+     "expr": "deadpan",
+     "skin": "#c8d0dc",
+     "torso": "#4a5a7a",
+     "hold": "sign:BANK? WHAT?"
+    }
+   ],
+   "keys": [
+    {
+     "w": 83,
+     "frame": [
+      400,
+      1250,
+      1050
+     ]
+    },
+    {
+     "w": 86,
+     "frame": [
+      740,
+      1250,
+      1050
+     ]
+    },
+    {
+     "w": 88,
+     "frame": [
+      540,
+      1300,
+      1450
+     ]
+    },
+    {
+     "w": 90,
+     "frame": [
+      740,
+      1200,
+      1050
+     ]
+    },
+    {
+     "w": 93,
+     "frame": "you:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 88,
+     "who": "bot",
+     "hold": "tag:$ = ???",
+     "expr": "laughing"
+    },
+    {
+     "w": 90,
+     "who": "bot",
+     "hold": "newspaper:COUNTRY|RENAMED",
+     "expr": "smug"
+    },
+    {
+     "w": 93,
+     "who": "you",
+     "hold": null,
+     "pose": "shrug",
+     "expr": "sad"
+    }
+   ]
+  },
+  {
+   "id": "museum",
+   "start_word": 99,
+   "set": "castle_hall",
+   "mood": "night",
+   "bloom": 0.6,
+   "cast": [
+    {
+     "id": "box",
+     "type": "glassbox",
+     "x": 540,
+     "y": 1640,
+     "scale": 1.0,
+     "z": 1.02
+    },
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 540,
+     "y": 1510,
+     "scale": 1.1,
+     "z": 1.01,
+     "face": 0.1,
+     "pose": "stand",
+     "expr": "neutral",
+     "shadow": false
+    },
+    {
+     "id": "front",
+     "type": "glassbox_front",
+     "x": 540,
+     "y": 1640,
+     "scale": 1.0,
+     "z": 1.0,
+     "text": "HUMAN|EARLY 21ST CENTURY|DO NOT FEED"
+    },
+    {
+     "id": "r1",
+     "type": "alien",
+     "x": -300,
+     "y": 1840,
+     "scale": 0.95,
+     "z": 0.96,
+     "face": 0.4,
+     "pose": "point",
+     "expr": "laughing",
+     "skin": "#c8d0dc",
+     "torso": "#4a5a7a",
+     "face_check": false
+    },
+    {
+     "id": "r2",
+     "type": "alien",
+     "x": 1400,
+     "y": 1850,
+     "scale": 0.9,
+     "z": 0.96,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "hold",
+     "expr": "happy",
+     "skin": "#c8d0dc",
+     "torso": "#7a4ab0",
+     "hold": "tag:SNACK?",
+     "face_check": false
+    }
+   ],
+   "keys": [
+    {
+     "w": 99,
+     "frame": [
+      540,
+      1250,
+      1500
+     ]
+    },
+    {
+     "w": 103,
+     "frame": [
+      540,
+      1100,
+      1000
+     ]
+    },
+    {
+     "w": 108,
+     "frame": [
+      540,
+      1350,
+      1650
+     ]
+    },
+    {
+     "w": 114,
+     "frame": [
+      580,
+      1380,
+      1450
+     ]
+    },
+    {
+     "w": 118,
+     "frame": [
+      580,
+      1380,
+      1450
+     ]
+    },
+    {
+     "w": 122,
+     "frame": [
+      560,
+      1400,
+      1550
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 103,
+     "who": "you",
+     "expr": "scared",
+     "pose": "shrug"
+    },
+    {
+     "w": 108,
+     "who": "r1",
+     "x": 150,
+     "dur": 0.7
+    },
+    {
+     "w": 110,
+     "who": "you",
+     "expr": "shocked"
+    },
+    {
+     "w": 122,
+     "who": "r2",
+     "x": 900,
+     "dur": 0.6
+    },
+    {
+     "w": 123,
+     "who": "r1",
+     "pose": "shrug",
+     "expr": "angry"
+    },
+    {
+     "w": 124,
+     "who": "you",
+     "pose": "cheer",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "id": "friend",
+   "start_word": 125,
+   "set": "kitchen",
+   "mood": "interior",
+   "cast": [
+    {
+     "id": "pal",
+     "type": "kid",
+     "x": 280,
+     "y": 1730,
+     "scale": 1.1,
+     "z": 1.0,
+     "face": 0.4,
+     "pose": "shrug",
+     "expr": "sad"
+    },
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 850,
+     "y": 1740,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "hold",
+     "expr": "smug",
+     "hold": "sign:SENT!"
+    },
+    {
+     "id": "bub",
+     "type": "thought",
+     "x": 430,
+     "y": 1020,
+     "scale": 0.7,
+     "z": 0.99,
+     "text": "BORN IN THE|WRONG CENTURY",
+     "tx": -60,
+     "ty": 290
+    }
+   ],
+   "keys": [
+    {
+     "w": 125,
+     "frame": [
+      570,
+      1300,
+      1500
+     ]
+    },
+    {
+     "w": 129,
+     "frame": [
+      450,
+      1300,
+      1250
+     ]
+    },
+    {
+     "w": 134,
+     "frame": [
+      640,
+      1300,
+      1250
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 136,
+     "who": "pal",
+     "expr": "shocked"
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "start_word": 139,
+   "set": "field",
+   "mood": "sunset",
+   "cast": [
+    {
+     "id": "bot",
+     "type": "alien",
+     "x": 800,
+     "y": 1960,
+     "scale": 1.15,
+     "z": 0.9,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral",
+     "skin": "#c8d0dc",
+     "torso": "#4a5a7a"
+    },
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 330,
+     "y": 1960,
+     "scale": 1.15,
+     "z": 0.9,
+     "face": 0.4,
+     "pose": "wave",
+     "expr": "happy"
+    },
+    {
+     "id": "up",
+     "type": "battery",
+     "x": -3000,
+     "y": 1300,
+     "scale": 0.55,
+     "z": 0.89,
+     "level": 99,
+     "label": "UPLOAD 99%",
+     "bolt": false
+    }
+   ],
+   "keys": [
+    {
+     "w": 139,
+     "frame": [
+      560,
+      1550,
+      1450
+     ]
+    },
+    {
+     "w": 144,
+     "frame": [
+      780,
+      1450,
+      1050
+     ]
+    },
+    {
+     "w": 146,
+     "frame": [
+      400,
+      1500,
+      1050
+     ]
+    },
+    {
+     "w": 148,
+     "frame": [
+      560,
+      1400,
+      1350
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 146,
+     "who": "bot",
+     "pose": "wave",
+     "expr": "happy"
+    },
+    {
+     "w": 147,
+     "who": "you",
+     "pose": "hold",
+     "hold": "sign:SUBSCRIBE",
+     "expr": "laughing"
+    },
+    {
+     "w": 148,
+     "who": "up",
+     "x": 580,
+     "dur": 0.05
+    }
+   ]
+  }
+ ]
+}
