@@ -1,0 +1,546 @@
+{
+ "title": "WFH on a Sunday",
+ "fps": 30,
+ "end_pad": 2.29,
+ "lowercase": true,
+ "scenes": [
+  {
+   "id": "room",
+   "start_word": 0,
+   "set": "kitchen",
+   "mood": "interior",
+   "cast": [
+    {
+     "id": "clock",
+     "type": "clock",
+     "x": 250,
+     "y": 1120,
+     "scale": 0.42,
+     "z": 1.04,
+     "time": "9:00",
+     "expr": "ring",
+     "label": "9:00 AM!!",
+     "shadow": false
+    },
+    {
+     "id": "cal",
+     "type": "calendar",
+     "x": 800,
+     "y": 1150,
+     "scale": 0.65,
+     "z": 1.04,
+     "label": "SUNDAY",
+     "d0": 29,
+     "d1": 29,
+     "t0": 0,
+     "t1": 1,
+     "shadow": false
+    },
+    {
+     "id": "rule",
+     "type": "note",
+     "x": 800,
+     "y": 995,
+     "scale": 0.78,
+     "z": 1.035,
+     "w": 420,
+     "h": 400,
+     "text": "WFH RULE:|ALWAYS|LOOK BUSY",
+     "peel": 18.2
+    },
+    {
+     "id": "plan",
+     "type": "note",
+     "x": -3000,
+     "y": 880,
+     "scale": 0.7,
+     "z": 1.035,
+     "w": 470,
+     "h": 300,
+     "text": "TYPE >|REPLY >|TIE ON",
+     "torso": "#bfe4ff",
+     "size": 54
+    },
+    {
+     "id": "couchb",
+     "type": "couch_back",
+     "x": 210,
+     "y": 1820,
+     "scale": 0.9,
+     "z": 1.03
+    },
+    {
+     "id": "poster",
+     "type": "poster",
+     "x": -3000,
+     "y": 1560,
+     "scale": 0.95,
+     "z": 1.0
+    },
+    {
+     "id": "board",
+     "type": "ironboard",
+     "x": 850,
+     "y": 1820,
+     "scale": 1.0,
+     "z": 1.0
+    },
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 210,
+     "y": 1700,
+     "scale": 1.05,
+     "z": 0.99,
+     "face": 0.3,
+     "pose": "sit",
+     "expr": "asleep",
+     "shadow": false
+    },
+    {
+     "id": "couchf",
+     "type": "couch_front",
+     "x": 210,
+     "y": 1820,
+     "scale": 0.9,
+     "z": 0.985
+    },
+    {
+     "id": "tie",
+     "type": "tie",
+     "x": -3000,
+     "y": 1520,
+     "scale": 1.0,
+     "z": 0.984
+    },
+    {
+     "id": "cushion",
+     "type": "cushion",
+     "x": 450,
+     "y": 1830,
+     "scale": 0.9,
+     "z": 0.98
+    },
+    {
+     "id": "mugb",
+     "type": "mug_back",
+     "x": 1010,
+     "y": 1490,
+     "scale": 0.17,
+     "z": 0.983,
+     "cold": true,
+     "torso": "#3f8ac8",
+     "shadow": false
+    },
+    {
+     "id": "mug",
+     "type": "mug",
+     "x": 1010,
+     "y": 1490,
+     "scale": 0.17,
+     "z": 0.982,
+     "torso": "#3f8ac8",
+     "shadow": false
+    },
+    {
+     "id": "lap",
+     "type": "laptop",
+     "x": 820,
+     "y": 1490,
+     "scale": 0.95,
+     "z": 0.981,
+     "shadow": false
+    },
+    {
+     "id": "smoke",
+     "type": "smoke",
+     "x": -3000,
+     "y": 1470,
+     "scale": 0.8,
+     "z": 0.98
+    },
+    {
+     "id": "phone",
+     "type": "phone",
+     "x": -3000,
+     "y": 1900,
+     "scale": 0.4,
+     "z": 0.95,
+     "expr": "alarm",
+     "shadow": false
+    },
+    {
+     "id": "red",
+     "type": "blackout",
+     "x": 540,
+     "y": 960,
+     "scale": 1,
+     "z": 0.9,
+     "expr": "off",
+     "torso": "#ff2a3a",
+     "alpha": 0.16
+    }
+   ],
+   "keys": [
+    {
+     "w": 0,
+     "frame": [
+      270,
+      1250,
+      1100
+     ]
+    },
+    {
+     "w": 2,
+     "frame": [
+      560,
+      1400,
+      1450
+     ]
+    },
+    {
+     "w": 4,
+     "frame": [
+      600,
+      1250,
+      1550
+     ]
+    },
+    {
+     "w": 8,
+     "frame": [
+      800,
+      1010,
+      820
+     ]
+    },
+    {
+     "w": 13,
+     "frame": [
+      640,
+      1350,
+      1250
+     ]
+    },
+    {
+     "w": 20,
+     "frame": [
+      700,
+      1400,
+      1050
+     ]
+    },
+    {
+     "w": 21,
+     "frame": [
+      810,
+      1420,
+      760
+     ]
+    },
+    {
+     "w": 22,
+     "frame": [
+      640,
+      1450,
+      1350
+     ]
+    },
+    {
+     "w": 24,
+     "frame": [
+      810,
+      1380,
+      820
+     ]
+    },
+    {
+     "w": 26,
+     "frame": [
+      620,
+      1350,
+      1350
+     ]
+    },
+    {
+     "w": 29,
+     "frame": [
+      600,
+      1300,
+      1100
+     ]
+    },
+    {
+     "w": 31,
+     "frame": [
+      640,
+      1250,
+      1600
+     ]
+    },
+    {
+     "w": 33,
+     "frame": [
+      800,
+      1010,
+      820
+     ]
+    },
+    {
+     "w": 34,
+     "frame": [
+      800,
+      1200,
+      1200
+     ]
+    },
+    {
+     "w": 35,
+     "frame": [
+      340,
+      1400,
+      1250
+     ]
+    },
+    {
+     "w": 40,
+     "frame": "you:face"
+    },
+    {
+     "w": 43,
+     "frame": [
+      520,
+      1400,
+      1550
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 0,
+     "who": "you",
+     "expr": "shocked",
+     "delay": 0.05
+    },
+    {
+     "w": 0,
+     "who": "you",
+     "x": 470,
+     "y": 1795,
+     "dur": 0.7,
+     "delay": 0.3,
+     "pose": "run"
+    },
+    {
+     "w": 2,
+     "who": "you",
+     "pose": "shrug",
+     "expr": "scared",
+     "delay": -0.05
+    },
+    {
+     "w": 2,
+     "who": "you",
+     "x": 610,
+     "y": 1800,
+     "dur": 0.35,
+     "delay": 0.05,
+     "pose": "run"
+    },
+    {
+     "w": 3,
+     "who": "you",
+     "pose": "type",
+     "expr": "scared",
+     "delay": 0.2
+    },
+    {
+     "w": 0,
+     "who": "lap",
+     "expr": "type",
+     "delay": 1.4
+    },
+    {
+     "w": 4,
+     "who": "you",
+     "pose": "stand",
+     "expr": "sly"
+    },
+    {
+     "w": 13,
+     "who": "you",
+     "pose": "point",
+     "dir": -1,
+     "face": -0.2,
+     "expr": "smug"
+    },
+    {
+     "w": 17,
+     "who": "you",
+     "pose": "type",
+     "dir": 1,
+     "face": 0.3,
+     "expr": "happy"
+    },
+    {
+     "w": 20,
+     "who": "plan",
+     "x": 330,
+     "dur": 0.05
+    },
+    {
+     "w": 20,
+     "who": "you",
+     "pose": "type",
+     "expr": "angry"
+    },
+    {
+     "w": 20,
+     "who": "smoke",
+     "x": 810,
+     "dur": 0.05,
+     "delay": 1.4
+    },
+    {
+     "w": 22,
+     "who": "smoke",
+     "x": -3000,
+     "dur": 0.05
+    },
+    {
+     "w": 22,
+     "who": "you",
+     "pose": "typefoot",
+     "expr": "laughing"
+    },
+    {
+     "w": 22,
+     "who": "lap",
+     "expr": "tabs"
+    },
+    {
+     "w": 26,
+     "who": "lap",
+     "expr": "type"
+    },
+    {
+     "w": 26,
+     "who": "you",
+     "pose": "stand",
+     "dir": -1,
+     "face": -0.1,
+     "expr": "smug",
+     "torso": "#f4f0e8"
+    },
+    {
+     "w": 26,
+     "who": "tie",
+     "x": 610,
+     "dur": 0.05
+    },
+    {
+     "w": 27,
+     "who": "poster",
+     "x": 610,
+     "dur": 0.05
+    },
+    {
+     "w": 29,
+     "who": "you",
+     "pose": "salute",
+     "expr": "smug"
+    },
+    {
+     "w": 33,
+     "who": "you",
+     "pose": "stand",
+     "expr": "neutral",
+     "delay": -1.3
+    },
+    {
+     "w": 33,
+     "who": "you",
+     "expr": "shocked"
+    },
+    {
+     "w": 34,
+     "who": "lap",
+     "expr": "inbox"
+    },
+    {
+     "w": 34,
+     "who": "you",
+     "expr": "sad"
+    },
+    {
+     "w": 34,
+     "who": "lap",
+     "expr": "auto",
+     "delay": 1.2
+    },
+    {
+     "w": 34,
+     "who": "tie",
+     "x": -3000,
+     "dur": 0.05,
+     "delay": 2.3
+    },
+    {
+     "w": 34,
+     "who": "poster",
+     "x": -3000,
+     "dur": 0.05,
+     "delay": 2.3
+    },
+    {
+     "w": 34,
+     "who": "you",
+     "torso": "#2f9a8a",
+     "expr": "angry",
+     "delay": 2.3
+    },
+    {
+     "w": 34,
+     "who": "you",
+     "x": 210,
+     "y": 1700,
+     "dur": 0.55,
+     "delay": 2.45
+    },
+    {
+     "w": 34,
+     "who": "you",
+     "pose": "sit",
+     "dir": 1,
+     "face": 0.3,
+     "expr": "happy",
+     "delay": 3.05
+    },
+    {
+     "w": 40,
+     "who": "you",
+     "expr": "asleep"
+    },
+    {
+     "w": 43,
+     "who": "phone",
+     "x": 780,
+     "dur": 0.05,
+     "delay": 0.47
+    },
+    {
+     "w": 43,
+     "who": "red",
+     "expr": "on",
+     "delay": 0.47
+    },
+    {
+     "w": 43,
+     "who": "you",
+     "expr": "shocked",
+     "delay": 0.5
+    }
+   ]
+  }
+ ]
+}

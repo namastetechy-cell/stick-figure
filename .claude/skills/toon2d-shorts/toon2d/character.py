@@ -132,6 +132,16 @@ def pose_angles(pose, t, seed=0):
         P.update(arm_f=(150, 170), arm_b=(-150, -170), hand_f='mitt', hand_b='mitt', bob=-abs(math.sin(t * 6)) * 12)
     elif pose == 'sit':
         P.update(leg_f=(80, 5), leg_b=(76, 0), arm_f=(20, 70), arm_b=(-5, 40))
+    elif pose == 'type':                                   # hammering a keyboard in front
+        a, b = math.sin(t * 31), math.sin(t * 27 + 1.3)
+        P.update(arm_f=(62 + 10 * a, 100 + 14 * a), arm_b=(58 + 10 * b, 96 + 14 * b), lean=6,
+                 bob=br * 1.0 + abs(a) * 2)
+    elif pose == 'typefoot':                               # both hands + one foot on the keys
+        a, b, c = math.sin(t * 29), math.sin(t * 25 + 1.1), math.sin(t * 23 + 2.0)
+        P.update(arm_f=(70 + 10 * a, 108 + 14 * a), arm_b=(64 + 10 * b, 100 + 14 * b),
+                 leg_f=(105 + 8 * c, 70 + 10 * c), leg_b=(-6, -10), lean=-8)
+    elif pose == 'salute':
+        P.update(arm_f=(128, 222), hand_f='palm', arm_b=(-14, 6), lean=-3)
     return P
 
 

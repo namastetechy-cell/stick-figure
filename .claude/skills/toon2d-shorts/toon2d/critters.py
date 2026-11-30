@@ -136,7 +136,7 @@ def draw_mug_back(cv, x, y, s, t, mood, st):
             dx, dy = math.cos(a) * d, top + math.sin(a) * d * 0.9 + ph * ph * 260
             cv.drawPath(ellipse(dx, dy, 18 * (1 - ph * 0.5), 24 * (1 - ph * 0.5)), fill(g('#c8946a')))
             cv.drawPath(ellipse(dx, dy, 18 * (1 - ph * 0.5), 24 * (1 - ph * 0.5)), ink(3.5))
-    for k in range(3):                                             # steam
+    for k in range(0 if st.get('cold') else 3):                    # steam (none when the coffee is cold)
         ph = (t * 0.35 + k / 3) % 1.0
         sx = -110 + k * 110 + math.sin(t * 1.7 + k) * 25
         p = skia.Path(); p.moveTo(sx, top - 40 - ph * 300)
@@ -1368,3 +1368,190 @@ def draw_glassbox_front(cv, x, y, s, t, mood, st):
 
 DRAW.update({'glassbox': draw_glassbox, 'glassbox_front': draw_glassbox_front})
 SHADOW.update({'glassbox': 340, 'glassbox_front': 0})
+
+
+# ----------------------------------------------------------------------------- couch (back + front) for a seated character
+def draw_couch_back(cv, x, y, s, t, mood, st):
+    g = _g(mood)
+    col = st.get('torso', '#c8603a')
+    cv.save(); cv.translate(x, y); cv.scale(s, s)
+    back = rrect(-280, -560, 560, 330, 60)
+    cv.drawPath(back, fill(g(col))); cv.drawPath(back, ink(W))
+    for k in (-140, 0, 140):
+        cv.drawPath(rrect(k - 62, -530, 124, 270, 36), fill(g(shade(col, 0.12)))); cv.drawPath(rrect(k - 62, -530, 124, 270, 36), ink(4, 0.6))
+    cv.restore()
+
+
+def draw_couch_front(cv, x, y, s, t, mood, st):
+    g = _g(mood)
+    col = st.get('torso', '#c8603a')
+    cv.save(); cv.translate(x, y); cv.scale(s, s)
+    seat = rrect(-300, -280, 600, 200, 40)
+    cv.drawPath(seat, fill(g(shade(col, -0.08)))); cv.drawPath(seat, ink(W))
+    cv.drawLine(-10, -270, -10, -90, ink(4, 0.5))
+    for sx in (-1, 1):
+        arm = rrect(sx * 300 - 55, -400, 110, 320, 46)
+        cv.drawPath(arm, fill(g(col))); cv.drawPath(arm, ink(W))
+        cv.drawPath(rrect(sx * 260 - 14, -80, 28, 80, 6), fill(g('#5a3a2a'))); cv.drawPath(rrect(sx * 260 - 14, -80, 28, 80, 6), ink(4))
+    cv.restore()
+
+
+# ----------------------------------------------------------------------------- ironing board used as a desk (top at y - 330*s)
+def draw_ironboard(cv, x, y, s, t, mood, st):
+    g = _g(mood)
+    cv.save(); cv.translate(x, y); cv.scale(s, s)
+    cv.drawLine(-140, 0, 120, -320, ink(14)); cv.drawLine(140, 0, -120, -320, ink(14))
+    top = path_smooth([(-330, -330), (240, -350), (330, -330), (240, -305), (-330, -305)], tension=0.25)
+    cv.drawPath(top, fill(g('#e8e4f0'))); cv.drawPath(top, ink(W))
+    for k in range(-5, 6):
+        cv.drawCircle(k * 50, -326, 6, fill(g('#7a8ac8')))
+    cv.restore()
+
+
+# ----------------------------------------------------------------------------- cushion on the floor
+def draw_cushion(cv, x, y, s, t, mood, st):
+    g = _g(mood)
+    cv.save(); cv.translate(x, y); cv.scale(s, s)
+    c = path_smooth([(-120, -10), (-100, -90), (0, -110), (110, -85), (125, -10), (0, 6)])
+    cv.drawPath(c, fill(g('#5ab0a0'))); cv.drawPath(c, ink(W))
+    cv.drawCircle(0, -50, 10, fill(g('#3a8070')))
+    cv.restore()
+
+
+# ----------------------------------------------------------------------------- sticky note with text; 'peel' t0 peels it off and drops it
+def draw_note(cv, x, y, s, t, mood, st):
+    g = _g(mood)
+    lines = str(st.get('text', '')).split('|')
+    W2, H2 = st.get('w', 420), st.get('h', 380)
+    tp = st.get('peel')
+    u = 0.0 if tp is None else max(0.0, t - tp)
+    if u > 2.4:
+        return
+    cv.save(); cv.translate(x, y); cv.scale(s, s)
+    if u > 0:                                                      # slow corner lift, then flutter down
+        lift = min(1.0, u / 1.0)
+        cv.translate(-W2 / 2, -H2 / 2)
+        cv.rotate(-25 * lift - (0 if u < 1.0 else 40 * (u - 1.0)))
+        cv.translate(W2 / 2, H2 / 2 + (0 if u < 1.0 else 900 * (u - 1.0) ** 2))
+    note = rrect(-W2 / 2, -H2 / 2, W2, H2, 8)
+    cv.drawPath(rrect(-W2 / 2 + 8, -H2 / 2 + 10, W2, H2, 8), fill('#2a2030', 0.25))
+    cv.drawPath(note, fill(g(st.get('torso', '#ffe36a')))); cv.drawPath(note, ink(5))
+    cv.drawRect(skia.Rect.MakeLTRB(-W2 / 2, -H2 / 2, W2 / 2, -H2 / 2 + 46), fill(g('#f2c640')))
+    size = st.get('size', 58)
+    for i, l in enumerate(lines):
+        _txt(cv, l, 0, (i - (len(lines) - 1) / 2) * size * 1.15 + size * 0.36 + 18, size, st.get('color', '#2a2030'))
+    cv.restore()
+
+
+# ----------------------------------------------------------------------------- necktie (hangs from the collar point)
+def draw_tie(cv, x, y, s, t, mood, st):
+    g = _g(mood)
+    sw = math.sin(t * 3) * 3
+    cv.save(); cv.translate(x, y); cv.scale(s, s); cv.rotate(sw)
+    knot = path_smooth([(-18, 0), (18, 0), (12, 26), (-12, 26)], tension=0.1)
+    blade = path_smooth([(-12, 24), (12, 24), (26, 150), (0, 180), (-26, 150)], tension=0.1)
+    for p in (blade, knot):
+        cv.drawPath(p, fill(g(st.get('torso', '#d8343c')))); cv.drawPath(p, ink(5))
+    for k in range(3):
+        cv.drawLine(-14, 60 + k * 30, 18, 46 + k * 30, stroke_c(shade(g('#d8343c'), 0.3), 6))
+    cv.restore()
+
+
+# ----------------------------------------------------------------------------- fake bookshelf poster held up (~640 wide)
+def draw_poster(cv, x, y, s, t, mood, st):
+    g = _g(mood)
+    cv.save(); cv.translate(x, y); cv.scale(s, s)
+    bd = rrect(-320, -420, 640, 420, 10)
+    cv.drawPath(bd, fill(g('#8a5a3a'))); cv.drawPath(bd, ink(W))
+    cols = ['#d8483a', '#3f8ac8', '#5ab05a', '#f2c640', '#7a4ab0', '#e8a03a', '#3a6a5a']
+    for r in range(3):
+        sy = -400 + r * 135
+        cv.drawRect(skia.Rect.MakeLTRB(-300, sy + 118, 300, sy + 128), fill(g('#5a3a2a')))
+        bx = -290
+        k = r * 3
+        while bx < 270:
+            bw = 26 + (k * 7) % 22; bh = 70 + (k * 13) % 40
+            b = rrect(bx, sy + 118 - bh, bw, bh, 3)
+            cv.drawPath(b, fill(g(cols[k % len(cols)]))); cv.drawPath(b, ink(3))
+            bx += bw + 4; k += 1
+    cv.restore()
+
+
+# ----------------------------------------------------------------------------- laptop screen modes: type, tabs, inbox, auto
+_draw_laptop_base = draw_laptop
+
+
+def draw_laptop_modes(cv, x, y, s, t, mood, st):
+    expr = st.get('expr', 'on')
+    _draw_laptop_base(cv, x, y, s, t, mood, st if expr in ('on', 'fried') else dict(st, expr='on'))
+    if expr in ('on', 'fried'):
+        return
+    cv.save(); cv.translate(x, y); cv.scale(s, s)
+    inner = rrect(-122, -212, 244, 164, 8)
+    cv.save(); cv.clipPath(inner, doAntiAlias=True)
+    if expr == 'type':
+        off = (t * 220) % 36
+        for k in range(7):
+            ly = -200 + k * 36 - off
+            cv.drawLine(-100, ly, -100 + 60 + ((k * 53 + int(t * 9)) % 140), ly, stroke_c('#ffffff', 9))
+    elif expr == 'tabs':
+        cv.drawPath(inner, fill('#f4f6fa'))
+        for k in range(3):
+            ph = (t * 1.8 + k / 3) % 1.0
+            tx_, ty_ = -60 + ph * 260, -190 - ph * 120 + k * 50
+            tb = rrect(tx_ - 50, ty_, 100, 60, 8)
+            cv.drawPath(tb, fill(['#f2785a', '#5ad08a', '#58b0f0'][k])); cv.drawPath(tb, ink(3))
+    elif expr == 'inbox':
+        cv.drawPath(inner, fill('#f4f6fa'))
+        _txt(cv, '0 new messages', 0, -150, 30, '#2a2030')
+        _txt(cv, 'Office closed', 0, -100, 26, '#c8343c')
+    elif expr == 'auto':
+        cv.drawPath(inner, fill('#f4f6fa'))
+        for k in range(4):
+            cv.drawPath(rrect(-112, -204 + k * 38, 224, 32, 6), fill('#e8ecf4'))
+            _txt(cv, 'Auto-reply: Out of office', 0, -181 + k * 38, 17, '#c8343c')
+    cv.restore()
+    cv.restore()
+
+
+# ----------------------------------------------------------------------------- phone alarm mode: "MONDAY 9:00 AM" + bell
+_draw_phone_modes0 = draw_phone_modes
+
+
+def draw_phone_alarm(cv, x, y, s, t, mood, st):
+    if st.get('expr') != 'alarm':
+        return _draw_phone_modes0(cv, x, y, s, t, mood, st)
+    _draw_phone_modes0(cv, x, y, s, t, mood, dict(st, expr='ring'))
+    cv.save()
+    cv.translate(math.sin(t * 2 * math.pi * 11) * 10 * s * 6, 0); cv.rotate(math.sin(t * 2 * math.pi * 9) * 2.5)
+    cv.translate(x, y); cv.scale(s, s)
+    Wd, Hh = 820, 1560
+    scr = rrect(-Wd / 2 + 34, -Hh + 34, Wd - 68, Hh - 68, 80)
+    flash = (t * 4) % 1.0 < 0.5
+    cv.drawPath(scr, fill('#d8343c' if flash else '#2a1a2a'))
+    bell = path_smooth([(-120, -900), (-110, -1060), (0, -1130), (110, -1060), (120, -900), (150, -860), (-150, -860)], tension=0.2)
+    cv.drawPath(bell, fill('#f2c640')); cv.drawPath(bell, ink(8))
+    cv.drawCircle(0, -835, 26, fill('#f2c640')); cv.drawCircle(0, -835, 26, ink(6))
+    _txt(cv, 'MONDAY', 0, -600, 130, '#ffffff')
+    _txt(cv, '9:00 AM', 0, -440, 150, '#ffffff')
+    cv.restore()
+
+
+# ----------------------------------------------------------------------------- clock with an optional label underneath
+_draw_clock0 = draw_clock
+
+
+def draw_clock_label(cv, x, y, s, t, mood, st):
+    _draw_clock0(cv, x, y, s, t, mood, st)
+    if st.get('label'):
+        cv.save(); cv.translate(x, y); cv.scale(s, s)
+        lb = rrect(-230, 20, 460, 120, 24)
+        cv.drawPath(lb, fill('#d8343c')); cv.drawPath(lb, ink(6))
+        _txt(cv, st['label'], 0, 112, 80, '#ffffff')
+        cv.restore()
+
+
+DRAW.update({'couch_back': draw_couch_back, 'couch_front': draw_couch_front, 'ironboard': draw_ironboard, 'cushion': draw_cushion,
+             'note': draw_note, 'tie': draw_tie, 'poster': draw_poster, 'laptop': draw_laptop_modes, 'phone': draw_phone_alarm,
+             'clock': draw_clock_label})
+SHADOW.update({'couch_back': 0, 'couch_front': 340, 'ironboard': 260, 'cushion': 130, 'note': 0, 'tie': 0, 'poster': 0})
