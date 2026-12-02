@@ -1555,3 +1555,63 @@ DRAW.update({'couch_back': draw_couch_back, 'couch_front': draw_couch_front, 'ir
              'note': draw_note, 'tie': draw_tie, 'poster': draw_poster, 'laptop': draw_laptop_modes, 'phone': draw_phone_alarm,
              'clock': draw_clock_label})
 SHADOW.update({'couch_back': 0, 'couch_front': 340, 'ironboard': 260, 'cushion': 130, 'note': 0, 'tie': 0, 'poster': 0})
+
+
+# ----------------------------------------------------------------------------- gold bars (stack of n), sparkling
+def _bar(cv, cx, cy, g):
+    top = path_smooth([(cx - 120, cy - 70), (cx + 80, cy - 70), (cx + 120, cy - 40), (cx - 80, cy - 40)], tension=0.0)
+    front = path_smooth([(cx - 120, cy - 70), (cx - 80, cy - 40), (cx - 100, cy + 10), (cx - 150, cy + 10)], tension=0.0)
+    face = rrect(cx - 100, cy - 40, 220, 50, 4)
+    p = fill('#ffffff'); p.setShader(lin_grad((cx, cy - 70), (cx, cy + 10), [g('#fff0a0'), g('#f2c033'), g('#c8901a')]))
+    for path, c in ((front, '#c8901a'), (face, None), (top, '#ffe680')):
+        cv.drawPath(path, p if c is None else fill(g(c))); cv.drawPath(path, ink(5))
+    cv.drawLine(cx - 60, cy - 15, cx + 70, cy - 15, stroke_c('#fff6c8', 5))
+
+
+def draw_gold(cv, x, y, s, t, mood, st):
+    g = _g(mood)
+    n = int(st.get('n', 3))
+    cv.save(); cv.translate(x, y); cv.scale(s, s)
+    glow = fill('#ffffff'); glow.setShader(rad_grad((0, -60), 320, [C4('#ffe27a', 0.55), C4('#ffe27a', 0.0)]))
+    cv.drawCircle(0, -60, 320, glow)
+    pos = [(-110, 0), (110, 0), (0, -60), (-110, -120), (110, -120), (0, -180)][:n]
+    for bx, by in pos:
+        _bar(cv, bx, by - 10, g)
+    for k in range(5):                                             # twinkles
+        ph = (t * 1.3 + k * 0.21) % 1.0
+        a = math.sin(ph * math.pi)
+        sx, sy = -220 + (k * 113) % 440, -260 + (k * 71) % 220
+        r = 26 * a
+        sp = skia.Path(); sp.moveTo(sx, sy - r); sp.lineTo(sx + r * 0.25, sy); sp.lineTo(sx, sy + r); sp.lineTo(sx - r * 0.25, sy); sp.close()
+        sp.moveTo(sx - r, sy); sp.lineTo(sx, sy + r * 0.25); sp.lineTo(sx + r, sy); sp.lineTo(sx, sy - r * 0.25); sp.close()
+        cv.drawPath(sp, fill('#ffffff', a))
+    cv.restore()
+
+
+# ----------------------------------------------------------------------------- small plastic water bottle (~420 tall)
+def draw_bottle(cv, x, y, s, t, mood, st):
+    g = _g(mood)
+    cv.save(); cv.translate(x, y); cv.scale(s, s)
+    body = path_smooth([(-80, 0), (-85, -260), (-55, -330), (-40, -370), (40, -370), (55, -330), (85, -260), (80, 0)], tension=0.2)
+    cv.drawPath(body, fill(g('#bfe6ff'), 0.75)); cv.drawPath(body, ink(W))
+    cv.drawPath(rrect(-82, -220, 164, 90, 6), fill(g('#3f8ac8'))); cv.drawPath(rrect(-82, -220, 164, 90, 6), ink(4))
+    cv.drawPath(rrect(-34, -415, 68, 50, 10), fill(g('#3f6ad8'))); cv.drawPath(rrect(-34, -415, 68, 50, 10), ink(5))
+    cv.drawLine(-50, -300, -50, -40, stroke_c('#ffffff', 10))
+    cv.restore()
+
+
+# ----------------------------------------------------------------------------- weighing scale with a readout
+def draw_wscale(cv, x, y, s, t, mood, st):
+    g = _g(mood)
+    cv.save(); cv.translate(x, y); cv.scale(s, s)
+    base = rrect(-260, -110, 520, 110, 26)
+    cv.drawPath(base, fill(g('#e8e4ee'))); cv.drawPath(base, ink(W))
+    cv.drawPath(rrect(-230, -140, 460, 40, 14), fill(g('#b8bcc8'))); cv.drawPath(rrect(-230, -140, 460, 40, 14), ink(5))
+    disp = rrect(-150, -85, 300, 66, 10)
+    cv.drawPath(disp, fill('#1a2a1a')); cv.drawPath(disp, ink(4))
+    _txt(cv, str(st.get('label', '22 LB')), 0, -35, 50, '#7aff7a')
+    cv.restore()
+
+
+DRAW.update({'gold': draw_gold, 'bottle': draw_bottle, 'wscale': draw_wscale})
+SHADOW.update({'gold': 260, 'bottle': 90, 'wscale': 270})

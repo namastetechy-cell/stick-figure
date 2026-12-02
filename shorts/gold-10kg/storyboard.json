@@ -1,0 +1,641 @@
+{
+ "title": "Ten kilos of gold just fell into your hands",
+ "fps": 30,
+ "end_pad": 0.8,
+ "lowercase": true,
+ "scenes": [
+  {
+   "id": "fall",
+   "start_word": 0,
+   "set": "street",
+   "mood": "day",
+   "cast": [
+    {
+     "id": "gold",
+     "type": "gold",
+     "x": 540,
+     "y": 700,
+     "scale": 0.7,
+     "z": 0.98,
+     "n": 1
+    },
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 540,
+     "y": 1760,
+     "scale": 1.1,
+     "z": 1.0,
+     "face": 0.1,
+     "pose": "stand",
+     "expr": "neutral",
+     "look": [
+      0,
+      -1
+     ]
+    },
+    {
+     "id": "tax",
+     "type": "boss",
+     "x": 1400,
+     "y": 1760,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "hold",
+     "expr": "smug",
+     "hold": "sign:IRS"
+    }
+   ],
+   "keys": [
+    {
+     "w": 0,
+     "frame": [
+      540,
+      620,
+      820
+     ]
+    },
+    {
+     "w": 4,
+     "frame": [
+      540,
+      1150,
+      1600
+     ]
+    },
+    {
+     "w": 8,
+     "frame": [
+      540,
+      1250,
+      1100
+     ]
+    },
+    {
+     "w": 12,
+     "frame": [
+      680,
+      1300,
+      1400
+     ]
+    },
+    {
+     "w": 15,
+     "frame": [
+      820,
+      1250,
+      1050
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 4,
+     "who": "gold",
+     "y": 1480,
+     "dur": 0.7
+    },
+    {
+     "w": 5,
+     "who": "you",
+     "expr": "shocked",
+     "pose": "hold"
+    },
+    {
+     "w": 8,
+     "who": "you",
+     "expr": "laughing",
+     "look": [
+      0,
+      0.4
+     ]
+    },
+    {
+     "w": 10,
+     "who": "you",
+     "pose": "cheer"
+    },
+    {
+     "w": 10,
+     "who": "gold",
+     "y": 1020,
+     "dur": 0.4
+    },
+    {
+     "w": 12,
+     "who": "tax",
+     "x": 860,
+     "dur": 0.7
+    },
+    {
+     "w": 13,
+     "who": "you",
+     "pose": "stand",
+     "expr": "shocked"
+    },
+    {
+     "w": 13,
+     "who": "gold",
+     "y": 1480,
+     "dur": 0.3
+    },
+    {
+     "w": 15,
+     "who": "tax",
+     "talk": true
+    },
+    {
+     "w": 16,
+     "who": "tax",
+     "talk": false
+    }
+   ]
+  },
+  {
+   "id": "size",
+   "start_word": 17,
+   "set": "kitchen",
+   "mood": "interior",
+   "cast": [
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 540,
+     "y": 1680,
+     "scale": 1.0,
+     "z": 1.02,
+     "face": 0.1,
+     "pose": "think",
+     "expr": "neutral"
+    },
+    {
+     "id": "bottle",
+     "type": "bottle",
+     "x": 330,
+     "y": 1800,
+     "scale": 0.8,
+     "z": 0.97
+    },
+    {
+     "id": "sc",
+     "type": "wscale",
+     "x": 740,
+     "y": 1810,
+     "scale": 0.8,
+     "z": 0.97,
+     "label": "0 LB"
+    },
+    {
+     "id": "gold",
+     "type": "gold",
+     "x": 740,
+     "y": 1560,
+     "scale": 0.75,
+     "z": 0.96,
+     "n": 1
+    },
+    {
+     "id": "sc2",
+     "type": "wscale",
+     "x": -3000,
+     "y": 1810,
+     "scale": 0.8,
+     "z": 0.969,
+     "label": "22 LB"
+    }
+   ],
+   "keys": [
+    {
+     "w": 17,
+     "frame": [
+      540,
+      1450,
+      1350
+     ]
+    },
+    {
+     "w": 20,
+     "frame": [
+      540,
+      1560,
+      1100
+     ]
+    },
+    {
+     "w": 26,
+     "frame": [
+      740,
+      1600,
+      820
+     ]
+    },
+    {
+     "w": 29,
+     "frame": [
+      740,
+      1690,
+      700
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 26,
+     "who": "gold",
+     "y": 1720,
+     "dur": 0.4
+    },
+    {
+     "w": 28,
+     "who": "sc2",
+     "x": 740,
+     "dur": 0.05
+    },
+    {
+     "w": 28,
+     "who": "you",
+     "pose": "shrug",
+     "expr": "shocked"
+    }
+   ]
+  },
+  {
+   "id": "income",
+   "start_word": 31,
+   "set": "office",
+   "mood": "golden",
+   "cast": [
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 300,
+     "y": 1760,
+     "scale": 1.05,
+     "z": 0.96,
+     "face": 0.4,
+     "pose": "hold",
+     "expr": "happy"
+    },
+    {
+     "id": "gold",
+     "type": "gold",
+     "x": 330,
+     "y": 1640,
+     "scale": 0.6,
+     "z": 0.95,
+     "n": 3
+    },
+    {
+     "id": "tax",
+     "type": "boss",
+     "x": 790,
+     "y": 1760,
+     "scale": 1.05,
+     "z": 0.96,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "point",
+     "expr": "sly"
+    }
+   ],
+   "keys": [
+    {
+     "w": 31,
+     "frame": [
+      560,
+      1300,
+      1500
+     ]
+    },
+    {
+     "w": 34,
+     "frame": [
+      760,
+      1250,
+      1050
+     ]
+    },
+    {
+     "w": 40,
+     "frame": [
+      600,
+      1300,
+      1300
+     ]
+    },
+    {
+     "w": 43,
+     "frame": [
+      340,
+      1400,
+      1000
+     ]
+    },
+    {
+     "w": 46,
+     "frame": [
+      560,
+      1300,
+      1350
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 34,
+     "who": "tax",
+     "pose": "hold",
+     "hold": "newspaper:TREASURE|= INCOME",
+     "expr": "smug"
+    },
+    {
+     "w": 40,
+     "who": "you",
+     "expr": "shocked"
+    },
+    {
+     "w": 43,
+     "who": "tax",
+     "hold": "tag:TAX DUE",
+     "pose": "point",
+     "talk": true
+    },
+    {
+     "w": 45,
+     "who": "gold",
+     "scale": 0.4,
+     "sdur": 0.8
+    },
+    {
+     "w": 45,
+     "who": "you",
+     "expr": "sad"
+    },
+    {
+     "w": 47,
+     "who": "tax",
+     "talk": false,
+     "expr": "laughing"
+    }
+   ]
+  },
+  {
+   "id": "lost",
+   "start_word": 49,
+   "set": "street",
+   "mood": "night",
+   "cast": [
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 320,
+     "y": 1750,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": 0.4,
+     "pose": "hold",
+     "expr": "sly"
+    },
+    {
+     "id": "gold",
+     "type": "gold",
+     "x": 360,
+     "y": 1630,
+     "scale": 0.5,
+     "z": 0.98,
+     "n": 3
+    },
+    {
+     "id": "cop",
+     "type": "cop",
+     "x": 790,
+     "y": 1750,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "point",
+     "expr": "deadpan"
+    },
+    {
+     "id": "lf",
+     "type": "note",
+     "x": 880,
+     "y": 1000,
+     "scale": 0.6,
+     "z": 0.995,
+     "w": 420,
+     "h": 300,
+     "text": "LOST &|FOUND",
+     "torso": "#bfe4ff",
+     "size": 64
+    }
+   ],
+   "keys": [
+    {
+     "w": 49,
+     "frame": [
+      560,
+      1300,
+      1500
+     ]
+    },
+    {
+     "w": 54,
+     "frame": [
+      800,
+      1250,
+      1100
+     ]
+    },
+    {
+     "w": 58,
+     "frame": [
+      560,
+      1350,
+      1350
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 53,
+     "who": "you",
+     "expr": "scared"
+    },
+    {
+     "w": 59,
+     "who": "you",
+     "expr": "sad",
+     "pose": "shrug"
+    },
+    {
+     "w": 60,
+     "who": "gold",
+     "x": 650,
+     "dur": 0.6
+    },
+    {
+     "w": 61,
+     "who": "cop",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "id": "friend",
+   "start_word": 63,
+   "set": "kitchen",
+   "mood": "interior",
+   "cast": [
+    {
+     "id": "pal",
+     "type": "kid",
+     "x": 330,
+     "y": 1740,
+     "scale": 1.1,
+     "z": 1.0,
+     "face": 0.4,
+     "pose": "hold",
+     "expr": "sly"
+    },
+    {
+     "id": "gold",
+     "type": "gold",
+     "x": 360,
+     "y": 1630,
+     "scale": 0.5,
+     "z": 0.98,
+     "n": 3
+    },
+    {
+     "id": "bub",
+     "type": "thought",
+     "x": 400,
+     "y": 1040,
+     "scale": 0.7,
+     "z": 0.99,
+     "text": "MINE.",
+     "tx": -60,
+     "ty": 280
+    },
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 820,
+     "y": 1750,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "hold",
+     "expr": "deadpan",
+     "hold": "sign:SENT!"
+    }
+   ],
+   "keys": [
+    {
+     "w": 63,
+     "frame": [
+      560,
+      1300,
+      1450
+     ]
+    },
+    {
+     "w": 67,
+     "frame": [
+      400,
+      1250,
+      1050
+     ]
+    },
+    {
+     "w": 69,
+     "frame": [
+      560,
+      1300,
+      1300
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "start_word": 71,
+   "set": "field",
+   "mood": "sunset",
+   "cast": [
+    {
+     "id": "you",
+     "type": "everyman",
+     "x": 440,
+     "y": 1960,
+     "scale": 1.2,
+     "z": 0.9,
+     "face": 0.3,
+     "pose": "point",
+     "expr": "happy"
+    },
+    {
+     "id": "free",
+     "type": "battery",
+     "x": -3000,
+     "y": 1250,
+     "scale": 0.5,
+     "z": 0.89,
+     "level": 100,
+     "label": "TAX-FREE",
+     "bolt": false
+    },
+    {
+     "id": "sub",
+     "type": "note",
+     "x": 700,
+     "y": 1500,
+     "scale": 0.62,
+     "z": 0.91,
+     "w": 520,
+     "h": 200,
+     "text": "SUBSCRIBE",
+     "torso": "#e8303a",
+     "color": "#ffffff",
+     "size": 76
+    }
+   ],
+   "keys": [
+    {
+     "w": 71,
+     "frame": [
+      520,
+      1500,
+      1350
+     ]
+    },
+    {
+     "w": 73,
+     "frame": [
+      560,
+      1450,
+      1250
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 73,
+     "who": "free",
+     "x": 700,
+     "dur": 0.05
+    },
+    {
+     "w": 73,
+     "who": "you",
+     "expr": "laughing"
+    }
+   ]
+  }
+ ]
+}
