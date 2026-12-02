@@ -2,28 +2,28 @@
 
 9:16 Short, Hinglish, ElevenLabs v3 tags. ~65-70 s.
 
-## Voice copy (ElevenLabs v3, paste-ready)
-[curious] Sab kehte hain, Ravan ko amar hone ka vardaan Shiv ji ne diya tha. [pause] Par kya yeh sach hai? Aur agar Shiv ji ne kuch diya... toh kyun?
+## Voice copy (ElevenLabs v3, paste-ready) — v2, respectful language
+[curious] Sab kehte hain, Ravan ji ko amar hone ka vardaan Shiv ji ne diya tha. [pause] Par kya yeh sach hai? Aur agar Mahadev ne kuch diya... toh kyun?
 
 [mysterious] Kahani shuru hoti hai Kailash parvat se.
 
-[serious] Valmiki Ramayan ke Uttar Kand ke anusaar, Kuber ko harakar Ravan Pushpak Viman mein ud raha tha... ki achanak viman Kailash ke upar ruk gaya.
+[serious] Valmiki Ramayan ke Uttar Kand ke anusaar, Kuber ji ko harakar Ravan ji Pushpak Viman mein ja rahe the... ki achanak viman Kailash ke upar ruk gaya.
 
-[dramatic] Nandi ne roka, aage Shiv ji ka dhaam hai. Ravan ne Nandi ka mazaak udaaya... [whispers] aur Nandi ne shraap diya: tumhara vinaash vaanar karenge!
+[dramatic] Nandi ji ne unhe roka, aage Mahadev ka dhaam hai. Ravan ji ne Nandi ji ka upahaas kiya... [whispers] aur Nandi ji ne shraap diya: aapka vinaash vaanar karenge!
 
-[dramatic] Gusse mein Ravan ne poora Kailash parvat hi utha liya!
+[dramatic] Krodh mein Ravan ji ne poora Kailash parvat hi utha liya!
 
-[serious] Shiv ji ne bas apne pair ke angoothe se parvat dabaaya... aur Ravan ki bhujaayein uske neeche dab gayi.
+[serious] Mahadev ne bas apne pair ke angoothe se parvat dabaaya... aur Ravan ji ki bhujaayein uske neeche dab gayi.
 
-[sad] Dard se Ravan itni zor se chillaaya, ki teeno lok kaanp uthe.
+[sad] Peeda se Ravan ji itni zor se pukaare, ki teeno lok kaanp uthe.
 
-[softly] Phir mantriyon ki salaah par, usne saalon tak Shiv ji ki stuti ki.
+[softly] Phir mantriyon ki salaah par, unhone saalon tak Mahadev ki stuti ki.
 
-[warm] Shiv ji prasann hue. Unhone use naam diya, Ravan, yaani jo sabko rulaaye. Aur diya ek divya talwar, Chandrahas.
+[warm] Mahadev prasann hue. Unhone Ravan ji ko naam diya, Ravan, yaani jinki pukaar se sab kaanp uthe. Aur diya ek divya khadg, Chandrahas.
 
-[serious] Aur amar hone ka vardaan? [pause] Woh Shiv ji ne nahi... Brahma ji ne diya tha.
+[serious] Aur amar hone ka vardaan? [pause] Woh Mahadev ne nahi... Brahma ji ne diya tha.
 
-[thoughtful] Toh Shiv ji ka vardaan, Ravan ki bhakti ka phal tha... aur Nandi ka shraap, uske ahankaar ka.
+[thoughtful] Toh Mahadev ka vardaan, Ravan ji ki bhakti ka phal tha... aur Nandi ji ka shraap, unke ahankaar ka.
 
 [excited] Share karo ye video taaki sabko pata chal sake, aur aise hi kathaon ke peeche ke "kyun" jaanne ke liye Whysplained ko subscribe karo! [proud] Har Har Mahadev!
 
@@ -50,3 +50,6 @@
 | Near-immortality boon (no god, danava, yaksha etc. could kill him) from Brahma | Uttara Kanda 10 |
 
 Notes: "saalon tak" stands for Valmiki's thousand years. Shiv Tandav Stotram authorship is tradition, not Valmiki — left out (optional belief line).
+
+
+Style rule (user, 2026-12-02): respectful language for every character: -ji on names, unhone/unka/unki, no blunt or mocking verbs.
