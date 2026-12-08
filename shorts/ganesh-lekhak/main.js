@@ -344,7 +344,22 @@ const CAPY = 1385;
 function caps(t) { pages.forEach((pg, i) => { const t0 = pg[0].s, t1 = i + 1 < pages.length ? Math.min(pages[i + 1][0].s - .05, pg[pg.length - 1].e + .6) : pg[pg.length - 1].e + .6; const on = t >= t0 - .05 && t < t1 && !THUMB; vis(capEls[i].g, on);
   if (on) { Tf(capEls[i].g, `translate(540 ${CAPY})`); pg.forEach((w, k) => capEls[i].ts[k].setAttribute('fill', t >= w.s && t < (pg[k + 1] ? pg[k + 1].s : t1) ? '#FFD400' : '#FFFFFF')); } }); }
 
-window.renderAt = t => { SC.forEach((s, i) => { const t0 = c.sc[i], t1 = i + 1 < SC.length ? c.sc[i + 1] + WIPE : 1e9; const on = t >= t0 && t < t1; vis(s.g, on);
+let TH = null;
+if (THUMB) { const p = G(S); el('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: '#FFD400' }, p); const R = rays(p, 540, 1150, '#FFFFFF', .35, 20); R(0);
+  el('path', { d: 'M-60 1470 Q540 1380 1140 1470 L1140 2000 L-60 2000Z', fill: '#F2B92B' }, p);
+  hl(p, 600, 1120, 380, 'haloW');
+  const v = Vyas(G(p)); tf(v.g, 205, 1450, .5); v.upd(2, { talk: false, look: .6 });
+  const gn = Ganesh(G(p)); tf(gn.g, 610, 1450, .74); gn.upd(2.2, { look: -.2 });
+  const scr = G(p); el('rect', { x: -150, y: -22, width: 300, height: 44, rx: 6, fill: '#FFF8E6', stroke: '#D9C59B', 'stroke-width': 3 }, scr); for (let i = 0; i < 3; i++) el('path', { d: `M${-125} ${-8 + i * 9} L${90 - i * 30} ${-8 + i * 9}`, stroke: '#B08A4E', 'stroke-width': 3 }, scr); el('rect', { x: -164, y: -28, width: 22, height: 56, rx: 9, fill: '#B07A45' }, scr); tf(scr, 560, 1418, 1, 1, -3);
+  const q = G(p); big(q, '?', 300, RUBY, INK); tf(q, 935, 1180, 1, 1, 12);
+  const h1 = G(p); big(h1, 'KYA GANESH JI NE', 68, INK, '#FFFFFF'); tf(h1, 540, 600, 1);
+  const h2 = G(p); big(h2, 'MAHABHARAT', 128, RUBY, INK); tf(h2, 540, 735, 1);
+  const h3 = G(p); big(h3, 'LIKHI THI?', 80, INK, '#FFFFFF'); tf(h3, 540, 835, 1);
+  const ep = G(p); el('rect', { x: -110, y: -52, width: 220, height: 104, rx: 18, fill: RUBY, stroke: '#FFFFFF', 'stroke-width': 8 }, ep); TX(ep, 0, 24, 'EP-3', 66, '#FFFFFF'); tf(ep, 170, 485, 1, 1, -8);
+  const sr = G(p); TX(sr, 0, 0, 'MAHABHARAT SERIES', 34, INK); tf(sr, 650, 498, 1);
+  const br = G(p); big(br, 'WHYSPLAINED', 64, INK, '#FFFFFF'); tf(br, 540, 1720, 1);
+  TH = p; }
+window.renderAt = t => { if (THUMB) { SC.forEach(s => vis(s.g, false)); caps(-9); return; } SC.forEach((s, i) => { const t0 = c.sc[i], t1 = i + 1 < SC.length ? c.sc[i + 1] + WIPE : 1e9; const on = t >= t0 && t < t1; vis(s.g, on);
     if (!on) return; if (i > 0) { s.g.setAttribute('clip-path', `url(#${s.id})`); s.circ.setAttribute('r', f3(2300 * E.ioC(inv(t0, t0 + WIPE, t)))); }
     s.upd(t); });
   caps(t); };
