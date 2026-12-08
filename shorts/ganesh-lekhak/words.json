@@ -1,5 +1,5 @@
 {
- "duration": 67.2,
+ "duration": 68.358,
  "lines": [
   "Kya sach mein Ganesh ji ne Mahabharat likhi thi? Jawab utna seedha nahi, jitna hum sochte hain!",
   "Katha ke anusaar, Ved Vyas ji ke mann mein poora Mahabharat taiyaar tha... par itne vishaal granth ko likhe kaun?",
@@ -1079,55 +1079,55 @@
    "w": "yahi",
    "line": 9,
    "s": 65.4,
-   "e": 65.592
+   "e": 65.691
   },
   {
    "w": "kahani",
    "line": 9,
-   "s": 65.592,
-   "e": 65.847
+   "s": 65.691,
+   "e": 66.08
   },
   {
    "w": "ko",
    "line": 9,
-   "s": 65.847,
-   "e": 65.975
+   "s": 66.08,
+   "e": 66.274
   },
   {
    "w": "sahi",
    "line": 9,
-   "s": 65.975,
-   "e": 66.167
+   "s": 66.274,
+   "e": 66.566
   },
   {
    "w": "tarah",
    "line": 9,
-   "s": 66.167,
-   "e": 66.391
+   "s": 66.566,
+   "e": 66.906
   },
   {
    "w": "sunne",
    "line": 9,
-   "s": 66.391,
-   "e": 66.615
+   "s": 66.906,
+   "e": 67.246
   },
   {
    "w": "ka",
    "line": 9,
-   "s": 66.615,
-   "e": 66.743
+   "s": 67.246,
+   "e": 67.44
   },
   {
    "w": "tareeka",
    "line": 9,
-   "s": 66.743,
-   "e": 67.03
+   "s": 67.44,
+   "e": 67.877
   },
   {
    "w": "hai.",
    "line": 9,
-   "s": 67.03,
-   "e": 67.19
+   "s": 67.877,
+   "e": 68.12
   }
  ]
 }
