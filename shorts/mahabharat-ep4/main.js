@@ -225,7 +225,20 @@ const capEls = pages.map(pg => { const g = G(CAP); const str = pg.map(w => w.w.r
 function caps(t) { pages.forEach((pg, i) => { const t0 = pg[0].s, t1 = i + 1 < pages.length ? Math.min(pages[i + 1][0].s - .05, pg[pg.length - 1].e + .6) : pg[pg.length - 1].e + .6; const on = t >= t0 - .05 && t < t1 && !THUMB; vis(capEls[i].g, on);
   if (on) { Tf(capEls[i].g, 'translate(540 1385)'); pg.forEach((w, k) => capEls[i].ts[k].setAttribute('fill', t >= w.s && t < (pg[k + 1] ? pg[k + 1].s : t1) ? '#FFD400' : '#FFFFFF')); } }); }
 
-window.renderAt = t => { SC.forEach((s, i) => { const t0 = c.sc[i], t1 = i + 1 < SC.length ? c.sc[i + 1] + WIPE : 1e9; const on = t >= t0 && t < t1; vis(s.g, on);
+if (THUMB) { const p = G(S); el('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: 'url(#skyNight)' }, p); for (let i = 0; i < 70; i++) { const r = rng(i + 9); el('circle', { cx: r() * 1080, cy: r() * 1400, r: 1.5 + r() * 3, fill: '#FFFFFF', opacity: .3 + r() * .6 }, p); }
+  hl(p, 680, 1180, 520, 'haloR'); el('path', { d: 'M-60 1450 Q540 1390 1140 1450 L1140 2000 L-60 2000Z', fill: '#241E46' }, p);
+  const kd = Kund(G(p)); tf(kd.g, 700, 1450, 1.35); kd.upd(.4);
+  const cb = el('path', { d: SH.cobra, fill: '#2E8A6E', stroke: '#FFFFFF', 'stroke-width': 5 }, p); tf(cb, 740, 1150, 1.5, 1.5, 4); const ey = G(p); for (const x of [-16, 20]) el('circle', { cx: x, cy: -110, r: 7, fill: '#FFD400' }, ey); Tf(ey, 'translate(740 1150) scale(1.5) rotate(4)');
+  for (const [x, y, r] of [[470, 990, 35], [960, 960, -40], [540, 1150, 60], [960, 1200, -70]]) { const sn = G(p); el('path', { d: SH.snakeS, fill: '#3FA45B', stroke: '#1E5A3A', 'stroke-width': 3 }, sn); tf(sn, x, y, .6, .6, r); }
+  const j = Janamejay(G(p)); tf(j.g, 230, 1450, .5); j.upd(1.1); const brows = G(j.head); for (const sd of [-1, 1]) el('path', { d: `M${sd * 10} -24 L${sd * 46} -38`, stroke: '#1E1414', 'stroke-width': 8, 'stroke-linecap': 'round' }, brows);
+  const h1 = G(p); big(h1, 'MAHABHARAT', 128, '#FFD400', '#B8323F'); tf(h1, 540, 690, 1);
+  const h2 = G(p); big(h2, 'PEHLI BAAR KAHAN', 66, '#FFFFFF', '#000000'); tf(h2, 540, 785, 1);
+  const h3 = G(p); big(h3, 'SUNAAYI GAYI?', 74, '#FFD400', '#B8323F'); tf(h3, 540, 872, 1);
+  const ep = G(p); el('rect', { x: -110, y: -52, width: 220, height: 104, rx: 18, fill: RUBY, stroke: '#FFFFFF', 'stroke-width': 8 }, ep); TX(ep, 0, 24, 'EP-4', 66, '#FFFFFF'); tf(ep, 170, 490, 1, 1, -8);
+  const sr = G(p); TX(sr, 0, 0, 'MAHABHARAT SERIES', 34, '#FFFFFF'); tf(sr, 650, 505, 1);
+  const tg = pill(p, 'SARP-YAGYA', 44, '#FF8A3D', INK); tf(tg, 720, 1405, 1);
+  const br = G(p); big(br, 'WHYSPLAINED', 64, '#FFD400', '#000000'); tf(br, 540, 1720, 1); }
+window.renderAt = t => { if (THUMB) { SC.forEach(s => vis(s.g, false)); caps(-9); return; } SC.forEach((s, i) => { const t0 = c.sc[i], t1 = i + 1 < SC.length ? c.sc[i + 1] + WIPE : 1e9; const on = t >= t0 && t < t1; vis(s.g, on);
     if (!on) return; if (i > 0) { s.g.setAttribute('clip-path', `url(#${s.id})`); s.circ.setAttribute('r', f3(2300 * E.ioC(inv(t0, t0 + WIPE, t)))); }
     s.upd(t); });
   caps(t); };
