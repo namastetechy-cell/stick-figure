@@ -161,7 +161,14 @@ const capEls = pages.map(pg => { const g = G(CAP); const str = pg.map(w => w.w.r
 function caps(t) { pages.forEach((pg, i) => { const t0 = pg[0].s, t1 = i + 1 < pages.length ? Math.min(pages[i + 1][0].s - .05, pg[pg.length - 1].e + .6) : pg[pg.length - 1].e + .6; const on = t >= t0 - .05 && t < t1 && !THUMB; vis(capEls[i].g, on);
   if (on) { Tf(capEls[i].g, 'translate(540 1385)'); pg.forEach((w, k) => capEls[i].ts[k].setAttribute('fill', t >= w.s && t < (pg[k + 1] ? pg[k + 1].s : t1) ? '#FFD400' : '#FFFFFF')); } }); }
 
-window.renderAt = t => { SC.forEach((s, i) => { const t0 = c.sc[i], t1 = i + 1 < SC.length ? c.sc[i + 1] + WIPE : 1e9; const on = t >= t0 && t < t1; vis(s.g, on);
+if (THUMB) { const p = G(S); el('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: '#13244A' }, p);
+  hl(p, 540, 1120, 430, 'haloB');
+  const gg = Ganga(G(p)); tf(gg.g, 540, 1440, .66); gg.upd(.3);
+  const ep = pill(p, 'EP-5', 40, RUBY, '#FFFFFF'); tf(ep, 540, 500, 1);
+  TX(p, 540, 625, 'GANGA JI KI', 64, '#FFFFFF');
+  TX(p, 540, 765, 'EK SHART', 150, '#FFD400');
+  TX(p, 540, 1700, 'WHYSPLAINED', 48, '#FFFFFF').setAttribute('opacity', .8); }
+window.renderAt = t => { if (THUMB) { SC.forEach(s => vis(s.g, false)); caps(-9); return; } SC.forEach((s, i) => { const t0 = c.sc[i], t1 = i + 1 < SC.length ? c.sc[i + 1] + WIPE : 1e9; const on = t >= t0 && t < t1; vis(s.g, on);
     if (!on) return; if (i > 0) { s.g.setAttribute('clip-path', `url(#${s.id})`); s.circ.setAttribute('r', f3(2300 * E.ioC(inv(t0, t0 + WIPE, t)))); }
     s.upd(t); });
   caps(t); };
