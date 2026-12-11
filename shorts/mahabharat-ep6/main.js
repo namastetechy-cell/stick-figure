@@ -160,9 +160,9 @@ if (THUMB) { const p = G(S); el('rect', { x: 0, y: 0, width: 1080, height: 1920,
   for (let i = 0; i < 7; i++) { const a = Math.PI * (1.1 + i * .133); const st = el('path', { d: SH.star, fill: GOLD, stroke: '#FFFFFF', 'stroke-width': 6 }, p); tf(st, 540 + 380 * Math.cos(a), 1180 + 260 * Math.sin(a), .3, undefined, i * 9); }
   el('path', { d: 'M-60 1330 Q540 1290 1140 1330 L1140 2000 L-60 2000Z', fill: '#2E4A86' }, p);
   const gg = Ganga(G(p)); tf(gg.g, 540, 1440, .62); gg.upd(.3); const o = orb(p, 1.3); tf(o, 452, 1085, 1);
-  const ep = pill(p, 'EP-6', 40, RUBY, '#FFFFFF'); tf(ep, 540, 500, 1);
-  TX(p, 540, 625, 'MAA NE 7 BACHCHE', 60, '#FFFFFF');
-  TX(p, 540, 760, 'NADI MEIN KYUN?', 100, '#FFD400');
+  const ep = pill(p, 'EP-6', 40, RUBY, '#FFFFFF'); tf(ep, 540, 470, 1);
+  TX(p, 540, 585, 'MAHABHARAT ME', 54, '#F48FB1'); TX(p, 540, 670, 'MAA NE 7 BACHCHE', 60, '#FFFFFF');
+  TX(p, 540, 800, 'NADI MEIN KYUN?', 100, '#FFD400');
   TX(p, 540, 1700, 'WHYSPLAINED', 48, '#FFFFFF').setAttribute('opacity', .8); }
 window.renderAt = t => { if (THUMB) { SC.forEach(s => vis(s.g, false)); caps(-9); return; } SC.forEach((s, i) => { const t0 = c.sc[i], t1 = i + 1 < SC.length ? c.sc[i + 1] + WIPE : 1e9; const on = t >= t0 && t < t1; vis(s.g, on);
     if (!on) return; if (i > 0) { s.g.setAttribute('clip-path', `url(#${s.id})`); s.circ.setAttribute('r', f3(2300 * E.ioC(inv(t0, t0 + WIPE, t)))); }
