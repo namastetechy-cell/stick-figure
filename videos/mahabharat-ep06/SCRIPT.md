@@ -1,27 +1,25 @@
 # Mahabharat: Kahani, Kirdaar aur Karma — Ep 06
-## Ganga ne apne saat bachchon ko nadi mein kyun bahaaya? Is episode ka textual context kya hai? — SCRIPT v1 (2026-12-11)
+## Ganga ne apne saat bachchon ko nadi mein kyun bahaaya? Is episode ka textual context kya hai? — SCRIPT v2 (2026-12-11, user's final edit)
 
 9:16, Hinglish, ElevenLabs v3. ~58-60 s. Roadmap format: Hook / Context / Story / Payoff / CTA / Lesson.
 Style: respectful, "ji" used sparingly (titles Devi / Raja and respectful verbs instead). Sensitive episode: no graphic wording or visuals.
 
-## Voice copy (ElevenLabs v3, paste-ready)
+## Voice copy — FINAL (user's edit: Devanagari for a few words, lesson before the CTA)
 [curious] Ek maa ne apne saat navjaat bachchon ko, ek-ek karke, nadi ko samarpit kar diya... [pause] aur pita kuch bol bhi nahi sake. Kyun?
 
 [mysterious] Yeh kahani hai Devi Ganga aur Raja Shantanu ki. Vivaah ki shart thi: Shantanu kabhi unhe rokenge nahi, kabhi koi prashn nahi poochhenge.
 
-[sad] Adi Parv ke anusaar, pehla putra janma... aur Ganga use nadi mein le gayi. Phir doosra, teesra... saat baar yahi hua.
+[sad] Adi पर्व ke anusaar, pehla putra janma... aur Ganga use नदी mein le gayi. Phir doosra, teesra... saat baar yahi hua.
 
-[serious] Shantanu ka mann rota raha, par vachan ne unke hoth band rakhe.
+[serious] Shantanu ka mann rota raha, par vachan ne unke hoth बंद rakhe.
 
 [dramatic] Aathve putra ke janm par, woh khud ko rok nahi paaye. Unhone Ganga ko rok liya!
 
 [mysterious] Tab Ganga ne raaz khola: yeh saaton bachche the shraapit Vasu devta. Maine unhe janm lete hi mukti di hai, jaisa unhone khud maanga tha.
 
-[warm] Vachan toota, toh Ganga ko jaana pada. Par aathve putra ko woh apne saath le gayi... aur saalon baad laut kar diya ek mahaan yoddha, Devavrat.
+[warm] Vachan toota, toh Ganga ko jaana पड़ा. Par aathve putra ko woh apne saath le gayi... aur saalon baad laut kar diya ek mahaan yoddha, Devavrat.
 
-[warm] Agle episode mein jaaniye, isi Devavrat ne Bhishm pratigya kyun li. Whysplained ko subscribe karo, aur "Mahabharat: Kahani, Kirdaar aur Karma" dekhte rahiye!
-
-[thoughtful] Kabhi chup rehna vachan nibhaana hota hai... aur kabhi bolna, dharm.
+[warm] Agle shorts me jaaniye, isi Devavrat ne Bhishm pratigya kyun li. [thoughtful] Kabhi chup rehna vachan nibhaana hota hai... aur kabhi bolna, dharm. Whysplained ko subscribe karo, aur "Mahabharat: Kahani, Kirdaar aur Karma" dekhte rahiye!
 
 ## On-screen notes
 - "Mahabharat, Adi Parv (BORI Critical Edition)"
