@@ -1,0 +1,525 @@
+{
+ "duration": 46.37,
+ "estimated": true,
+ "lines": [
+  "Paatal lok ki vedi par, Ram aur Lakshman bandhe the.",
+  "Ahiravan ki talwaar uthi... par Hanuman pehle hi pahunch chuke the.",
+  "Ahiravan ki jaan paanch deepakon mein thi. Paanch dishaon mein, paanch diye.",
+  "Inhe ek saath bujhana tha. Tab Hanuman ne liya Panchmukhi roop.",
+  "Dakshin mein Narasimha. Paschim mein Garud. Uttar mein Varaah. Aakaash mein Hayagreev. Aur Purv mein khud Hanuman.",
+  "Ek hi phoonk mein paanchon diye bujhe... aur Ahiravan ka ant hua.",
+  "Har disha se raksha karne waala roop. Follow karo. Jai Panchmukhi Hanuman!"
+ ],
+ "words": [
+  {
+   "w": "Paatal",
+   "s": 0.35,
+   "e": 0.792,
+   "line": 0
+  },
+  {
+   "w": "lok",
+   "s": 0.832,
+   "e": 1.118,
+   "line": 0
+  },
+  {
+   "w": "ki",
+   "s": 1.158,
+   "e": 1.392,
+   "line": 0
+  },
+  {
+   "w": "vedi",
+   "s": 1.432,
+   "e": 1.77,
+   "line": 0
+  },
+  {
+   "w": "par,",
+   "s": 1.81,
+   "e": 2.096,
+   "line": 0
+  },
+  {
+   "w": "Ram",
+   "s": 2.336,
+   "e": 2.622,
+   "line": 0
+  },
+  {
+   "w": "aur",
+   "s": 2.662,
+   "e": 2.948,
+   "line": 0
+  },
+  {
+   "w": "Lakshman",
+   "s": 2.988,
+   "e": 3.534,
+   "line": 0
+  },
+  {
+   "w": "bandhe",
+   "s": 3.574,
+   "e": 4.016,
+   "line": 0
+  },
+  {
+   "w": "the.",
+   "s": 4.056,
+   "e": 4.342,
+   "line": 0
+  },
+  {
+   "w": "Ahiravan",
+   "s": 5.152,
+   "e": 5.698,
+   "line": 1
+  },
+  {
+   "w": "ki",
+   "s": 5.738,
+   "e": 5.972,
+   "line": 1
+  },
+  {
+   "w": "talwaar",
+   "s": 6.012,
+   "e": 6.506,
+   "line": 1
+  },
+  {
+   "w": "uthi...",
+   "s": 6.546,
+   "e": 6.884,
+   "line": 1
+  },
+  {
+   "w": "par",
+   "s": 7.474,
+   "e": 7.76,
+   "line": 1
+  },
+  {
+   "w": "Hanuman",
+   "s": 7.8,
+   "e": 8.294,
+   "line": 1
+  },
+  {
+   "w": "pehle",
+   "s": 8.334,
+   "e": 8.724,
+   "line": 1
+  },
+  {
+   "w": "hi",
+   "s": 8.764,
+   "e": 8.998,
+   "line": 1
+  },
+  {
+   "w": "pahunch",
+   "s": 9.038,
+   "e": 9.532,
+   "line": 1
+  },
+  {
+   "w": "chuke",
+   "s": 9.572,
+   "e": 9.962,
+   "line": 1
+  },
+  {
+   "w": "the.",
+   "s": 10.002,
+   "e": 10.288,
+   "line": 1
+  },
+  {
+   "w": "Ahiravan",
+   "s": 11.098,
+   "e": 11.644,
+   "line": 2
+  },
+  {
+   "w": "ki",
+   "s": 11.684,
+   "e": 11.918,
+   "line": 2
+  },
+  {
+   "w": "jaan",
+   "s": 11.958,
+   "e": 12.296,
+   "line": 2
+  },
+  {
+   "w": "paanch",
+   "s": 12.336,
+   "e": 12.778,
+   "line": 2
+  },
+  {
+   "w": "deepakon",
+   "s": 12.818,
+   "e": 13.364,
+   "line": 2
+  },
+  {
+   "w": "mein",
+   "s": 13.404,
+   "e": 13.742,
+   "line": 2
+  },
+  {
+   "w": "thi.",
+   "s": 13.782,
+   "e": 14.068,
+   "line": 2
+  },
+  {
+   "w": "Paanch",
+   "s": 14.528,
+   "e": 14.97,
+   "line": 2
+  },
+  {
+   "w": "dishaon",
+   "s": 15.01,
+   "e": 15.504,
+   "line": 2
+  },
+  {
+   "w": "mein,",
+   "s": 15.544,
+   "e": 15.882,
+   "line": 2
+  },
+  {
+   "w": "paanch",
+   "s": 16.122,
+   "e": 16.564,
+   "line": 2
+  },
+  {
+   "w": "diye.",
+   "s": 16.604,
+   "e": 16.942,
+   "line": 2
+  },
+  {
+   "w": "Inhe",
+   "s": 17.752,
+   "e": 18.09,
+   "line": 3
+  },
+  {
+   "w": "ek",
+   "s": 18.13,
+   "e": 18.364,
+   "line": 3
+  },
+  {
+   "w": "saath",
+   "s": 18.404,
+   "e": 18.794,
+   "line": 3
+  },
+  {
+   "w": "bujhana",
+   "s": 18.834,
+   "e": 19.328,
+   "line": 3
+  },
+  {
+   "w": "tha.",
+   "s": 19.368,
+   "e": 19.654,
+   "line": 3
+  },
+  {
+   "w": "Tab",
+   "s": 20.114,
+   "e": 20.4,
+   "line": 3
+  },
+  {
+   "w": "Hanuman",
+   "s": 20.44,
+   "e": 20.934,
+   "line": 3
+  },
+  {
+   "w": "ne",
+   "s": 20.974,
+   "e": 21.208,
+   "line": 3
+  },
+  {
+   "w": "liya",
+   "s": 21.248,
+   "e": 21.586,
+   "line": 3
+  },
+  {
+   "w": "Panchmukhi",
+   "s": 21.626,
+   "e": 22.276,
+   "line": 3
+  },
+  {
+   "w": "roop.",
+   "s": 22.316,
+   "e": 22.654,
+   "line": 3
+  },
+  {
+   "w": "Dakshin",
+   "s": 23.464,
+   "e": 23.958,
+   "line": 4
+  },
+  {
+   "w": "mein",
+   "s": 23.998,
+   "e": 24.336,
+   "line": 4
+  },
+  {
+   "w": "Narasimha.",
+   "s": 24.376,
+   "e": 24.974,
+   "line": 4
+  },
+  {
+   "w": "Paschim",
+   "s": 25.434,
+   "e": 25.928,
+   "line": 4
+  },
+  {
+   "w": "mein",
+   "s": 25.968,
+   "e": 26.306,
+   "line": 4
+  },
+  {
+   "w": "Garud.",
+   "s": 26.346,
+   "e": 26.736,
+   "line": 4
+  },
+  {
+   "w": "Uttar",
+   "s": 27.196,
+   "e": 27.586,
+   "line": 4
+  },
+  {
+   "w": "mein",
+   "s": 27.626,
+   "e": 27.964,
+   "line": 4
+  },
+  {
+   "w": "Varaah.",
+   "s": 28.004,
+   "e": 28.446,
+   "line": 4
+  },
+  {
+   "w": "Aakaash",
+   "s": 28.906,
+   "e": 29.4,
+   "line": 4
+  },
+  {
+   "w": "mein",
+   "s": 29.44,
+   "e": 29.778,
+   "line": 4
+  },
+  {
+   "w": "Hayagreev.",
+   "s": 29.818,
+   "e": 30.416,
+   "line": 4
+  },
+  {
+   "w": "Aur",
+   "s": 30.876,
+   "e": 31.162,
+   "line": 4
+  },
+  {
+   "w": "Purv",
+   "s": 31.202,
+   "e": 31.54,
+   "line": 4
+  },
+  {
+   "w": "mein",
+   "s": 31.58,
+   "e": 31.918,
+   "line": 4
+  },
+  {
+   "w": "khud",
+   "s": 31.958,
+   "e": 32.296,
+   "line": 4
+  },
+  {
+   "w": "Hanuman.",
+   "s": 32.336,
+   "e": 32.83,
+   "line": 4
+  },
+  {
+   "w": "Ek",
+   "s": 33.64,
+   "e": 33.874,
+   "line": 5
+  },
+  {
+   "w": "hi",
+   "s": 33.914,
+   "e": 34.148,
+   "line": 5
+  },
+  {
+   "w": "phoonk",
+   "s": 34.188,
+   "e": 34.63,
+   "line": 5
+  },
+  {
+   "w": "mein",
+   "s": 34.67,
+   "e": 35.008,
+   "line": 5
+  },
+  {
+   "w": "paanchon",
+   "s": 35.048,
+   "e": 35.594,
+   "line": 5
+  },
+  {
+   "w": "diye",
+   "s": 35.634,
+   "e": 35.972,
+   "line": 5
+  },
+  {
+   "w": "bujhe...",
+   "s": 36.012,
+   "e": 36.402,
+   "line": 5
+  },
+  {
+   "w": "aur",
+   "s": 36.992,
+   "e": 37.278,
+   "line": 5
+  },
+  {
+   "w": "Ahiravan",
+   "s": 37.318,
+   "e": 37.864,
+   "line": 5
+  },
+  {
+   "w": "ka",
+   "s": 37.904,
+   "e": 38.138,
+   "line": 5
+  },
+  {
+   "w": "ant",
+   "s": 38.178,
+   "e": 38.464,
+   "line": 5
+  },
+  {
+   "w": "hua.",
+   "s": 38.504,
+   "e": 38.79,
+   "line": 5
+  },
+  {
+   "w": "Har",
+   "s": 39.6,
+   "e": 39.886,
+   "line": 6
+  },
+  {
+   "w": "disha",
+   "s": 39.926,
+   "e": 40.316,
+   "line": 6
+  },
+  {
+   "w": "se",
+   "s": 40.356,
+   "e": 40.59,
+   "line": 6
+  },
+  {
+   "w": "raksha",
+   "s": 40.63,
+   "e": 41.072,
+   "line": 6
+  },
+  {
+   "w": "karne",
+   "s": 41.112,
+   "e": 41.502,
+   "line": 6
+  },
+  {
+   "w": "waala",
+   "s": 41.542,
+   "e": 41.932,
+   "line": 6
+  },
+  {
+   "w": "roop.",
+   "s": 41.972,
+   "e": 42.31,
+   "line": 6
+  },
+  {
+   "w": "Follow",
+   "s": 42.77,
+   "e": 43.212,
+   "line": 6
+  },
+  {
+   "w": "karo.",
+   "s": 43.252,
+   "e": 43.59,
+   "line": 6
+  },
+  {
+   "w": "Jai",
+   "s": 44.05,
+   "e": 44.336,
+   "line": 6
+  },
+  {
+   "w": "Panchmukhi",
+   "s": 44.376,
+   "e": 45.026,
+   "line": 6
+  },
+  {
+   "w": "Hanuman!",
+   "s": 45.066,
+   "e": 45.56,
+   "line": 6
+  }
+ ]
+}
