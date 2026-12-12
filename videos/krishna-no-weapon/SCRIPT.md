@@ -35,3 +35,30 @@ Strict-accuracy alternative for line 1: "जबकि वे सबसे शक
 | The offer (Narayani army vs Krishna unarmed), Arjun chooses Krishna | Udyoga Parva (Ganguli section 7) |
 | Krishna as charioteer; the Gita | Bhishma Parva (Bhagavad Gita) |
 Notes: the "one day" line is dramatic framing; the last line is reflection. Follow-up idea: Krishna rushing at Bhishm with a chariot wheel (Bhishma Parva) — "Kya Krishna ne apni pratigya todi thi?"
+
+## v2 — multi-voice version (2026-12-12, user request: dialogue in separate voices)
+Narrator: [curious] महाभारत के युद्ध में श्रीकृष्ण ने शस्त्र क्यों नहीं उठाया? [pause] जबकि वे सबसे शक्तिशाली योद्धा माने जाते थे।
+
+Narrator: [mysterious] उद्योग पर्व के अनुसार, युद्ध से पहले दुर्योधन और अर्जुन, दोनों सहायता माँगने द्वारका पहुँचे। श्रीकृष्ण सो रहे थे। दुर्योधन सिरहाने बैठे, और अर्जुन चरणों के पास।
+
+Narrator: [serious] श्रीकृष्ण जागे, तो उनकी नज़र पहले अर्जुन पर पड़ी।
+
+Duryodhan: [proud] वासुदेव, मैं पहले आया हूँ! इसलिए सहायता पर पहला अधिकार मेरा है।
+
+Krishna: [calm, gentle smile] तुम पहले आए, यह सच है दुर्योधन... पर मैंने पहले अर्जुन को देखा। इसलिए मैं दोनों की सहायता करूँगा।
+
+Krishna: [warm] एक ओर मेरी विशाल नारायणी सेना है... और दूसरी ओर मैं अकेला, जो युद्ध में शस्त्र नहीं उठाऊँगा। अर्जुन छोटे हैं, इसलिए पहले वे चुनेंगे।
+
+Arjun: [respectful, firm] केशव, मुझे केवल आप चाहिए।
+
+Narrator: [dramatic] और दुर्योधन ख़ुशी-ख़ुशी पूरी सेना लेकर लौट गए।
+
+Narrator: [thoughtful] यानी श्रीकृष्ण ने दोनों पक्षों के साथ न्याय किया। और यही चुनाव बता गया कि किसे शक्ति चाहिए थी... और किसे मार्गदर्शन।
+
+Narrator: [warm] श्रीकृष्ण ने शस्त्र नहीं उठाया, पर अर्जुन के सारथी बने... और उसी रथ पर गीता का उपदेश दिया।
+
+Narrator: [serious] क्योंकि कभी-कभी युद्ध शस्त्र से नहीं... सही दिशा से जीता जाता है।
+
+Voices: Narrator (deep, calm), Krishna (soft, warm, authority — keep the same across the series), Duryodhan (strong, proud), Arjun (young, respectful, firm).
+ElevenLabs: Text to Dialogue (v3) with 4 speakers, or Studio with a voice per paragraph; remove the name labels before generating.
+Dialogue source: Udyoga Parva, Ganguli section 7 (Duryodhan claims he came first; Krishna saw Arjun first; the younger chooses first; Arjun chooses Krishna).
