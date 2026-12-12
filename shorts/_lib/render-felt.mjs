@@ -1,5 +1,5 @@
 // Self-contained renderer for HTML/SVG shorts that expose window.renderAt(t), window.DEMO and window.__ready.
-// usage: node _lib/render-felt.mjs <episode-dir> <out.mp4> [--scale=0.5] [--from=s] [--to=s] [--workers=4] [--stills=t1,t2,...] [--audio=file.wav]
+// usage: node _lib/render-felt.mjs <episode-dir> <out.mp4> [--scale=0.5] [--from=s] [--to=s] [--workers=4] [--stills=t1,t2,...] [--audio=file.wav] [--crf=25]
 // Serves the shorts/ folder, opens <episode-dir>/index.html in Chromium, screenshots every frame and pipes to ffmpeg.
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { spawn } from 'child_process'; import { createRequire } from 'module';
 const require = createRequire(import.meta.url); const { chromium } = require('playwright');
@@ -22,7 +22,7 @@ const fps = demo.fps, f0 = Math.floor((+(opt.from || 0)) * fps), f1 = Math.ceil(
 const nw = Math.max(1, Math.min(+(opt.workers || 4), N)), chunk = Math.ceil(N / nw), tmp = fs.mkdtempSync(path.join(outDir, '.seg-')); console.log(`${N} frames @${fps}fps, ${W}x${H}, ${nw} workers`);
 const t0 = Date.now(); let done = 0;
 await Promise.all(Array.from({ length: nw }, async (_, k) => { const a = f0 + k * chunk, b = Math.min(f1, a + chunk); if (a >= b) return; const pg = k === 0 ? first : await openPage();
-  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', path.join(tmp, `s${k}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(opt.crf || 25), '-pix_fmt', 'yuv420p', path.join(tmp, `s${k}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] });
   const closed = new Promise(ok => ff.on('close', ok));
   for (let f = a; f < b; f++) { const buf = await shot(pg, f / fps); if (!ff.stdin.write(buf)) await new Promise(ok => ff.stdin.once('drain', ok)); if (++done % 60 === 0) console.log(`${done}/${N}  ${((Date.now() - t0) / done).toFixed(0)} ms/frame`); }
   ff.stdin.end(); await closed; }));
