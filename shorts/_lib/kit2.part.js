@@ -47,8 +47,12 @@ function King(p, o = {}) { const g = G(p); const sk = o.skin || '#C98B5E', rb = 
   if (o.mustache !== false && !o.beard) el('path', { d: 'M-38 32 Q-18 20 0 30 Q18 20 38 32 Q46 24 50 16 Q42 40 18 38 Q0 42 -18 38 Q-42 40 -50 16 Q-46 24 -38 32Z', fill: '#1E1414' }, head);
   if (o.beard) { el('path', { d: 'M-66 10 Q-74 110 0 140 Q74 110 66 10 Q48 44 0 48 Q-48 44 -66 10Z', fill: o.beard }, head); el('path', { d: 'M-40 34 Q-20 22 0 32 Q20 22 40 34 Q20 42 0 38 Q-20 42 -40 34Z', fill: o.beard }, head); }
   const mo = el('path', { d: 'M-12 52 Q0 58 12 52', fill: 'none', stroke: '#6E3A2A', 'stroke-width': 4, 'stroke-linecap': 'round' }, head);
-  el('rect', { x: -72, y: -82, width: 144, height: 24, rx: 10, fill: GOLDD }, head);
-  el('path', { d: 'M-68 -72 L-52 -200 Q0 -240 52 -200 L68 -72Z', fill: GOLD }, head); el('circle', { cx: 0, cy: -132, r: 15, fill: o.gem || '#2E9C6B', stroke: GOLDL, 'stroke-width': 4 }, head); el('circle', { cx: 0, cy: -232, r: 11, fill: GOLD }, head);
+  if (o.turban) { const tc = o.turban, td = cmix(tc, '#000000', .25);
+    el('path', { d: 'M-80 -36 Q-96 -120 -40 -150 Q0 -168 40 -150 Q96 -120 80 -36 Q0 -70 -80 -36Z', fill: tc }, head);
+    for (const k of [0, 1, 2]) el('path', { d: `M-82 ${-50 - k * 30} Q0 ${-96 - k * 26} 82 ${-50 - k * 30}`, fill: 'none', stroke: td, 'stroke-width': 6, 'stroke-linecap': 'round' }, head);
+    el('circle', { cx: 0, cy: -98, r: 15, fill: o.gem || '#2E9C6B', stroke: GOLD, 'stroke-width': 5 }, head); el('path', { d: 'M0 -112 Q-14 -170 18 -196 Q6 -160 10 -112Z', fill: '#F2EFE8' }, head);
+  } else { el('rect', { x: -72, y: -82, width: 144, height: 24, rx: 10, fill: GOLDD }, head);
+  el('path', { d: 'M-68 -72 L-52 -200 Q0 -240 52 -200 L68 -72Z', fill: GOLD }, head); el('circle', { cx: 0, cy: -132, r: 15, fill: o.gem || '#2E9C6B', stroke: GOLDL, 'stroke-width': 4 }, head); el('circle', { cx: 0, cy: -232, r: 11, fill: GOLD }, head); }
   const o2 = { g, head }; o2.upd = (t, s = {}) => { eyes(t + .9, s.look || 0, s.closed || 0); vis(bN, !s.angry); vis(bA, !!s.angry); mo.setAttribute('d', s.angry ? 'M-12 56 Q0 48 12 56' : 'M-12 52 Q0 58 12 52'); Tf(head, `translate(0 ${f3(-645 + 2 * Math.sin(t * 1.6))}) rotate(${f3(s.bow || 0)})`); };
   return o2; }
 

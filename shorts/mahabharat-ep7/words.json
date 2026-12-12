@@ -1,0 +1,1181 @@
+{
+ "duration": 79.339,
+ "lines": [
+  "Ek raajkumar ne pita ki khushi ke liye apna raajya bhi chhoda... aur poori zindagi ka sukh bhi. Kyun?",
+  "Yeh kahani hai Devavrat ki, Raja Shantanu aur Devi Ganga ke putra, Hastinapur ke yuvraaj.",
+  "Adi Parv ke anusaar, ek din Yamuna ke kinaare Raja Shantanu ki mulaqat hui Satyavati se. Woh unse vivaah karna chahte the.",
+  "Par Satyavati ke pita, Nishadraj ne shart rakhi: Satyavati ka putra hi Hastinapur ka raja banega.",
+  "Shantanu yeh shart maan nahi sake, kyunki yuvraaj toh Devavrat the. Woh chup-chaap udaas rehne lage.",
+  "Devavrat ko jab kaaran pata chala, woh khud Nishadraj ke paas gaye. Unhone kaha: main raajgaddi ka adhikaar chhodta hoon.",
+  "Nishadraj ne phir poochha: aur aapke putra? Kya woh kabhi adhikaar nahi maangenge?",
+  "Tab Devavrat ne woh pratigya li, jisse teeno lok kaanp uthe: main aajeevan brahmachaari rahunga!",
+  "Devtaon ne pushp barsaaye aur unhe naam diya, Bhishm... yaani bheeshan pratigya lene waale. Aur pita Shantanu ne unhe vardaan diya, ichha-mrityu ka.",
+  "Kabhi ek tyaag... ek insaan ko itihaas bana deta hai. Agle short mein jaaniye, is pratigya ne Kuru vansh ka bhavishya kaise badla. Whysplained ko subscribe karo, aur Mahabharat: Kahani, Kirdaar aur Karma dekhte rahiye!"
+ ],
+ "words": [
+  {
+   "w": "Ek",
+   "line": 0,
+   "s": 0.05,
+   "e": 0.231
+  },
+  {
+   "w": "raajkumar",
+   "line": 0,
+   "s": 0.231,
+   "e": 0.729
+  },
+  {
+   "w": "ne",
+   "line": 0,
+   "s": 0.729,
+   "e": 0.91
+  },
+  {
+   "w": "pita",
+   "line": 0,
+   "s": 0.91,
+   "e": 1.182
+  },
+  {
+   "w": "ki",
+   "line": 0,
+   "s": 1.182,
+   "e": 1.363
+  },
+  {
+   "w": "khushi",
+   "line": 0,
+   "s": 1.363,
+   "e": 1.725
+  },
+  {
+   "w": "ke",
+   "line": 0,
+   "s": 1.725,
+   "e": 1.906
+  },
+  {
+   "w": "liye",
+   "line": 0,
+   "s": 1.906,
+   "e": 2.178
+  },
+  {
+   "w": "apna",
+   "line": 0,
+   "s": 2.178,
+   "e": 2.449
+  },
+  {
+   "w": "raajya",
+   "line": 0,
+   "s": 2.449,
+   "e": 2.811
+  },
+  {
+   "w": "bhi",
+   "line": 0,
+   "s": 2.811,
+   "e": 3.038
+  },
+  {
+   "w": "chhoda...",
+   "line": 0,
+   "s": 3.038,
+   "e": 3.4
+  },
+  {
+   "w": "aur",
+   "line": 0,
+   "s": 3.9,
+   "e": 4.16
+  },
+  {
+   "w": "poori",
+   "line": 0,
+   "s": 4.38,
+   "e": 4.68
+  },
+  {
+   "w": "zindagi",
+   "line": 0,
+   "s": 4.68,
+   "e": 5.066
+  },
+  {
+   "w": "ka",
+   "line": 0,
+   "s": 5.066,
+   "e": 5.238
+  },
+  {
+   "w": "sukh",
+   "line": 0,
+   "s": 5.238,
+   "e": 5.495
+  },
+  {
+   "w": "bhi.",
+   "line": 0,
+   "s": 5.495,
+   "e": 5.71
+  },
+  {
+   "w": "Kyun?",
+   "line": 0,
+   "s": 6.21,
+   "e": 6.51
+  },
+  {
+   "w": "Yeh",
+   "line": 1,
+   "s": 7.01,
+   "e": 7.28
+  },
+  {
+   "w": "kahani",
+   "line": 1,
+   "s": 7.28,
+   "e": 7.713
+  },
+  {
+   "w": "hai",
+   "line": 1,
+   "s": 7.713,
+   "e": 7.983
+  },
+  {
+   "w": "Devavrat",
+   "line": 1,
+   "s": 7.983,
+   "e": 8.524
+  },
+  {
+   "w": "ki,",
+   "line": 1,
+   "s": 8.524,
+   "e": 8.74
+  },
+  {
+   "w": "Raja",
+   "line": 1,
+   "s": 9.12,
+   "e": 9.461
+  },
+  {
+   "w": "Shantanu",
+   "line": 1,
+   "s": 9.461,
+   "e": 10.03
+  },
+  {
+   "w": "aur",
+   "line": 1,
+   "s": 10.25,
+   "e": 10.483
+  },
+  {
+   "w": "Devi",
+   "line": 1,
+   "s": 10.483,
+   "e": 10.762
+  },
+  {
+   "w": "Ganga",
+   "line": 1,
+   "s": 10.762,
+   "e": 11.088
+  },
+  {
+   "w": "ke",
+   "line": 1,
+   "s": 11.088,
+   "e": 11.274
+  },
+  {
+   "w": "putra,",
+   "line": 1,
+   "s": 11.274,
+   "e": 11.6
+  },
+  {
+   "w": "Hastinapur",
+   "line": 1,
+   "s": 12.01,
+   "e": 12.735
+  },
+  {
+   "w": "ke",
+   "line": 1,
+   "s": 12.735,
+   "e": 12.976
+  },
+  {
+   "w": "yuvraaj.",
+   "line": 1,
+   "s": 12.976,
+   "e": 13.52
+  },
+  {
+   "w": "Adi",
+   "line": 2,
+   "s": 13.98,
+   "e": 14.228
+  },
+  {
+   "w": "Parv",
+   "line": 2,
+   "s": 14.228,
+   "e": 14.525
+  },
+  {
+   "w": "ke",
+   "line": 2,
+   "s": 14.525,
+   "e": 14.724
+  },
+  {
+   "w": "anusaar,",
+   "line": 2,
+   "s": 14.724,
+   "e": 15.17
+  },
+  {
+   "w": "ek",
+   "line": 2,
+   "s": 15.43,
+   "e": 15.621
+  },
+  {
+   "w": "din",
+   "line": 2,
+   "s": 15.621,
+   "e": 15.859
+  },
+  {
+   "w": "Yamuna",
+   "line": 2,
+   "s": 15.859,
+   "e": 16.24
+  },
+  {
+   "w": "ke",
+   "line": 2,
+   "s": 16.24,
+   "e": 16.431
+  },
+  {
+   "w": "kinaare",
+   "line": 2,
+   "s": 16.431,
+   "e": 16.86
+  },
+  {
+   "w": "Raja",
+   "line": 2,
+   "s": 17.07,
+   "e": 17.377
+  },
+  {
+   "w": "Shantanu",
+   "line": 2,
+   "s": 17.377,
+   "e": 17.89
+  },
+  {
+   "w": "ki",
+   "line": 2,
+   "s": 17.89,
+   "e": 18.094
+  },
+  {
+   "w": "mulaqat",
+   "line": 2,
+   "s": 18.094,
+   "e": 18.556
+  },
+  {
+   "w": "hui",
+   "line": 2,
+   "s": 18.556,
+   "e": 18.812
+  },
+  {
+   "w": "Satyavati",
+   "line": 2,
+   "s": 18.812,
+   "e": 19.375
+  },
+  {
+   "w": "se.",
+   "line": 2,
+   "s": 19.375,
+   "e": 19.58
+  },
+  {
+   "w": "Woh",
+   "line": 2,
+   "s": 19.97,
+   "e": 20.193
+  },
+  {
+   "w": "unse",
+   "line": 2,
+   "s": 20.193,
+   "e": 20.461
+  },
+  {
+   "w": "vivaah",
+   "line": 2,
+   "s": 20.461,
+   "e": 20.818
+  },
+  {
+   "w": "karna",
+   "line": 2,
+   "s": 20.818,
+   "e": 21.13
+  },
+  {
+   "w": "chahte",
+   "line": 2,
+   "s": 21.13,
+   "e": 21.487
+  },
+  {
+   "w": "the.",
+   "line": 2,
+   "s": 21.487,
+   "e": 21.71
+  },
+  {
+   "w": "Par",
+   "line": 3,
+   "s": 22.17,
+   "e": 22.441
+  },
+  {
+   "w": "Satyavati",
+   "line": 3,
+   "s": 22.441,
+   "e": 23.037
+  },
+  {
+   "w": "ke",
+   "line": 3,
+   "s": 23.037,
+   "e": 23.254
+  },
+  {
+   "w": "pita,",
+   "line": 3,
+   "s": 23.254,
+   "e": 23.579
+  },
+  {
+   "w": "Nishadraj",
+   "line": 3,
+   "s": 23.579,
+   "e": 24.175
+  },
+  {
+   "w": "ne",
+   "line": 3,
+   "s": 24.175,
+   "e": 24.391
+  },
+  {
+   "w": "shart",
+   "line": 3,
+   "s": 24.391,
+   "e": 24.771
+  },
+  {
+   "w": "rakhi:",
+   "line": 3,
+   "s": 24.771,
+   "e": 25.15
+  },
+  {
+   "w": "Satyavati",
+   "line": 3,
+   "s": 25.54,
+   "e": 26.102
+  },
+  {
+   "w": "ka",
+   "line": 3,
+   "s": 26.102,
+   "e": 26.306
+  },
+  {
+   "w": "putra",
+   "line": 3,
+   "s": 26.306,
+   "e": 26.664
+  },
+  {
+   "w": "hi",
+   "line": 3,
+   "s": 26.664,
+   "e": 26.868
+  },
+  {
+   "w": "Hastinapur",
+   "line": 3,
+   "s": 26.868,
+   "e": 27.481
+  },
+  {
+   "w": "ka",
+   "line": 3,
+   "s": 27.481,
+   "e": 27.685
+  },
+  {
+   "w": "raja",
+   "line": 3,
+   "s": 27.685,
+   "e": 27.991
+  },
+  {
+   "w": "banega.",
+   "line": 3,
+   "s": 27.991,
+   "e": 28.4
+  },
+  {
+   "w": "Shantanu",
+   "line": 4,
+   "s": 28.83,
+   "e": 29.297
+  },
+  {
+   "w": "yeh",
+   "line": 4,
+   "s": 29.297,
+   "e": 29.531
+  },
+  {
+   "w": "shart",
+   "line": 4,
+   "s": 29.531,
+   "e": 29.858
+  },
+  {
+   "w": "maan",
+   "line": 4,
+   "s": 29.858,
+   "e": 30.139
+  },
+  {
+   "w": "nahi",
+   "line": 4,
+   "s": 30.139,
+   "e": 30.419
+  },
+  {
+   "w": "sake,",
+   "line": 4,
+   "s": 30.419,
+   "e": 30.7
+  },
+  {
+   "w": "kyunki",
+   "line": 4,
+   "s": 31.16,
+   "e": 31.525
+  },
+  {
+   "w": "yuvraaj",
+   "line": 4,
+   "s": 31.525,
+   "e": 31.936
+  },
+  {
+   "w": "toh",
+   "line": 4,
+   "s": 31.936,
+   "e": 32.165
+  },
+  {
+   "w": "Devavrat",
+   "line": 4,
+   "s": 32.165,
+   "e": 32.622
+  },
+  {
+   "w": "the.",
+   "line": 4,
+   "s": 32.622,
+   "e": 32.85
+  },
+  {
+   "w": "Woh",
+   "line": 4,
+   "s": 33.35,
+   "e": 33.593
+  },
+  {
+   "w": "chup-chaap",
+   "line": 4,
+   "s": 33.593,
+   "e": 34.177
+  },
+  {
+   "w": "udaas",
+   "line": 4,
+   "s": 34.177,
+   "e": 34.518
+  },
+  {
+   "w": "rehne",
+   "line": 4,
+   "s": 34.518,
+   "e": 34.858
+  },
+  {
+   "w": "lage.",
+   "line": 4,
+   "s": 34.858,
+   "e": 35.15
+  },
+  {
+   "w": "Devavrat",
+   "line": 5,
+   "s": 35.54,
+   "e": 35.995
+  },
+  {
+   "w": "ko",
+   "line": 5,
+   "s": 35.995,
+   "e": 36.177
+  },
+  {
+   "w": "jab",
+   "line": 5,
+   "s": 36.177,
+   "e": 36.404
+  },
+  {
+   "w": "kaaran",
+   "line": 5,
+   "s": 36.404,
+   "e": 36.768
+  },
+  {
+   "w": "pata",
+   "line": 5,
+   "s": 36.768,
+   "e": 37.041
+  },
+  {
+   "w": "chala,",
+   "line": 5,
+   "s": 37.041,
+   "e": 37.36
+  },
+  {
+   "w": "woh",
+   "line": 5,
+   "s": 37.61,
+   "e": 37.822
+  },
+  {
+   "w": "khud",
+   "line": 5,
+   "s": 37.822,
+   "e": 38.076
+  },
+  {
+   "w": "Nishadraj",
+   "line": 5,
+   "s": 38.076,
+   "e": 38.542
+  },
+  {
+   "w": "ke",
+   "line": 5,
+   "s": 38.542,
+   "e": 38.712
+  },
+  {
+   "w": "paas",
+   "line": 5,
+   "s": 38.712,
+   "e": 38.966
+  },
+  {
+   "w": "gaye.",
+   "line": 5,
+   "s": 38.966,
+   "e": 39.22
+  },
+  {
+   "w": "Unhone",
+   "line": 5,
+   "s": 39.6,
+   "e": 39.954
+  },
+  {
+   "w": "kaha:",
+   "line": 5,
+   "s": 39.954,
+   "e": 40.22
+  },
+  {
+   "w": "main",
+   "line": 5,
+   "s": 40.59,
+   "e": 40.842
+  },
+  {
+   "w": "raajgaddi",
+   "line": 5,
+   "s": 40.842,
+   "e": 41.303
+  },
+  {
+   "w": "ka",
+   "line": 5,
+   "s": 41.303,
+   "e": 41.471
+  },
+  {
+   "w": "adhikaar",
+   "line": 5,
+   "s": 41.471,
+   "e": 41.891
+  },
+  {
+   "w": "chhodta",
+   "line": 5,
+   "s": 41.891,
+   "e": 42.268
+  },
+  {
+   "w": "hoon.",
+   "line": 5,
+   "s": 42.268,
+   "e": 42.52
+  },
+  {
+   "w": "Nishadraj",
+   "line": 6,
+   "s": 42.95,
+   "e": 43.474
+  },
+  {
+   "w": "ne",
+   "line": 6,
+   "s": 43.474,
+   "e": 43.665
+  },
+  {
+   "w": "phir",
+   "line": 6,
+   "s": 43.665,
+   "e": 43.951
+  },
+  {
+   "w": "poochha:",
+   "line": 6,
+   "s": 43.951,
+   "e": 44.38
+  },
+  {
+   "w": "aur",
+   "line": 6,
+   "s": 44.77,
+   "e": 44.962
+  },
+  {
+   "w": "aapke",
+   "line": 6,
+   "s": 44.962,
+   "e": 45.231
+  },
+  {
+   "w": "putra?",
+   "line": 6,
+   "s": 45.231,
+   "e": 45.5
+  },
+  {
+   "w": "Kya",
+   "line": 6,
+   "s": 45.89,
+   "e": 46.081
+  },
+  {
+   "w": "woh",
+   "line": 6,
+   "s": 46.081,
+   "e": 46.272
+  },
+  {
+   "w": "kabhi",
+   "line": 6,
+   "s": 46.272,
+   "e": 46.539
+  },
+  {
+   "w": "adhikaar",
+   "line": 6,
+   "s": 46.539,
+   "e": 46.921
+  },
+  {
+   "w": "nahi",
+   "line": 6,
+   "s": 46.921,
+   "e": 47.15
+  },
+  {
+   "w": "maangenge?",
+   "line": 6,
+   "s": 47.15,
+   "e": 47.57
+  },
+  {
+   "w": "Tab",
+   "line": 7,
+   "s": 47.94,
+   "e": 48.187
+  },
+  {
+   "w": "Devavrat",
+   "line": 7,
+   "s": 48.187,
+   "e": 48.682
+  },
+  {
+   "w": "ne",
+   "line": 7,
+   "s": 48.682,
+   "e": 48.88
+  },
+  {
+   "w": "woh",
+   "line": 7,
+   "s": 48.88,
+   "e": 49.127
+  },
+  {
+   "w": "pratigya",
+   "line": 7,
+   "s": 49.127,
+   "e": 49.622
+  },
+  {
+   "w": "li,",
+   "line": 7,
+   "s": 49.622,
+   "e": 49.82
+  },
+  {
+   "w": "jisse",
+   "line": 7,
+   "s": 50.0,
+   "e": 50.37
+  },
+  {
+   "w": "teeno",
+   "line": 7,
+   "s": 50.53,
+   "e": 50.897
+  },
+  {
+   "w": "lok",
+   "line": 7,
+   "s": 50.897,
+   "e": 51.159
+  },
+  {
+   "w": "kaanp",
+   "line": 7,
+   "s": 51.159,
+   "e": 51.526
+  },
+  {
+   "w": "uthe:",
+   "line": 7,
+   "s": 51.526,
+   "e": 51.84
+  },
+  {
+   "w": "main",
+   "line": 7,
+   "s": 52.2,
+   "e": 52.535
+  },
+  {
+   "w": "aajeevan",
+   "line": 7,
+   "s": 52.535,
+   "e": 53.094
+  },
+  {
+   "w": "brahmachaari",
+   "line": 7,
+   "s": 53.094,
+   "e": 53.877
+  },
+  {
+   "w": "rahunga!",
+   "line": 7,
+   "s": 53.877,
+   "e": 54.38
+  },
+  {
+   "w": "Devtaon",
+   "line": 8,
+   "s": 54.73,
+   "e": 55.219
+  },
+  {
+   "w": "ne",
+   "line": 8,
+   "s": 55.219,
+   "e": 55.436
+  },
+  {
+   "w": "pushp",
+   "line": 8,
+   "s": 55.436,
+   "e": 55.817
+  },
+  {
+   "w": "barsaaye",
+   "line": 8,
+   "s": 55.817,
+   "e": 56.36
+  },
+  {
+   "w": "aur",
+   "line": 8,
+   "s": 56.59,
+   "e": 56.818
+  },
+  {
+   "w": "unhe",
+   "line": 8,
+   "s": 56.818,
+   "e": 57.092
+  },
+  {
+   "w": "naam",
+   "line": 8,
+   "s": 57.092,
+   "e": 57.366
+  },
+  {
+   "w": "diya,",
+   "line": 8,
+   "s": 57.366,
+   "e": 57.64
+  },
+  {
+   "w": "Bhishm...",
+   "line": 8,
+   "s": 57.82,
+   "e": 58.4
+  },
+  {
+   "w": "yaani",
+   "line": 8,
+   "s": 58.75,
+   "e": 59.086
+  },
+  {
+   "w": "bheeshan",
+   "line": 8,
+   "s": 59.086,
+   "e": 59.566
+  },
+  {
+   "w": "pratigya",
+   "line": 8,
+   "s": 59.566,
+   "e": 60.046
+  },
+  {
+   "w": "lene",
+   "line": 8,
+   "s": 60.046,
+   "e": 60.334
+  },
+  {
+   "w": "waale.",
+   "line": 8,
+   "s": 60.334,
+   "e": 60.67
+  },
+  {
+   "w": "Aur",
+   "line": 8,
+   "s": 60.99,
+   "e": 61.23
+  },
+  {
+   "w": "pita",
+   "line": 8,
+   "s": 61.23,
+   "e": 61.518
+  },
+  {
+   "w": "Shantanu",
+   "line": 8,
+   "s": 61.518,
+   "e": 61.999
+  },
+  {
+   "w": "ne",
+   "line": 8,
+   "s": 61.999,
+   "e": 62.191
+  },
+  {
+   "w": "unhe",
+   "line": 8,
+   "s": 62.191,
+   "e": 62.479
+  },
+  {
+   "w": "vardaan",
+   "line": 8,
+   "s": 62.479,
+   "e": 62.912
+  },
+  {
+   "w": "diya,",
+   "line": 8,
+   "s": 62.912,
+   "e": 63.2
+  },
+  {
+   "w": "ichha-mrityu",
+   "line": 8,
+   "s": 63.49,
+   "e": 64.33
+  },
+  {
+   "w": "ka.",
+   "line": 8,
+   "s": 64.33,
+   "e": 64.57
+  },
+  {
+   "w": "Kabhi",
+   "line": 9,
+   "s": 64.96,
+   "e": 65.419
+  },
+  {
+   "w": "ek",
+   "line": 9,
+   "s": 65.419,
+   "e": 65.681
+  },
+  {
+   "w": "tyaag...",
+   "line": 9,
+   "s": 65.681,
+   "e": 66.14
+  },
+  {
+   "w": "ek",
+   "line": 9,
+   "s": 66.52,
+   "e": 66.727
+  },
+  {
+   "w": "insaan",
+   "line": 9,
+   "s": 66.727,
+   "e": 67.14
+  },
+  {
+   "w": "ko",
+   "line": 9,
+   "s": 67.14,
+   "e": 67.347
+  },
+  {
+   "w": "itihaas",
+   "line": 9,
+   "s": 67.347,
+   "e": 67.812
+  },
+  {
+   "w": "bana",
+   "line": 9,
+   "s": 67.812,
+   "e": 68.122
+  },
+  {
+   "w": "deta",
+   "line": 9,
+   "s": 68.122,
+   "e": 68.432
+  },
+  {
+   "w": "hai.",
+   "line": 9,
+   "s": 68.432,
+   "e": 68.69
+  },
+  {
+   "w": "Agle",
+   "line": 9,
+   "s": 69.08,
+   "e": 69.316
+  },
+  {
+   "w": "short",
+   "line": 9,
+   "s": 69.316,
+   "e": 69.591
+  },
+  {
+   "w": "mein",
+   "line": 9,
+   "s": 69.591,
+   "e": 69.826
+  },
+  {
+   "w": "jaaniye,",
+   "line": 9,
+   "s": 69.826,
+   "e": 70.18
+  },
+  {
+   "w": "is",
+   "line": 9,
+   "s": 70.39,
+   "e": 70.579
+  },
+  {
+   "w": "pratigya",
+   "line": 9,
+   "s": 70.579,
+   "e": 71.053
+  },
+  {
+   "w": "ne",
+   "line": 9,
+   "s": 71.053,
+   "e": 71.242
+  },
+  {
+   "w": "Kuru",
+   "line": 9,
+   "s": 71.242,
+   "e": 71.526
+  },
+  {
+   "w": "vansh",
+   "line": 9,
+   "s": 71.526,
+   "e": 71.857
+  },
+  {
+   "w": "ka",
+   "line": 9,
+   "s": 71.857,
+   "e": 72.047
+  },
+  {
+   "w": "bhavishya",
+   "line": 9,
+   "s": 72.047,
+   "e": 72.567
+  },
+  {
+   "w": "kaise",
+   "line": 9,
+   "s": 72.567,
+   "e": 72.899
+  },
+  {
+   "w": "badla.",
+   "line": 9,
+   "s": 72.899,
+   "e": 73.23
+  },
+  {
+   "w": "Whysplained",
+   "line": 9,
+   "s": 73.63,
+   "e": 74.196
+  },
+  {
+   "w": "ko",
+   "line": 9,
+   "s": 74.196,
+   "e": 74.37
+  },
+  {
+   "w": "subscribe",
+   "line": 9,
+   "s": 74.37,
+   "e": 74.849
+  },
+  {
+   "w": "karo,",
+   "line": 9,
+   "s": 74.849,
+   "e": 75.11
+  },
+  {
+   "w": "aur",
+   "line": 9,
+   "s": 75.36,
+   "e": 75.622
+  },
+  {
+   "w": "Mahabharat:",
+   "line": 9,
+   "s": 75.622,
+   "e": 76.25
+  },
+  {
+   "w": "Kahani,",
+   "line": 9,
+   "s": 76.5,
+   "e": 76.974
+  },
+  {
+   "w": "Kirdaar",
+   "line": 9,
+   "s": 76.974,
+   "e": 77.508
+  },
+  {
+   "w": "aur",
+   "line": 9,
+   "s": 77.508,
+   "e": 77.805
+  },
+  {
+   "w": "Karma",
+   "line": 9,
+   "s": 77.805,
+   "e": 78.22
+  },
+  {
+   "w": "dekhte",
+   "line": 9,
+   "s": 78.38,
+   "e": 78.775
+  },
+  {
+   "w": "rahiye!",
+   "line": 9,
+   "s": 78.775,
+   "e": 79.17
+  }
+ ]
+}
