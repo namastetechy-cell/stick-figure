@@ -186,6 +186,16 @@ const capEls = pages.map(pg => { const g = G(CAP); const str = pg.map(w => w.w.r
 function caps(t) { pages.forEach((pg, i) => { const t0 = pg[0].s, t1 = i + 1 < pages.length ? Math.min(pages[i + 1][0].s - .05, pg[pg.length - 1].e + .6) : pg[pg.length - 1].e + .6; const on = t >= t0 - .05 && t < t1 && !THUMB; vis(capEls[i].g, on);
   if (on) { Tf(capEls[i].g, 'translate(540 1385)'); pg.forEach((w, k) => capEls[i].ts[k].setAttribute('fill', t >= w.s && t < (pg[k + 1] ? pg[k + 1].s : t1) ? '#FFD400' : '#FFFFFF')); } }); }
 
+if (THUMB) { const p = G(S); el('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: '#13244A' }, p); stars(p, 70, 9, 1920);
+  hl(p, 540, 1150, 440, 'haloG');
+  el('path', { d: 'M-60 1420 Q540 1380 1140 1420 L1140 2000 L-60 2000Z', fill: '#2A1E3A' }, p);
+  const hg = el('path', { d: SH.hourglass, fill: GOLD, stroke: '#FFFFFF', 'stroke-width': 8 }, p); tf(hg, 850, 1160, .75, undefined, 12);
+  const dv = cast('devavrat', p); tf(dv.g, 470, 1440, .6); dv.upd(.3, { closed: .4 });
+  const ep = pill(p, 'EP-7', 40, RUBY, '#FFFFFF'); tf(ep, 540, 470, 1);
+  TX(p, 540, 590, 'BHISHM PITAMAH KA', 62, '#FFFFFF');
+  TX(p, 540, 725, 'ICCHA MRITYU', 118, '#FFD400');
+  TX(p, 540, 840, 'KA RAAZ', 84, '#F48FB1');
+  TX(p, 540, 1700, 'WHYSPLAINED', 48, '#FFFFFF').setAttribute('opacity', .8); }
 window.renderAt = t => { if (THUMB) { SC.forEach(s => vis(s.g, false)); caps(-9); return; } SC.forEach((s, i) => { const t0 = c.sc[i], t1 = i + 1 < SC.length ? c.sc[i + 1] + WIPE : 1e9; const on = t >= t0 && t < t1; vis(s.g, on);
     if (!on) return; if (i > 0) { s.g.setAttribute('clip-path', `url(#${s.id})`); s.circ.setAttribute('r', f3(2300 * E.ioC(inv(t0, t0 + WIPE, t)))); }
     s.upd(t); });
