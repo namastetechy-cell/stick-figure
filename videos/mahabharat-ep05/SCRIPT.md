@@ -19,7 +19,7 @@ Style rule (user, 2026-12-10): respectful, but do not put "ji" on every name —
 
 [warm] Phir ek din Ganga ke kinaare, Shantanu ki mulaqat hui ek atyant sundar stri se. Woh thi Devi Ganga.
 
-[dramatic] Vivaah se pehle Ganga ne ek shart rakhi: aap kabhi mujhe rokenge ya prashn poochhenge... toh main usi kshan chali jaaungi!
+[dramatic] Vivaah se pehle Ganga ne ek shart rakhi: aap kabhi mere kaam mein baadha daalenge ya kathor vachan kahenge... toh main usi kshan chali jaaungi!
 
 [warm] Agle episode mein jaaniye, is shart ki keemat kya thi. Whysplained ko subscribe karo, aur "Mahabharat: Kahani, Kirdaar aur Karma" dekhte rahiye!
 
@@ -53,3 +53,5 @@ Left out for time: Ganga on Prateep's right thigh ("seat of a daughter or daught
 1. Ek Nazar Ki Saza... Swarg Se Dharti Tak! | Mahabharat Ep 05
 2. Shantanu Aur Ganga Ki Pehli Mulaqat | Mahabharat Ep 05
 3. Kabhi Sawaal Mat Poochna... Ganga Ki Anokhi Shart | Ep 05
+
+Fact-check (2026-12-12): Ganga's condition reworded to match Ganguli Adi 98 (not interfere / no harsh words).

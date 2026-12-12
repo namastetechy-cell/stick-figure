@@ -1,5 +1,5 @@
 # Mahabharat: Kahani, Kirdaar aur Karma — Phase 1 (long video)
-## Kuru Vansh Ki Shuruaat: Kurukshetra se teen peedhi pehle — SCRIPT v1 (2026-12-12)
+## Kuru Vansh Ki Shuruaat: Kurukshetra se teen peedhi pehle — SCRIPT v2 (2026-12-12, fact-checked against Ganguli)
 
 16:9 long video, ~12-14 min (~1,900 words), Hinglish, ElevenLabs v3 tags, respectful ("ji" sparingly), a few Devanagari words for pronunciation.
 Central question (BORED): "Mahabharat ka yuddh asal mein kab shuru hua?" -> answer: three generations before Kurukshetra.
@@ -43,7 +43,7 @@ Covers roadmap Phase 1, Episodes 01-15. Split into 5 parts for ElevenLabs (each 
 
 [mysterious] Udhar aath Vasu devtaon ne Maharshi Vashishth ki divya gaay Nandini ko le liya tha. Vashishth ne unhe bhi manushya janm ka shraap diya. Vasuon ne Ganga se vinti ki: aap hamari maa baniye, aur janm lete hi hamein mukti dijiye.
 
-[warm] Ek din Ganga ke kinaare Shantanu ki mulaqat hui Devi Ganga se. Ganga ne vivaah ke liye shart rakhi: aap kabhi mujhe rokenge nahi, kabhi prashn nahi poochhenge.
+[warm] Ek din Ganga ke kinaare Shantanu ki mulaqat hui Devi Ganga se. Ganga ne vivaah ke liye shart rakhi: aap mere kisi bhi kaam mein baadha nahi daalenge, aur kabhi kathor vachan nahi kahenge.
 
 [sad] Phir saat putra janme... aur saaton ko Ganga ne nadi ko samarpit kar diya. Shantanu ka mann rota raha, par vachan ne unke hoth band rakhe.
 
@@ -134,18 +134,37 @@ Covers roadmap Phase 1, Episodes 01-15. Split into 5 parts for ElevenLabs (each 
 
 [thoughtful] Har kirdaar ki ek kahani hai... aur har kahani mein ek seekh. [excited] Agar yeh kahani achchhi lagi, toh video ko share karo, aur "Mahabharat: Kahani, Kirdaar aur Karma" ke liye Whysplained ko subscribe karo! [proud] Jai Shri Krishna!
 
-## Source sheet (Mahabharata, Adi Parva; chapter numbers approximate, BORI Critical Edition, vary by edition — verify before publishing)
-| Ch. | Beats | Section |
-|---|---|---|
-| 1 | Sauti, Janamejay's sarp-yagya, Astik, Vaishampayan, Vyas; Ganesh scribe (vulgate only) | Adi 1; Astika sub-parva; ~54-55 |
-| 2 | Mahabhish, Vasus and Nandini, Ganga's condition, seven sons, Devavrat | ~91-94 |
-| 3 | Satyavati, fisher-chief's condition, Bhishm's vows, name, ichha-mrityu | ~94 |
-| 4 | Satyavati's birth (Uparichar Vasu, apsara Adrika), Parashar, Vyas | ~57 |
-| 4-5 | Chitrangad, Vichitraveerya, Kashi princesses, Amba-Shalva, niyog, Dhritarashtra/Pandu/Vidur | ~95-100 |
-| 5 | Pandu king, Gandhari's blindfold, Shakuni | ~102-103 |
-| 6 | Kunti, Kuntibhoj, Durvasa's mantra, Karna, Adhirath-Radha | ~104 |
-| 7 | Pandu's marriages, conquests, Kindam's curse, forest | ~105-109 |
-| 8 | Pandavas' births, Gandhari's 101 portions, Duryodhan & Bhim same day, Pandu's death, Madri, return | ~110-117 |
+## Source sheet — verified against K. M. Ganguli's translation, Adi Parva (section numbers as on Wikisource / Ganguli 1884)
+| Ch. | Story beat | Ganguli section | Verdict |
+|---|---|---|---|
+| 1 | Sauti at Naimisharanya, heard it at Janamejay's sarp-yagya | Adi 1 | Confirmed |
+| 1 | Astik's boon stops the yagya | Adi 53-58 | Confirmed |
+| 1 | Vyas arrives; Vaishampayan recites at Janamejay's request | Adi 60 | Confirmed |
+| 1 | Ganesh ji as scribe, both conditions (vulgate; excluded from BORI CE) | Adi 1 | Confirmed (in Ganguli) |
+| 2 | Mahabhish (Ikshvaku), Ganga's garment, Brahma's curse, born to Prateep | Adi 96 | Confirmed |
+| 2 | Vasus ask Ganga to be their mother; one son to live | Adi 96 | Confirmed |
+| 2 | Ganga's condition; seven sons; eighth; Vasus revealed; she leaves with the son | Adi 97-99 | Confirmed (condition wording fixed, see below) |
+| 2 | Dyau steals Nandini at his wife's request; Vashishth (Apava)'s curse | Adi 99 | Confirmed |
+| 3 | Devavrat returned grown; studied the Vedas with Vashishth | Adi 100 | Confirmed |
+| 3 | Satyavati, fisher-chief's condition, both vows, name Bhishm, death at will | Adi 100 | Confirmed |
+| 4 | Satyavati's birth (Uparichar Vasu, Adrika as fish), Parashar, Vyas, fragrance boon | Adi 63 | Confirmed (see note on "Matsyagandha") |
+| 4 | Chitrangad killed by a gandharva of the same name | Adi 101 | Confirmed |
+| 4 | Kashi princesses taken by force at the swayamvar; Amba released | Adi 102 | Confirmed |
+| 4 | Vichitraveerya dies of illness after seven years | Adi 102 | Confirmed |
+| 4 | Amba rejected by Shalva | Udyoga Parva (Amba-upakhyana) | Not in Adi 101-102; told in Udyoga |
+| 5 | Satyavati asks Bhishm; he refuses; Vyas summoned; Dhritarashtra, Pandu, Vidur | Adi 103-106 | Confirmed |
+| 5 | Pandu king; Dhritarashtra passed over for blindness | Adi 109 | Confirmed |
+| 5 | Gandhari's blindfold; Shakuni brings her | Adi 110 | Confirmed |
+| 6 | Kunti, Shoor, Kuntibhoj, Durvasa's mantra, Surya, Karna with kavach-kundal | Adi 111 | Confirmed |
+| 6 | Basket in the river; Adhirath and Radha | Vana Parva (Kundala-harana story) | Adi 111 says only "into the water" and names Radha's husband without "Adhirath"; the basket and Adhirath are told in Vana Parva |
+| 7 | Pandu marries Kunti and Madri (Shalya's sister); conquests | Adi 112-113 | Confirmed |
+| 7 | Rishi Kindam's curse; Pandu to the forest with both wives | Adi 118-119 | Confirmed |
+| 8 | Kunti reveals Durvasa's mantra to Pandu | Adi ~122 | Not confirmed (page gap in the online text; verify in print) |
+| 8 | Yudhishthir, Bhim, Arjun; Madri's twins | Adi 123-124 | Confirmed |
+| 8 | Gandhari's two-year pregnancy, 101 portions, 100 sons + Dushala | Adi 115-116 | Confirmed |
+| 8 | Duryodhan and Bhim born the same day | Adi 115 (and 123) | Confirmed |
+| 8 | Pandu's death in spring; Madri; rishis bring Kunti and the Pandavas | Adi 125-126 | Confirmed |
+Note: Ganguli's section numbers differ from the BORI Critical Edition's chapter numbers; cite them as "Ganguli translation, Adi Parva, section N".
 
 ## Accuracy notes
 - Ganesh scribe marked as some-editions-only (BORI CE excludes it).
@@ -159,3 +178,4 @@ Covers roadmap Phase 1, Episodes 01-15. Split into 5 parts for ElevenLabs (each 
 1. Mahabharat Ki Poori Shuruaat: Kuru Vansh Se Pandav-Kaurav Janm Tak | Phase 1
 2. Kurukshetra Se 3 Peedhi Pehle... Mahabharat Ka Asli Beej
 3. Bhishm, Satyavati, Kunti, Gandhari: Mahabharat Ke Shuruaati Raaz | Full Story
+- Fact-check (2026-12-12): Ganga's condition changed to the text's "not interfere / no harsh words" (was "never stop or question"). "Matsyagandha" is the Sanskrit word Ganguli translates as "fish-smelling"; fine to keep. Basket and Adhirath come from Vana Parva, not Adi 111. Kunti's mantra reveal to Pandu could not be checked online (page gap).
