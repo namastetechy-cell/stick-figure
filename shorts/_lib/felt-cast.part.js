@@ -212,3 +212,29 @@ function feltScale(p) { const g = G(p);
   const beam = G(g); feltRect(beam, -300, -14, 600, 28, 12, FELT.gold, { inset: 4, stitch: '#FFF1C4' }); feltCirc(beam, 0, 0, 30, FELT.goldD, { inset: 4 });
   const pans = [-1, 1].map(s => { const pg = G(g); for (const dx of [-80, 80]) el('path', { d: `M0 0 L${dx} 230`, stroke: FELT.goldD, 'stroke-width': 4 }, pg); const load = G(pg); felt(pg, 'M-110 230 Q0 300 110 230Z', FELT.gold, { inset: 5, stitch: '#FFF1C4' }); return { pg, load, s }; });
   return { g, L: pans[0].load, R: pans[1].load, upd(t, tilt = 0) { Tf(beam, `translate(0 -520) rotate(${f3(tilt)})`); pans.forEach(({ pg, s }) => { const a = tilt * Math.PI / 180; Tf(pg, `translate(${f3(s * 300 * Math.cos(a))} ${f3(-520 + s * 300 * Math.sin(a))})`); }); } }; }
+
+// ---------- Shiva and Ravan (built on feltHuman)
+function damru(p) { const g = G(p); felt(g, 'M-34 -40 L34 -40 L6 0 L34 40 L-34 40 L-6 0Z', '#B5562C', { inset: 4, sw: 1.6, stitch: '#FFE09A' }); for (const y of [-40, 40]) feltEll(g, 0, y, 34, 9, '#F2E6C8', { stitch: false }); return g; }
+function feltShiva(p, o = {}) {
+  const r = feltHuman(p, { skin: '#9DB6D6', dhoti: '#E8963A', pleat: '#F2B860', sash: null, hair: 'bun', hairCol: '#3A2A20', band: true, neck: false, seed: 12,
+    weapon: q => { const t = G(q); itemShape(t, 'trishul'); Tf(t, 'translate(34 60) rotate(180) scale(1.7)'); const d = damru(t); Tf(d, 'translate(0 150) scale(.7)'); }, ...o });
+  const under = G(r.g); r.g.insertBefore(under, r.arms.R.sh);
+  for (const [x, y] of [[-70, -430], [10, -400], [70, -350], [-40, -300], [40, -240], [-90, -260]]) felt(under, `M${x - 22} ${y} Q${x} ${y - 14} ${x + 26} ${y + 4} Q${x} ${y + 4} ${x - 22} ${y}Z`, '#2A1408', { stitch: false, edge: false, tex: 0 });
+  feltStroke(under, bez([-80, -705], [-110, -620], [110, -620], [80, -705], 30), () => 22, '#3E8C5A', { inset: 3, sw: 1.6, stitch: '#BFF0C8' });
+  const sh = G(under, { transform: 'translate(86 -712) rotate(-30)' }); felt(sh, 'M0 -36 Q30 -30 30 0 Q24 26 0 30 Q-24 26 -30 0 Q-30 -30 0 -36Z', '#3E8C5A', { inset: 4, sw: 1.6, stitch: '#BFF0C8' }); for (const s of [-1, 1]) el('circle', { cx: s * 10, cy: -8, r: 3.5, fill: '#E2263A' }, sh);
+  const mala = bez([-90, -690], [-70, -470], [70, -470], [90, -690], 20); mala.forEach(([x, y]) => feltCirc(under, x, y, 8, '#7A3A1C', { stitch: false, inset: 2 }));
+  const hd = r.head.firstChild;   // head group
+  for (const dy of [-850, -840, -830]) el('path', { d: `M-44 ${dy} L44 ${dy}`, stroke: '#FFF6E6', 'stroke-width': 4.5, 'stroke-linecap': 'round' }, hd);
+  felt(hd, 'M0 -866 Q8 -852 0 -836 Q-8 -852 0 -866Z', '#C2243A', { stitch: false, edge: false });
+  felt(hd, 'M-30 -990 Q-46 -940 -10 -918 Q-34 -950 -16 -984Z', '#F6F0D8', { stitch: false });   // crescent moon on the jata
+  feltStroke(hd, bez([20, -960], [60, -990], [70, -930], [40, -900], 16), () => 10, '#BFE6F8', { stitch: false, op: .9 });   // Ganga
+  return r; }
+function feltRavan(p, o = {}) {
+  const r = feltHuman(p, { skin: '#9A6440', dhoti: '#2E1A40', pleat: '#4A2E66', sash: '#B8242E', crown: true, crownH: 140, gem: '#1E1A2E', mustache: true, band: true, seed: 15,
+    weapon: q => { const s = sword(q); Tf(s, 'translate(0 40) rotate(180)'); }, ...o });
+  const extra = G(r.head); r.head.insertBefore(extra, r.head.firstChild);
+  for (const i of [0, 8, 1, 7, 2, 6, 3, 5, 4]) { const a = (-88 + i * 22) * Math.PI / 180, x = Math.sin(a) * 200, y = -770 - Math.cos(a) * 175; const h = G(extra, { transform: `translate(${f3(x)} ${f3(y + 800 * .64)}) scale(.64)` });
+    feltEll(h, 0, -800, 70, 82, '#8A5636', { inset: 6, sw: 2 }); mukut(h, -868, { h: 100, w: 56, gem: '#1E1A2E' });
+    for (const s of [-1, 1]) { el('ellipse', { cx: s * 26, cy: -805, rx: 14, ry: 9, fill: '#FFF8EC', stroke: FELT.ink, 'stroke-width': 3 }, h); el('circle', { cx: s * 26, cy: -805, r: 5, fill: '#1A0A0A' }, h); el('path', { d: `M${s * 12} -830 L${s * 42} -822`, stroke: FELT.ink, 'stroke-width': 6, 'stroke-linecap': 'round' }, h); }
+    felt(h, 'M-40 -748 Q-22 -764 0 -752 Q22 -764 40 -748 Q24 -740 0 -744 Q-24 -740 -40 -748Z', '#14100E', { stitch: false, edge: false }); }
+  return r; }
