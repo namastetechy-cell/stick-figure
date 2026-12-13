@@ -11,12 +11,16 @@ function feltArm(p, side, skin, o = {}) { const sh = G(p), up = G(sh), fore = G(
   if (o.band) feltRect(fore, -20, 118, 40, 14, 5, FELT.gold, { inset: 3, sw: 2, stitch: '#FFF1C4' });
   Tf(hand, 'translate(0 156)'); const item = G(hand); feltEll(hand, 0, 16, 25, 28, skin, { inset: 5, sw: 2.2 });
   return { sh, up, fore, hand, item, set(x, y, a, b) { Tf(sh, `translate(${x} ${y})`); Tf(up, `rotate(${f3(-side * a)})`); Tf(fore, `translate(0 162) rotate(${f3(-side * b)})`); } }; }
-function feltEyes(p, o = {}) { const ex = o.ex || 30, ey = o.ey || 0, g = G(p), W = [], I = [];
-  for (const s of [-1, 1]) { const w = G(g); el('path', { d: `M${s * ex - 19} ${ey} Q${s * ex} ${ey - 15} ${s * ex + 19} ${ey} Q${s * ex} ${ey + 12} ${s * ex - 19} ${ey}Z`, fill: o.white || '#FFF8EC', stroke: FELT.ink, 'stroke-width': 3 }, w);
-    const i = el('circle', { cx: s * ex, cy: ey, r: 7.5, fill: o.iris || '#1E120E' }, w); el('path', { d: `M${s * ex - 20} ${ey - 1} Q${s * ex} ${ey - 17} ${s * ex + 20} ${ey - 1}`, fill: 'none', stroke: FELT.ink, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, w); W.push(w); I.push(i); }
+function feltEyes(p, o = {}) { const ex = o.ex || 30, ey = o.ey || 0, k = o.k || 1, g = G(p), W = [], I = [];
+  for (const s of [-1, 1]) { const w = G(g); el('path', { d: `M${s * ex - 19 * k} ${ey} Q${s * ex} ${ey - 15 * k} ${s * ex + 19 * k} ${ey} Q${s * ex} ${ey + 12 * k} ${s * ex - 19 * k} ${ey}Z`, fill: o.white || '#FFF8EC', stroke: FELT.ink, 'stroke-width': 3 }, w);
+    const i = o.shine ? G(w) : el('circle', { cx: s * ex, cy: ey, r: 7.5 * k, fill: o.iris || '#1E120E' }, w);
+    if (o.shine) { el('circle', { cx: 0, cy: ey, r: 8 * k, fill: o.iris || '#1E120E' }, i); el('circle', { cx: 3 * k, cy: ey - 3.5 * k, r: 2.8 * k, fill: '#FFFFFF' }, i); i.setAttribute('cx', 0); }
+    el('path', { d: `M${s * ex - 20 * k} ${ey - 1} Q${s * ex} ${ey - 17 * k} ${s * ex + 20 * k} ${ey - 1}`, fill: 'none', stroke: FELT.ink, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, w);
+    if (o.lashes) for (const d of [0, 1]) el('path', { d: `M${s * (ex + 12 * k + d * 5 * k)} ${ey - 9 * k + d * 4 * k} l${s * 9 * k} ${-6 * k}`, stroke: FELT.ink, 'stroke-width': 4, 'stroke-linecap': 'round' }, w);
+    W.push(w); I.push(i); }
   const br = [-1, 1].map(s => el('path', { d: '', fill: 'none', stroke: o.brow || FELT.ink, 'stroke-width': 7, 'stroke-linecap': 'round' }, g));
   return (t, look = 0, mood = 'calm', seed = 1) => { const ph = (t + seed * 1.7) % 3.6, bl = mood === 'sleep' ? .08 : ph < .12 ? Math.max(.08, Math.abs(ph - .06) / .06) : 1;
-    W.forEach((w, k) => { const s = k ? 1 : -1; Tf(w, `translate(0 ${ey}) scale(1 ${f3(bl)}) translate(0 ${-ey})`); I[k].setAttribute('cx', f3(s * ex + look * 7)); });
+    W.forEach((w, k) => { const s = k ? 1 : -1; Tf(w, `translate(0 ${ey}) scale(1 ${f3(bl)}) translate(0 ${-ey})`); if (o.shine) Tf(I[k], `translate(${f3(s * ex + look * 7)} 0)`); else I[k].setAttribute('cx', f3(s * ex + look * 7)); });
     const ang = mood === 'angry' ? 1 : mood === 'sad' ? -1 : mood === 'calm' ? .15 : 0;
     br.forEach((e, k) => { const s = k ? 1 : -1; e.setAttribute('d', `M${s * (ex - 18)} ${f3(ey - 24 + ang * 9)} Q${s * ex} ${f3(ey - 31)} ${s * (ex + 20)} ${f3(ey - 26 - ang * 8)}`); }); }; }
 function mukut(p, y, o = {}) { const g = G(p), h = o.h || 150, w = o.w || 70;
@@ -42,6 +46,9 @@ function feltHuman(p, o = {}) { const g = G(p, { filter: 'url(#fSh)' }), skin = 
       feltEll(h, 0, 6, 22, 34, '#E8E2C8', { inset: 4, sw: 2, dash: '4 5' }); for (const s of [-1, 1]) el('circle', { cx: s * 16, cy: -26, r: 5, fill: '#E2263A' }, h);
       Tf(h, `translate(${f3(x)} ${f3(y)}) rotate(${f3(a * 180 / Math.PI)})`); } }
   if (o.weaponBack) o.weaponBack(back);
+  if (o.hair === 'long') { const hc = o.hairCol || '#1E1414'; felt(back, 'M-96 -840 Q-120 -700 -104 -560 Q-60 -520 0 -526 Q60 -520 104 -560 Q120 -700 96 -840Z', hc, { inset: 7, stitch: '#5A4040' });
+    for (let i = 0; i < 5; i++) feltEll(back, 0, -560 + i * 46, 26 - i * 2, 28, hc, { inset: 4, sw: 2, stitch: '#5A4040' }); feltCirc(back, 0, -330, 12, o.flower || '#F2F2F2', { stitch: false }); }
+  if (o.veil) felt(back, 'M-150 -940 Q0 -1010 150 -940 Q190 -600 150 -300 Q0 -260 -150 -300 Q-190 -600 -150 -940Z', o.veil, { inset: 9, stitch: '#FFFFFF', tex: .5 });
   const armB = feltArm(g, -1, skin, { band: o.band });
   // legs + feet
   for (const s of [-1, 1]) { felt(g, `M${s * 22} -200 L${s * 62} -200 L${s * 56} -22 L${s * 24} -22Z`, skin, { inset: 5, sw: 2.4 }); feltEll(g, s * 48, -14, 36, 16, o.shoe || dk, { inset: 4, sw: 2 }); }
@@ -51,9 +58,15 @@ function feltHuman(p, o = {}) { const g = G(p, { filter: 'url(#fSh)' }), skin = 
   if (!o.top) seam(g, 'M-60 -640 Q-30 -610 0 -630 Q30 -610 60 -640', shade(skin, -.3), { sw: 3, op: .6 });
   if (o.sash) feltStroke(g, bez([-112, -690], [-40, -620], [40, -520], [96, -440], 30), () => 34, o.sash, { inset: 5, sw: 2.4 });
   if (o.neck !== false) { for (let i = 0; i < 7; i++) gem(g, -50 + i * 16.6, -686 + Math.sin(i / 6 * Math.PI) * 22, 6, i % 2 ? '#D7263D' : FELT.gold); }
-  // dhoti
-  const dh = o.dhoti || '#E2A12E'; felt(g, 'M-98 -470 L98 -470 L126 -180 L30 -168 L0 -250 L-30 -168 L-126 -180Z', dh, { inset: 9 });
-  feltRect(g, -100, -478, 200, 30, 8, shade(dh, -.3), { inset: 4, sw: 2.4, stitch: '#FFE09A' }); felt(g, 'M-22 -448 L22 -448 L30 -230 L0 -205 L-30 -230Z', o.pleat || shade(dh, .25), { inset: 4, sw: 2.2 });
+  // dhoti, or a long flared skirt (lehenga) when o.skirt is set
+  if (o.skirt) { const sk = o.skirt; felt(g, 'M-96 -480 L96 -480 Q150 -250 170 -40 Q0 -10 -170 -40 Q-150 -250 -96 -480Z', sk, { inset: 10 });
+    felt(g, 'M-166 -86 Q0 -56 166 -86 L170 -40 Q0 -10 -170 -40Z', o.border || FELT.gold, { inset: 4, sw: 2, stitch: '#FFF1C4' });
+    for (const x of [-70, 0, 70]) seam(g, `M${x * .5} -460 Q${x * .9} -250 ${x * 1.5} -70`, shade(sk, -.25), { sw: 3, op: .7 });
+    for (let i = 0; i < 9; i++) gem(g, -120 + i * 30, -66 + Math.abs(i - 4) * -2, 5, i % 2 ? '#FFFFFF' : '#D7263D');
+    feltRect(g, -100, -486, 200, 28, 8, o.border || FELT.gold, { inset: 4, sw: 2.2, stitch: '#FFF1C4' });
+  } else { const dh = o.dhoti || '#E2A12E'; felt(g, 'M-98 -470 L98 -470 L126 -180 L30 -168 L0 -250 L-30 -168 L-126 -180Z', dh, { inset: 9 });
+  feltRect(g, -100, -478, 200, 30, 8, shade(dh, -.3), { inset: 4, sw: 2.4, stitch: '#FFE09A' }); felt(g, 'M-22 -448 L22 -448 L30 -230 L0 -205 L-30 -230Z', o.pleat || shade(dh, .25), { inset: 4, sw: 2.2 }); }
+  if (o.pallu) { feltStroke(g, bez([-104, -700], [-30, -620], [50, -540], [100, -470], 30), () => 46, o.pallu, { inset: 5, sw: 2.4, stitch: o.palluStitch || FELT.goldL }); }
   const ropeG = o.bound ? rope(g, -650, 128, { n: 3 }) : null;
   if (o.garland) garland(g);
   // head
@@ -61,9 +74,18 @@ function feltHuman(p, o = {}) { const g = G(p, { filter: 'url(#fSh)' }), skin = 
   if (o.hair !== 'none') feltEll(hg, 0, -830, 84, 96, o.hairCol || '#1E1414', { stitch: '#5A4040', inset: 8 });
   if (o.hair === 'bun') { feltEll(hg, 0, -935, 46, 40, o.hairCol || '#1E1414', { stitch: '#5A4040', inset: 6 }); feltEll(hg, 0, -905, 30, 10, FELT.gold, { stitch: false }); }
   felt(hg, ellD(0, -800, 74, 88), skin, { inset: 8 }); for (const s of [-1, 1]) feltEll(hg, s * 76, -796, 14, 22, skin, { inset: 3, sw: 2, stitch: false });
-  if (o.hair !== 'none') felt(hg, 'M-76 -820 Q-70 -900 0 -902 Q70 -900 76 -820 Q40 -870 0 -866 Q-40 -870 -76 -820Z', o.hairCol || '#1E1414', { inset: 5, stitch: '#5A4040' });
-  const eyes = feltEyes(hg, { ey: -800, ex: 30 }); el('path', { d: 'M-4 -790 Q-10 -768 0 -760 Q8 -762 10 -768', fill: 'none', stroke: shade(skin, -.45), 'stroke-width': 4, 'stroke-linecap': 'round' }, hg);
+  if (o.hair === 'long') felt(hg, 'M-78 -800 Q-84 -900 0 -904 Q84 -900 78 -800 Q66 -850 4 -874 L0 -860 L-4 -874 Q-66 -850 -78 -800Z', o.hairCol || '#1E1414', { inset: 5, stitch: '#5A4040' });
+  else if (o.hair !== 'none') felt(hg, 'M-76 -820 Q-70 -900 0 -902 Q70 -900 76 -820 Q40 -870 0 -866 Q-40 -870 -76 -820Z', o.hairCol || '#1E1414', { inset: 5, stitch: '#5A4040' });
+  if (o.horns) for (const s of [-1, 1]) feltStroke(hg, bez([s * 44, -880], [s * 70, -930], [s * 96, -960], [s * 84, -1010], 14), u => 16 - 12 * u, o.horns, { inset: 2, sw: 1.6, stitch: false });
+  if (o.blush) for (const s of [-1, 1]) el('ellipse', { cx: s * 42, cy: -766, rx: 17, ry: 10, fill: o.blush, opacity: .55 }, hg);
+  const eyes = feltEyes(hg, { ey: -800, ex: o.cute ? 32 : 30, k: o.cute ? 1.3 : 1, lashes: o.lashes, shine: o.cute, iris: o.iris }); el('path', { d: 'M-4 -790 Q-10 -768 0 -760 Q8 -762 10 -768', fill: 'none', stroke: shade(skin, -.45), 'stroke-width': 4, 'stroke-linecap': 'round' }, hg);
   const mouth = el('path', { d: 'M-22 -734 Q0 -722 22 -734', fill: 'none', stroke: '#6A2420', 'stroke-width': 5, 'stroke-linecap': 'round' }, hg);
+  if (o.beard) felt(hg, 'M-68 -768 Q-72 -690 -40 -636 Q0 -588 40 -636 Q72 -690 68 -768 Q52 -716 0 -708 Q-52 -716 -68 -768Z', o.beard, { inset: 6, stitch: shade(o.beard, -.2) });
+  if (o.bindi) feltCirc(hg, 0, -852, 7, o.bindi, { stitch: false, inset: 2 });
+  if (o.nath) el('circle', { cx: 10, cy: -760, r: 9, fill: 'none', stroke: FELT.gold, 'stroke-width': 3.5 }, hg);
+  if (o.jhumka) for (const s of [-1, 1]) { felt(hg, `M${s * 80 - 12} -750 Q${s * 80} -770 ${s * 80 + 12} -750 L${s * 80 + 10} -736 L${s * 80 - 10} -736Z`, FELT.gold, { stitch: false }); for (const d of [-8, 0, 8]) el('circle', { cx: s * 80 + d, cy: -730, r: 3.5, fill: '#D7263D' }, hg); }
+  if (o.tiara) { const tg = G(hg); felt(tg, 'M-60 -880 Q0 -930 60 -880 L52 -868 Q0 -900 -52 -868Z', FELT.gold, { inset: 3, sw: 2, stitch: '#FFF1C4' }); felt(tg, 'M-14 -900 L0 -940 L14 -900Z', FELT.gold, { stitch: false }); gem(tg, 0, -906, 9, o.gem || '#D7263D');
+    for (const s of [-1, 1]) { gem(tg, s * 32, -893, 6, '#2E9C6A'); feltCirc(tg, s * 70, -862, 10, o.flower || '#F2F2F2', { stitch: false, inset: 2 }); feltCirc(tg, s * 84, -846, 8, '#F28AB2', { stitch: false, inset: 2 }); } }
   if (o.mustache) felt(hg, 'M-48 -742 Q-26 -762 0 -748 Q26 -762 48 -742 Q30 -734 0 -738 Q-30 -734 -48 -742Z', '#14100E', { stitch: false, edge: false });
   if (o.tilak) { el('path', { d: 'M-12 -866 L-6 -830 M12 -866 L6 -830', stroke: '#FFF6E6', 'stroke-width': 5, 'stroke-linecap': 'round' }, hg); el('path', { d: 'M0 -868 L0 -834', stroke: '#D7263D', 'stroke-width': 6, 'stroke-linecap': 'round' }, hg); }
   for (const s of [-1, 1]) gem(hg, s * 80, -764, 8, FELT.gold);
@@ -73,8 +95,8 @@ function feltHuman(p, o = {}) { const g = G(p, { filter: 'url(#fSh)' }), skin = 
   const seed = o.seed || 1;
   return { g, head, rope: ropeG, arms: { L: armB, R: armF }, upd(t, q = {}) { const br = Math.sin(t * 2.1 + seed) * 1.2;
     armB.set(-112, -690 + br, q.aL ?? 8, q.bL ?? 6); armF.set(112, -690 + br, q.aR ?? 8, q.bR ?? 6);
-    Tf(head, `translate(0 ${f3(br * .6)}) rotate(${f3(q.tilt || 0)} 0 -740)`); eyes(t, q.look || 0, q.mood || 'calm', seed);
-    mouth.setAttribute('d', q.talk && Math.sin(t * 19 + Math.sin(t * 7)) > .1 ? 'M-16 -738 Q0 -716 16 -738Z' : q.mood === 'happy' ? 'M-24 -736 Q0 -716 24 -736' : q.mood === 'angry' ? 'M-22 -728 Q0 -740 22 -728' : q.mood === 'shock' ? 'M-14 -738 Q0 -714 14 -738Z' : 'M-22 -734 Q0 -722 22 -734'); } }; }
+    Tf(head, `translate(0 ${f3(br * .6)}) rotate(${f3(q.tilt || 0)} 0 -740)` + (o.headScale ? ` translate(0 -740) scale(${o.headScale}) translate(0 740)` : '')); eyes(t, q.look || 0, q.mood || 'calm', seed);
+    mouth.setAttribute('d', q.talk && Math.sin(t * 19 + Math.sin(t * 7)) > .1 ? 'M-16 -738 Q0 -716 16 -738Z' : q.mood === 'happy' ? (o.cute ? 'M-16 -738 Q0 -720 16 -738Z' : 'M-24 -736 Q0 -716 24 -736') : q.mood === 'angry' ? 'M-22 -728 Q0 -740 22 -728' : q.mood === 'shock' ? 'M-14 -738 Q0 -714 14 -738Z' : 'M-22 -734 Q0 -722 22 -734'); } }; }
 
 // ---------- Hanuman
 function hanumanHead(p, o = {}) { const g = G(p), fur = o.fur || '#C2662A', face = '#F2D2A4';
