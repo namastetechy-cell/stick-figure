@@ -1,0 +1,1101 @@
+{
+ "duration": 80.87,
+ "voice_end": 78.47,
+ "lines": [
+  "Mahabharat ke yuddh mein Shri Krishna ne shastra kyun nahi uthaya?",
+  "Jabki woh sabse shaktishaali yoddha maane jaate the.",
+  "Udyog Parv ke anusaar, yuddh se pehle Duryodhan aur Arjun dono sahayata maangne Dwarka pahunche.",
+  "Shri Krishna so rahe the. Duryodhan sirhane baithe aur Arjun charanon ke paas. Shri Krishna jaage to unki nazar pehle Arjun par padi.",
+  "Vasudev, main pehle aaya hoon, isliye sahayata par pehla adhikaar mera hai.",
+  "Tum pehle aaye, yeh sach hai Duryodhan, par maine pehle Arjun ko dekha. Isliye main dono ki sahayata karunga.",
+  "Ek or meri vishaal Narayani sena hai, aur doosri or main akela, jo yuddh mein shastra nahi uthaunga.",
+  "Arjun chhote hain, isliye pehle woh chunenge.",
+  "Keshav, mujhe keval aap chahiye.",
+  "Aur Duryodhan khushi khushi poori sena lekar laut gaye.",
+  "Yaani Shri Krishna ne dono pakshon ke saath nyay kiya, aur yahi chunaav bata gaya, kise shakti chahiye thi, aur kise maargdarshan.",
+  "Shri Krishna ne shastra nahi uthaya, par Arjun ke saarthi bane, aur usi rath par Gita ka updesh diya.",
+  "Kyunki kabhi-kabhi yuddh, shastra se nahi, sahi disha se jeeta jaata hai."
+ ],
+ "words": [
+  {
+   "w": "Mahabharat",
+   "s": 0.31,
+   "e": 0.95,
+   "line": 0
+  },
+  {
+   "w": "ke",
+   "s": 0.97,
+   "e": 1.05,
+   "line": 0
+  },
+  {
+   "w": "yuddh",
+   "s": 1.07,
+   "e": 1.45,
+   "line": 0
+  },
+  {
+   "w": "mein",
+   "s": 1.47,
+   "e": 1.65,
+   "line": 0
+  },
+  {
+   "w": "Shri",
+   "s": 1.67,
+   "e": 1.85,
+   "line": 0
+  },
+  {
+   "w": "Krishna",
+   "s": 1.87,
+   "e": 2.25,
+   "line": 0
+  },
+  {
+   "w": "ne",
+   "s": 2.27,
+   "e": 2.45,
+   "line": 0
+  },
+  {
+   "w": "shastra",
+   "s": 2.47,
+   "e": 3.05,
+   "line": 0
+  },
+  {
+   "w": "kyun",
+   "s": 3.07,
+   "e": 3.35,
+   "line": 0
+  },
+  {
+   "w": "nahi",
+   "s": 3.37,
+   "e": 3.55,
+   "line": 0
+  },
+  {
+   "w": "uthaya?",
+   "s": 3.57,
+   "e": 4.12,
+   "line": 0
+  },
+  {
+   "w": "Jabki",
+   "s": 4.57,
+   "e": 4.95,
+   "line": 1
+  },
+  {
+   "w": "woh",
+   "s": 4.97,
+   "e": 5.05,
+   "line": 1
+  },
+  {
+   "w": "sabse",
+   "s": 5.07,
+   "e": 5.55,
+   "line": 1
+  },
+  {
+   "w": "shaktishaali",
+   "s": 5.57,
+   "e": 6.25,
+   "line": 1
+  },
+  {
+   "w": "yoddha",
+   "s": 6.27,
+   "e": 6.55,
+   "line": 1
+  },
+  {
+   "w": "maane",
+   "s": 6.57,
+   "e": 6.75,
+   "line": 1
+  },
+  {
+   "w": "jaate",
+   "s": 6.77,
+   "e": 7.05,
+   "line": 1
+  },
+  {
+   "w": "the.",
+   "s": 7.07,
+   "e": 7.32,
+   "line": 1
+  },
+  {
+   "w": "Udyog",
+   "s": 7.47,
+   "e": 8.35,
+   "line": 2
+  },
+  {
+   "w": "Parv",
+   "s": 8.37,
+   "e": 8.65,
+   "line": 2
+  },
+  {
+   "w": "ke",
+   "s": 8.67,
+   "e": 8.75,
+   "line": 2
+  },
+  {
+   "w": "anusaar,",
+   "s": 8.77,
+   "e": 9.35,
+   "line": 2
+  },
+  {
+   "w": "yuddh",
+   "s": 9.37,
+   "e": 10.05,
+   "line": 2
+  },
+  {
+   "w": "se",
+   "s": 10.07,
+   "e": 10.15,
+   "line": 2
+  },
+  {
+   "w": "pehle",
+   "s": 10.17,
+   "e": 10.55,
+   "line": 2
+  },
+  {
+   "w": "Duryodhan",
+   "s": 10.57,
+   "e": 11.25,
+   "line": 2
+  },
+  {
+   "w": "aur",
+   "s": 11.27,
+   "e": 11.55,
+   "line": 2
+  },
+  {
+   "w": "Arjun",
+   "s": 11.57,
+   "e": 11.95,
+   "line": 2
+  },
+  {
+   "w": "dono",
+   "s": 11.97,
+   "e": 12.65,
+   "line": 2
+  },
+  {
+   "w": "sahayata",
+   "s": 12.67,
+   "e": 13.15,
+   "line": 2
+  },
+  {
+   "w": "maangne",
+   "s": 13.17,
+   "e": 13.55,
+   "line": 2
+  },
+  {
+   "w": "Dwarka",
+   "s": 13.57,
+   "e": 14.13,
+   "line": 2
+  },
+  {
+   "w": "pahunche.",
+   "s": 14.15,
+   "e": 14.87,
+   "line": 2
+  },
+  {
+   "w": "Shri",
+   "s": 15.05,
+   "e": 15.35,
+   "line": 3
+  },
+  {
+   "w": "Krishna",
+   "s": 15.37,
+   "e": 15.73,
+   "line": 3
+  },
+  {
+   "w": "so",
+   "s": 15.75,
+   "e": 16.05,
+   "line": 3
+  },
+  {
+   "w": "rahe",
+   "s": 16.07,
+   "e": 16.31,
+   "line": 3
+  },
+  {
+   "w": "the.",
+   "s": 16.33,
+   "e": 16.67,
+   "line": 3
+  },
+  {
+   "w": "Duryodhan",
+   "s": 16.69,
+   "e": 17.55,
+   "line": 3
+  },
+  {
+   "w": "sirhane",
+   "s": 17.57,
+   "e": 18.01,
+   "line": 3
+  },
+  {
+   "w": "baithe",
+   "s": 18.03,
+   "e": 18.47,
+   "line": 3
+  },
+  {
+   "w": "aur",
+   "s": 18.49,
+   "e": 18.91,
+   "line": 3
+  },
+  {
+   "w": "Arjun",
+   "s": 18.93,
+   "e": 19.45,
+   "line": 3
+  },
+  {
+   "w": "charanon",
+   "s": 19.47,
+   "e": 19.89,
+   "line": 3
+  },
+  {
+   "w": "ke",
+   "s": 19.91,
+   "e": 20.09,
+   "line": 3
+  },
+  {
+   "w": "paas.",
+   "s": 20.11,
+   "e": 20.93,
+   "line": 3
+  },
+  {
+   "w": "Shri",
+   "s": 20.95,
+   "e": 21.17,
+   "line": 3
+  },
+  {
+   "w": "Krishna",
+   "s": 21.19,
+   "e": 21.47,
+   "line": 3
+  },
+  {
+   "w": "jaage",
+   "s": 21.49,
+   "e": 21.91,
+   "line": 3
+  },
+  {
+   "w": "to",
+   "s": 21.93,
+   "e": 22.37,
+   "line": 3
+  },
+  {
+   "w": "unki",
+   "s": 22.39,
+   "e": 22.67,
+   "line": 3
+  },
+  {
+   "w": "nazar",
+   "s": 22.69,
+   "e": 23.13,
+   "line": 3
+  },
+  {
+   "w": "pehle",
+   "s": 23.15,
+   "e": 23.57,
+   "line": 3
+  },
+  {
+   "w": "Arjun",
+   "s": 23.59,
+   "e": 23.95,
+   "line": 3
+  },
+  {
+   "w": "par",
+   "s": 23.97,
+   "e": 24.11,
+   "line": 3
+  },
+  {
+   "w": "padi.",
+   "s": 24.13,
+   "e": 24.47,
+   "line": 3
+  },
+  {
+   "w": "Vasudev,",
+   "s": 24.57,
+   "e": 25.47,
+   "line": 4
+  },
+  {
+   "w": "main",
+   "s": 25.97,
+   "e": 26.25,
+   "line": 4
+  },
+  {
+   "w": "pehle",
+   "s": 26.27,
+   "e": 26.65,
+   "line": 4
+  },
+  {
+   "w": "aaya",
+   "s": 26.67,
+   "e": 26.85,
+   "line": 4
+  },
+  {
+   "w": "hoon,",
+   "s": 26.87,
+   "e": 27.55,
+   "line": 4
+  },
+  {
+   "w": "isliye",
+   "s": 27.57,
+   "e": 27.95,
+   "line": 4
+  },
+  {
+   "w": "sahayata",
+   "s": 27.97,
+   "e": 28.45,
+   "line": 4
+  },
+  {
+   "w": "par",
+   "s": 28.47,
+   "e": 28.65,
+   "line": 4
+  },
+  {
+   "w": "pehla",
+   "s": 28.67,
+   "e": 29.05,
+   "line": 4
+  },
+  {
+   "w": "adhikaar",
+   "s": 29.07,
+   "e": 29.55,
+   "line": 4
+  },
+  {
+   "w": "mera",
+   "s": 29.57,
+   "e": 30.05,
+   "line": 4
+  },
+  {
+   "w": "hai.",
+   "s": 30.07,
+   "e": 30.37,
+   "line": 4
+  },
+  {
+   "w": "Tum",
+   "s": 30.57,
+   "e": 31.25,
+   "line": 5
+  },
+  {
+   "w": "pehle",
+   "s": 31.27,
+   "e": 31.65,
+   "line": 5
+  },
+  {
+   "w": "aaye,",
+   "s": 31.67,
+   "e": 32.25,
+   "line": 5
+  },
+  {
+   "w": "yeh",
+   "s": 32.27,
+   "e": 32.55,
+   "line": 5
+  },
+  {
+   "w": "sach",
+   "s": 32.57,
+   "e": 32.75,
+   "line": 5
+  },
+  {
+   "w": "hai",
+   "s": 32.77,
+   "e": 32.95,
+   "line": 5
+  },
+  {
+   "w": "Duryodhan,",
+   "s": 32.97,
+   "e": 33.87,
+   "line": 5
+  },
+  {
+   "w": "par",
+   "s": 33.97,
+   "e": 34.15,
+   "line": 5
+  },
+  {
+   "w": "maine",
+   "s": 34.17,
+   "e": 34.55,
+   "line": 5
+  },
+  {
+   "w": "pehle",
+   "s": 34.57,
+   "e": 34.85,
+   "line": 5
+  },
+  {
+   "w": "Arjun",
+   "s": 34.87,
+   "e": 35.35,
+   "line": 5
+  },
+  {
+   "w": "ko",
+   "s": 35.37,
+   "e": 35.55,
+   "line": 5
+  },
+  {
+   "w": "dekha.",
+   "s": 35.57,
+   "e": 36.25,
+   "line": 5
+  },
+  {
+   "w": "Isliye",
+   "s": 36.27,
+   "e": 36.95,
+   "line": 5
+  },
+  {
+   "w": "main",
+   "s": 36.97,
+   "e": 37.15,
+   "line": 5
+  },
+  {
+   "w": "dono",
+   "s": 37.17,
+   "e": 37.45,
+   "line": 5
+  },
+  {
+   "w": "ki",
+   "s": 37.47,
+   "e": 37.65,
+   "line": 5
+  },
+  {
+   "w": "sahayata",
+   "s": 37.67,
+   "e": 38.05,
+   "line": 5
+  },
+  {
+   "w": "karunga.",
+   "s": 38.07,
+   "e": 38.67,
+   "line": 5
+  },
+  {
+   "w": "Ek",
+   "s": 38.97,
+   "e": 39.25,
+   "line": 6
+  },
+  {
+   "w": "or",
+   "s": 39.27,
+   "e": 39.45,
+   "line": 6
+  },
+  {
+   "w": "meri",
+   "s": 39.47,
+   "e": 39.75,
+   "line": 6
+  },
+  {
+   "w": "vishaal",
+   "s": 39.77,
+   "e": 40.35,
+   "line": 6
+  },
+  {
+   "w": "Narayani",
+   "s": 40.37,
+   "e": 40.85,
+   "line": 6
+  },
+  {
+   "w": "sena",
+   "s": 40.87,
+   "e": 41.25,
+   "line": 6
+  },
+  {
+   "w": "hai,",
+   "s": 41.27,
+   "e": 41.85,
+   "line": 6
+  },
+  {
+   "w": "aur",
+   "s": 41.87,
+   "e": 42.21,
+   "line": 6
+  },
+  {
+   "w": "doosri",
+   "s": 42.23,
+   "e": 42.63,
+   "line": 6
+  },
+  {
+   "w": "or",
+   "s": 42.65,
+   "e": 43.07,
+   "line": 6
+  },
+  {
+   "w": "main",
+   "s": 43.09,
+   "e": 43.33,
+   "line": 6
+  },
+  {
+   "w": "akela,",
+   "s": 43.35,
+   "e": 44.15,
+   "line": 6
+  },
+  {
+   "w": "jo",
+   "s": 44.17,
+   "e": 44.43,
+   "line": 6
+  },
+  {
+   "w": "yuddh",
+   "s": 44.45,
+   "e": 44.79,
+   "line": 6
+  },
+  {
+   "w": "mein",
+   "s": 44.81,
+   "e": 45.01,
+   "line": 6
+  },
+  {
+   "w": "shastra",
+   "s": 45.03,
+   "e": 45.45,
+   "line": 6
+  },
+  {
+   "w": "nahi",
+   "s": 45.47,
+   "e": 45.73,
+   "line": 6
+  },
+  {
+   "w": "uthaunga.",
+   "s": 45.75,
+   "e": 46.35,
+   "line": 6
+  },
+  {
+   "w": "Arjun",
+   "s": 46.47,
+   "e": 47.15,
+   "line": 7
+  },
+  {
+   "w": "chhote",
+   "s": 47.17,
+   "e": 47.65,
+   "line": 7
+  },
+  {
+   "w": "hain,",
+   "s": 47.67,
+   "e": 48.15,
+   "line": 7
+  },
+  {
+   "w": "isliye",
+   "s": 48.17,
+   "e": 48.65,
+   "line": 7
+  },
+  {
+   "w": "pehle",
+   "s": 48.67,
+   "e": 49.15,
+   "line": 7
+  },
+  {
+   "w": "woh",
+   "s": 49.17,
+   "e": 49.35,
+   "line": 7
+  },
+  {
+   "w": "chunenge.",
+   "s": 49.37,
+   "e": 49.97,
+   "line": 7
+  },
+  {
+   "w": "Keshav,",
+   "s": 50.27,
+   "e": 51.17,
+   "line": 8
+  },
+  {
+   "w": "mujhe",
+   "s": 51.27,
+   "e": 51.55,
+   "line": 8
+  },
+  {
+   "w": "keval",
+   "s": 51.57,
+   "e": 51.95,
+   "line": 8
+  },
+  {
+   "w": "aap",
+   "s": 51.97,
+   "e": 52.35,
+   "line": 8
+  },
+  {
+   "w": "chahiye.",
+   "s": 52.37,
+   "e": 52.92,
+   "line": 8
+  },
+  {
+   "w": "Aur",
+   "s": 53.27,
+   "e": 53.45,
+   "line": 9
+  },
+  {
+   "w": "Duryodhan",
+   "s": 53.47,
+   "e": 54.35,
+   "line": 9
+  },
+  {
+   "w": "khushi",
+   "s": 54.37,
+   "e": 54.55,
+   "line": 9
+  },
+  {
+   "w": "khushi",
+   "s": 54.57,
+   "e": 54.85,
+   "line": 9
+  },
+  {
+   "w": "poori",
+   "s": 54.87,
+   "e": 55.35,
+   "line": 9
+  },
+  {
+   "w": "sena",
+   "s": 55.37,
+   "e": 55.75,
+   "line": 9
+  },
+  {
+   "w": "lekar",
+   "s": 55.77,
+   "e": 56.15,
+   "line": 9
+  },
+  {
+   "w": "laut",
+   "s": 56.17,
+   "e": 56.45,
+   "line": 9
+  },
+  {
+   "w": "gaye.",
+   "s": 56.47,
+   "e": 56.92,
+   "line": 9
+  },
+  {
+   "w": "Yaani",
+   "s": 57.17,
+   "e": 57.45,
+   "line": 10
+  },
+  {
+   "w": "Shri",
+   "s": 57.47,
+   "e": 57.75,
+   "line": 10
+  },
+  {
+   "w": "Krishna",
+   "s": 57.77,
+   "e": 58.05,
+   "line": 10
+  },
+  {
+   "w": "ne",
+   "s": 58.07,
+   "e": 58.25,
+   "line": 10
+  },
+  {
+   "w": "dono",
+   "s": 58.27,
+   "e": 58.75,
+   "line": 10
+  },
+  {
+   "w": "pakshon",
+   "s": 58.77,
+   "e": 59.25,
+   "line": 10
+  },
+  {
+   "w": "ke",
+   "s": 59.27,
+   "e": 59.35,
+   "line": 10
+  },
+  {
+   "w": "saath",
+   "s": 59.37,
+   "e": 59.55,
+   "line": 10
+  },
+  {
+   "w": "nyay",
+   "s": 59.57,
+   "e": 59.95,
+   "line": 10
+  },
+  {
+   "w": "kiya,",
+   "s": 59.97,
+   "e": 60.25,
+   "line": 10
+  },
+  {
+   "w": "aur",
+   "s": 60.27,
+   "e": 60.85,
+   "line": 10
+  },
+  {
+   "w": "yahi",
+   "s": 60.87,
+   "e": 61.15,
+   "line": 10
+  },
+  {
+   "w": "chunaav",
+   "s": 61.17,
+   "e": 61.45,
+   "line": 10
+  },
+  {
+   "w": "bata",
+   "s": 61.47,
+   "e": 61.75,
+   "line": 10
+  },
+  {
+   "w": "gaya,",
+   "s": 61.77,
+   "e": 62.35,
+   "line": 10
+  },
+  {
+   "w": "kise",
+   "s": 62.37,
+   "e": 62.85,
+   "line": 10
+  },
+  {
+   "w": "shakti",
+   "s": 62.87,
+   "e": 63.25,
+   "line": 10
+  },
+  {
+   "w": "chahiye",
+   "s": 63.27,
+   "e": 63.55,
+   "line": 10
+  },
+  {
+   "w": "thi,",
+   "s": 63.57,
+   "e": 64.15,
+   "line": 10
+  },
+  {
+   "w": "aur",
+   "s": 64.17,
+   "e": 64.35,
+   "line": 10
+  },
+  {
+   "w": "kise",
+   "s": 64.37,
+   "e": 64.65,
+   "line": 10
+  },
+  {
+   "w": "maargdarshan.",
+   "s": 64.67,
+   "e": 65.57,
+   "line": 10
+  },
+  {
+   "w": "Shri",
+   "s": 65.97,
+   "e": 66.3,
+   "line": 11
+  },
+  {
+   "w": "Krishna",
+   "s": 66.32,
+   "e": 66.65,
+   "line": 11
+  },
+  {
+   "w": "ne",
+   "s": 66.67,
+   "e": 66.85,
+   "line": 11
+  },
+  {
+   "w": "shastra",
+   "s": 66.87,
+   "e": 67.25,
+   "line": 11
+  },
+  {
+   "w": "nahi",
+   "s": 67.27,
+   "e": 67.55,
+   "line": 11
+  },
+  {
+   "w": "uthaya,",
+   "s": 67.57,
+   "e": 68.35,
+   "line": 11
+  },
+  {
+   "w": "par",
+   "s": 68.37,
+   "e": 68.45,
+   "line": 11
+  },
+  {
+   "w": "Arjun",
+   "s": 68.47,
+   "e": 68.85,
+   "line": 11
+  },
+  {
+   "w": "ke",
+   "s": 68.87,
+   "e": 69.05,
+   "line": 11
+  },
+  {
+   "w": "saarthi",
+   "s": 69.07,
+   "e": 69.55,
+   "line": 11
+  },
+  {
+   "w": "bane,",
+   "s": 69.57,
+   "e": 70.25,
+   "line": 11
+  },
+  {
+   "w": "aur",
+   "s": 70.27,
+   "e": 70.35,
+   "line": 11
+  },
+  {
+   "w": "usi",
+   "s": 70.37,
+   "e": 70.65,
+   "line": 11
+  },
+  {
+   "w": "rath",
+   "s": 70.67,
+   "e": 70.85,
+   "line": 11
+  },
+  {
+   "w": "par",
+   "s": 70.87,
+   "e": 71.25,
+   "line": 11
+  },
+  {
+   "w": "Gita",
+   "s": 71.27,
+   "e": 71.75,
+   "line": 11
+  },
+  {
+   "w": "ka",
+   "s": 71.77,
+   "e": 71.95,
+   "line": 11
+  },
+  {
+   "w": "updesh",
+   "s": 71.97,
+   "e": 72.45,
+   "line": 11
+  },
+  {
+   "w": "diya.",
+   "s": 72.47,
+   "e": 72.97,
+   "line": 11
+  },
+  {
+   "w": "Kyunki",
+   "s": 73.27,
+   "e": 73.55,
+   "line": 12
+  },
+  {
+   "w": "kabhi-kabhi",
+   "s": 73.57,
+   "e": 74.35,
+   "line": 12
+  },
+  {
+   "w": "yuddh,",
+   "s": 74.37,
+   "e": 75.25,
+   "line": 12
+  },
+  {
+   "w": "shastra",
+   "s": 75.27,
+   "e": 75.65,
+   "line": 12
+  },
+  {
+   "w": "se",
+   "s": 75.67,
+   "e": 75.85,
+   "line": 12
+  },
+  {
+   "w": "nahi,",
+   "s": 75.87,
+   "e": 76.25,
+   "line": 12
+  },
+  {
+   "w": "sahi",
+   "s": 76.27,
+   "e": 76.95,
+   "line": 12
+  },
+  {
+   "w": "disha",
+   "s": 76.97,
+   "e": 77.35,
+   "line": 12
+  },
+  {
+   "w": "se",
+   "s": 77.37,
+   "e": 77.55,
+   "line": 12
+  },
+  {
+   "w": "jeeta",
+   "s": 77.57,
+   "e": 77.85,
+   "line": 12
+  },
+  {
+   "w": "jaata",
+   "s": 77.87,
+   "e": 78.15,
+   "line": 12
+  },
+  {
+   "w": "hai.",
+   "s": 78.17,
+   "e": 78.42,
+   "line": 12
+  }
+ ]
+}
