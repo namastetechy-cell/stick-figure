@@ -62,7 +62,7 @@ function feltHuman(p, o = {}) { const g = G(p, { filter: 'url(#fSh)' }), skin = 
   if (o.skirt) { const sk = o.skirt; felt(g, 'M-96 -480 L96 -480 Q150 -250 170 -40 Q0 -10 -170 -40 Q-150 -250 -96 -480Z', sk, { inset: 10 });
     felt(g, 'M-166 -86 Q0 -56 166 -86 L170 -40 Q0 -10 -170 -40Z', o.border || FELT.gold, { inset: 4, sw: 2, stitch: '#FFF1C4' });
     for (const x of [-70, 0, 70]) seam(g, `M${x * .5} -460 Q${x * .9} -250 ${x * 1.5} -70`, shade(sk, -.25), { sw: 3, op: .7 });
-    for (let i = 0; i < 9; i++) gem(g, -120 + i * 30, -66 + Math.abs(i - 4) * -2, 5, i % 2 ? '#FFFFFF' : '#D7263D');
+    if (!o.plain) for (let i = 0; i < 9; i++) gem(g, -120 + i * 30, -66 + Math.abs(i - 4) * -2, 5, i % 2 ? '#FFFFFF' : '#D7263D');
     feltRect(g, -100, -486, 200, 28, 8, o.border || FELT.gold, { inset: 4, sw: 2.2, stitch: '#FFF1C4' });
   } else { const dh = o.dhoti || '#E2A12E'; felt(g, 'M-98 -470 L98 -470 L126 -180 L30 -168 L0 -250 L-30 -168 L-126 -180Z', dh, { inset: 9 });
   feltRect(g, -100, -478, 200, 30, 8, shade(dh, -.3), { inset: 4, sw: 2.4, stitch: '#FFE09A' }); felt(g, 'M-22 -448 L22 -448 L30 -230 L0 -205 L-30 -230Z', o.pleat || shade(dh, .25), { inset: 4, sw: 2.2 }); }
@@ -76,6 +76,7 @@ function feltHuman(p, o = {}) { const g = G(p, { filter: 'url(#fSh)' }), skin = 
   felt(hg, ellD(0, -800, 74, 88), skin, { inset: 8 }); for (const s of [-1, 1]) feltEll(hg, s * 76, -796, 14, 22, skin, { inset: 3, sw: 2, stitch: false });
   if (o.hair === 'long') felt(hg, 'M-78 -800 Q-84 -900 0 -904 Q84 -900 78 -800 Q66 -850 4 -874 L0 -860 L-4 -874 Q-66 -850 -78 -800Z', o.hairCol || '#1E1414', { inset: 5, stitch: '#5A4040' });
   else if (o.hair !== 'none') felt(hg, 'M-76 -820 Q-70 -900 0 -902 Q70 -900 76 -820 Q40 -870 0 -866 Q-40 -870 -76 -820Z', o.hairCol || '#1E1414', { inset: 5, stitch: '#5A4040' });
+  if (o.sindoor) el('path', { d: 'M0 -902 L0 -868', stroke: o.sindoor, 'stroke-width': 7, 'stroke-linecap': 'round' }, hg);
   if (o.horns) for (const s of [-1, 1]) feltStroke(hg, bez([s * 44, -880], [s * 70, -930], [s * 96, -960], [s * 84, -1010], 14), u => 16 - 12 * u, o.horns, { inset: 2, sw: 1.6, stitch: false });
   if (o.blush) for (const s of [-1, 1]) el('ellipse', { cx: s * 42, cy: -766, rx: 17, ry: 10, fill: o.blush, opacity: .55 }, hg);
   const eyes = feltEyes(hg, { ey: -800, ex: o.cute ? 32 : 30, k: o.cute ? 1.3 : 1, lashes: o.lashes, shine: o.cute, iris: o.iris }); el('path', { d: 'M-4 -790 Q-10 -768 0 -760 Q8 -762 10 -768', fill: 'none', stroke: shade(skin, -.45), 'stroke-width': 4, 'stroke-linecap': 'round' }, hg);
