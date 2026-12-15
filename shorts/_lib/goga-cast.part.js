@@ -90,13 +90,14 @@ function rakhi(p) { const g = G(p); feltStroke(g, bez([-160, 0], [-60, 30], [60,
 function nishan(p, col = '#F2702A', h = 600) { const g = G(p); feltRect(g, -6, -h, 12, h, 4, '#6A3A1C', { stitch: false }); feltCirc(g, 0, -h - 8, 10, FELT.gold, { stitch: false });
   const fl = G(g, { transform: `translate(6 ${-h})` }); const f = felt(fl, 'M0 0 Q90 20 200 50 Q90 80 0 110Z', col, { inset: 5, sw: 2, stitch: '#FFE09A' });
   return { g, upd(t) { f.setAttribute('d', `M0 0 Q90 ${f3(20 + 10 * Math.sin(t * 4))} 200 ${f3(50 + 16 * Math.sin(t * 3))} Q90 ${f3(80 + 10 * Math.sin(t * 4 + 1))} 0 110Z`); } }; }
-// Gogamedi dham: white shrine, central dome, four minarets
-function gogamedi(p) { const g = G(p, { filter: 'url(#fShS)' }), W = '#F6F2EA', st = '#C9BCA8';
-  feltRect(g, -420, -60, 840, 60, 8, '#E8DCC4', { inset: 6, stitch: st });
-  for (const x of [-360, -220, 220, 360]) { feltRect(g, x - 24, -470, 48, 410, 10, W, { inset: 5, stitch: st }); felt(g, `M${x - 34} -470 Q${x} -540 ${x + 34} -470Z`, W, { inset: 4, stitch: st }); feltRect(g, x - 34, -330, 68, 16, 6, '#E8DCC4', { stitch: false }); gem(g, x, -540, 8, FELT.gold); }
-  feltRect(g, -200, -320, 400, 260, 12, W, { inset: 8, stitch: st }); felt(g, 'M-160 -320 Q-170 -540 0 -560 Q170 -540 160 -320Z', W, { inset: 9, stitch: st }); feltRect(g, -6, -620, 12, 70, 4, FELT.gold, { stitch: false }); feltCirc(g, 0, -626, 12, FELT.gold, { stitch: false });
-  felt(g, 'M-60 -60 L-60 -190 Q0 -250 60 -190 L60 -60Z', '#5A3A2A', { inset: 5, stitch: false });
-  for (const x of [-140, 140]) felt(g, `M${x - 30} -150 L${x - 30} -230 Q${x} -270 ${x + 30} -230 L${x + 30} -150Z`, '#D8CCB8', { inset: 3, stitch: false }); return g; }
+// the real Gogamedi dham photo (goga-felt/assets/gogamedi.jpg, CC BY-SA 4.0, Sharmaji8 / Wikimedia Commons) in a stitched felt frame.
+// photoFrame(p, href, w) -> group centred on the photo; credit text sits under it.
+function photoFrame(p, href, w = 520, credit = 'फोटो: Sharmaji8 / Wikimedia Commons, CC BY-SA 4.0') { const h = w * 1708 / 1280, g = G(p, { filter: 'url(#fShS)' });
+  feltRect(g, -w / 2 - 30, -h / 2 - 30, w + 60, h + 60, 22, '#8A5A2A', { inset: 10, stitch: '#F2C07A' }); feltRect(g, -w / 2 - 10, -h / 2 - 10, w + 20, h + 20, 10, '#F6E6C0', { stitch: false, inset: 2 });
+  const id = 'pf' + Math.round(Math.random() * 1e9), cp = el('clipPath', { id }, defs); el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 6 }, cp);
+  el('image', { href, x: -w / 2, y: -h / 2, width: w, height: h, preserveAspectRatio: 'xMidYMid slice', 'clip-path': `url(#${id})` }, g);
+  if (credit) { const t = TX(g, 0, h / 2 + 62, credit, 18, '#FFF4DC', 'Poppins', 600); t.setAttribute('stroke', '#3A1A10'); t.setAttribute('stroke-width', 4); t.setAttribute('paint-order', 'stroke'); }
+  return g; }
 // side-view cow (faces +x)
 function feltCow(p, o = {}) { const g = G(p, { filter: 'url(#fSh)' }), col = o.col || '#F2EEE6', sp = o.spot || '#8A5A3A';
   for (const x of [-90, -60, 70, 100]) { feltRect(g, x - 10, 0, 20, 110, 7, col, { inset: 3, sw: 1.6 }); feltRect(g, x - 11, 100, 22, 14, 4, '#3A2A20', { stitch: false }); }
@@ -122,7 +123,6 @@ const FARMER = { build: 'slim', skin: '#B87A52', head: 'gaunt', eyes: 'kind', mo
 const VILLAGER_W = { build: 'slim', skin: '#C98C62', head: 'round', eyes: 'almond', eyeOpt: { lashes: true }, odhni: { col: '#E8609A', border: '#F2C230' }, borla: true, top: '#F2C230', sleeve: '#F2C230',
   saree: '#7A2A8A', pallu: '#E8609A', border: '#F2C230', earring: FELT.gold, seed: 66 };
 const DEVOTEE_H = { build: 'slim', skin: '#C98C62', head: 'oval', eyes: 'almond', mous: 'curl', pagdi: { col: '#F2A02A', band: '#D7263D', plume: false }, top: '#F6EFE2', sleeve: '#F6EFE2', tilakU: true, dhoti: '#F6EFE2', earring: false, seed: 67 };
-const DEVOTEE_M = { build: 'slim', skin: '#C98C62', head: 'oval', eyes: 'almond', beard: 'short', beardCol: '#2A1A14', topi: '#F6F2EA', top: '#2E7A5A', sleeve: '#2E7A5A', jama: '#2E7A5A', kamar: '#F6F2EA', dhoti: '#F6F2EA', earring: false, seed: 68 };
 const BLUE_HORSE = { col: '#2E5AB8', mane: '#14244E' };
 // rider helper: figure sits behind a side-view horse (faces +x). returns { g, fig, horse, upd(t, run, q) }
 function rider(p, figO, horseO = BLUE_HORSE, flip = 1) { const g = G(p), fig = goFig(g, figO), horse = feltHorse(g, horseO);
