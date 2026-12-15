@@ -96,7 +96,7 @@ function photoFrame(p, href, w = 520, credit = 'फोटो: Sharmaji8 / Wikime
   feltRect(g, -w / 2 - 30, -h / 2 - 30, w + 60, h + 60, 22, '#8A5A2A', { inset: 10, stitch: '#F2C07A' }); feltRect(g, -w / 2 - 10, -h / 2 - 10, w + 20, h + 20, 10, '#F6E6C0', { stitch: false, inset: 2 });
   const id = 'pf' + Math.round(Math.random() * 1e9), cp = el('clipPath', { id }, defs); el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 6 }, cp);
   el('image', { href, x: -w / 2, y: -h / 2, width: w, height: h, preserveAspectRatio: 'xMidYMid slice', 'clip-path': `url(#${id})` }, g);
-  if (credit) { const t = TX(g, 0, h / 2 + 62, credit, 18, '#FFF4DC', 'Poppins', 600); t.setAttribute('stroke', '#3A1A10'); t.setAttribute('stroke-width', 4); t.setAttribute('paint-order', 'stroke'); }
+  if (credit) { const cw = meas('600 20px Poppins', credit) + 28; el('rect', { x: -cw / 2, y: h / 2 + 40, width: cw, height: 32, rx: 16, fill: '#2A1418', opacity: .85 }, g); const t = TX(g, 0, h / 2 + 62, credit, 20, '#FFF4DC', 'Poppins', 600); t.setAttribute('stroke', '#3A1A10'); t.setAttribute('stroke-width', 4); t.setAttribute('paint-order', 'stroke'); }
   return g; }
 // side-view cow (faces +x)
 function feltCow(p, o = {}) { const g = G(p, { filter: 'url(#fSh)' }), col = o.col || '#F2EEE6', sp = o.spot || '#8A5A3A';
@@ -125,5 +125,9 @@ const VILLAGER_W = { build: 'slim', skin: '#C98C62', head: 'round', eyes: 'almon
 const DEVOTEE_H = { build: 'slim', skin: '#C98C62', head: 'oval', eyes: 'almond', mous: 'curl', pagdi: { col: '#F2A02A', band: '#D7263D', plume: false }, top: '#F6EFE2', sleeve: '#F6EFE2', tilakU: true, dhoti: '#F6EFE2', earring: false, seed: 67 };
 const BLUE_HORSE = { col: '#2E5AB8', mane: '#14244E' };
 // rider helper: figure sits behind a side-view horse (faces +x). returns { g, fig, horse, upd(t, run, q) }
-function rider(p, figO, horseO = BLUE_HORSE, flip = 1) { const g = G(p), fig = goFig(g, figO), horse = feltHorse(g, horseO);
+function rider(p, figO, horseO = BLUE_HORSE, flip = 1) { const g = G(p), cid = 'rc' + Math.round(Math.random() * 1e9), cp = el('clipPath', { id: cid }, defs); el('rect', { x: -800, y: -900, width: 1600, height: 960 }, cp);
+  const fw = G(g, { 'clip-path': `url(#${cid})` }), fig = goFig(fw, figO), horse = feltHorse(g, horseO);
+  // the near leg, astride, drawn over the horse (rider coords; the body is clipped above the belly line)
+  const leg = G(g), pj = figO.dhoti || figO.top || '#F6EFE2'; feltStroke(leg, bez([20, -86], [70, -70], [86, -20], [70, 20], 16), () => 26, pj, { inset: 4, sw: 1.8 });
+  feltStroke(leg, bez([70, 16], [66, 50], [58, 80], [54, 100], 12), () => 18, pj, { inset: 3, sw: 1.6 }); felt(leg, 'M40 96 Q60 90 92 100 Q96 112 80 114 L40 112Z', '#7A2A1A', { inset: 3, sw: 1.4, stitch: FELT.goldL });
   return { g, fig, horse, place(x, y, s) { tf(g, x, y, s * flip, s); tf(horse.g, 0, 0, 1.5); tf(fig.g, -30, 180, .62); }, upd(t, run = 0, q = {}) { horse.upd(t, run); fig.upd(t, q); } }; }

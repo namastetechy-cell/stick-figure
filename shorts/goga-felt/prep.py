@@ -4,10 +4,17 @@
 import json, os, re, subprocess, difflib
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 LEAD, TAIL = 0.30, 2.8
-CUT_OUT = 92.2   # the Hindi narration ends here; the English after it is not used
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-t', str(CUT_OUT), '-i', 'out/src.mp3', '-af', f'adelay={int(LEAD*1000)},afade=t=out:st={CUT_OUT + LEAD - .08:.3f}:d=0.08', '-ar', '48000', '-ac', '1', 'out/vo.wav'], check=True)
-src_dur = CUT_OUT
-RAW = [w for w in json.load(open('out/raw_words.json')) if w['s'] < CUT_OUT]
+# The line "और सबसे सुंदर बात? ... दोनों आस्थाएँ साथ झुकती हैं।" is left out, as asked: cut [CA, CB) at the middle of the pauses around it.
+CA, CB = 74.72, 84.22
+src_full = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'out/src.mp3'], capture_output=True, text=True).stdout)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'out/src.mp3', '-filter_complex',
+  f'[0]atrim=0:{CA},asetpts=N/SR/TB[a];[0]atrim={CB},asetpts=N/SR/TB[b];[a][b]acrossfade=d=0.04[c];[c]adelay={int(LEAD*1000)}', '-ar', '48000', '-ac', '1', 'out/vo.wav'], check=True)
+src_dur = src_full - (CB - CA)
+RAW = []
+for w in json.load(open('out/raw_words.json')):
+    if CA <= w['s'] < CB: continue
+    if w['s'] >= CB: w = {**w, 's': w['s'] - (CB - CA), 'e': w['e'] - (CB - CA)}
+    RAW.append(w)
 key = lambda s: re.sub(r'[^ऀ-ॿ]', '', s).replace('़', '')   # letters only, nukta ignored
 # whisper side: one entry per letter -> (word start, word end, fraction through word)
 A, AT = [], []

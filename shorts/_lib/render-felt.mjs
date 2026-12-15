@@ -1,5 +1,5 @@
 // Self-contained renderer for HTML/SVG shorts that expose window.renderAt(t), window.DEMO and window.__ready.
-// usage: node _lib/render-felt.mjs <episode-dir> <out.mp4> [--scale=0.5] [--from=s] [--to=s] [--workers=4] [--stills=t1,t2,...] [--audio=file.wav] [--crf=25]
+// usage: node _lib/render-felt.mjs <episode-dir> <out.mp4> [--scale=0.5] [--from=s] [--to=s] [--workers=4] [--stills=t1,t2,...] [--audio=file.wav] [--crf=25] [--landscape (1920x1080)]
 // Serves the shorts/ folder, opens <episode-dir>/index.html in Chromium, screenshots every frame and pipes to ffmpeg.
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { spawn } from 'child_process'; import { createRequire } from 'module';
 const require = createRequire(import.meta.url); const { chromium } = require('playwright');
@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
 const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise(ok => srv.listen(0, ok)); const url = `http://127.0.0.1:${srv.address().port}/${ep}/index.html`;
-const scale = +(opt.scale || 1), W = Math.round(1080 * scale / 2) * 2, H = Math.round(1920 * scale / 2) * 2;
+const scale = +(opt.scale || 1), [BW, BH] = opt.landscape ? [1920, 1080] : [1080, 1920], W = Math.round(BW * scale / 2) * 2, H = Math.round(BH * scale / 2) * 2;
 const browser = await chromium.launch();
 async function openPage() { const pg = await browser.newPage({ viewport: { width: W, height: H } }); pg.on('pageerror', e => console.error('PAGE ERROR', e.message)); pg.on('console', m => { if (m.type() === 'error') console.error('console:', m.text()); });
   await pg.goto(url); await pg.waitForFunction(() => window.__ready === true, null, { timeout: 60000 }); await pg.evaluate(([w, h]) => { const s = document.getElementById('S'); s.setAttribute('width', w); s.setAttribute('height', h); }, [W, H]); return pg; }

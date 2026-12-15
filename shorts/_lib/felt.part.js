@@ -17,6 +17,8 @@
 //   grain() / vignette()           full-frame film grain + vignette overlays (call after all scenes)
 //   karaoke(words, o)              word-highlight captions; returns caps(t)
 //   shade(hex, k)                  darken (k<0) / lighten (k>0) a colour
+// frame size from the page's viewBox (1080x1920 portrait by default, 1920x1080 for 16:9 episodes)
+const [FW, FH] = (S.getAttribute('viewBox') || '0 0 1080 1920').split(/[\s,]+/).slice(2).map(Number);
 const FELT = { ink: '#2A1418', gold: '#E2A93B', goldD: '#A86F16', goldL: '#F8D77A', maroon: '#5A1420', red: '#A8202E', cream: '#F3E2C2', teal: '#1E5C5A', tealD: '#0E2E30', silver: '#C9CED6' };
 const shade = (h, k) => k < 0 ? cmix(h, '#140608', -k) : cmix(h, '#FFF6E6', k);
 
@@ -83,7 +85,7 @@ function ribbonTitle(p, str, o = {}) { const size = o.size || 64, fill = o.fill 
   if (o.sub) { const s2 = el('text', { x: 0, y: h / 2 + 46, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 700, 'font-size': 30, fill: '#FFF4DC', 'letter-spacing': 3, stroke: '#2A1418', 'stroke-width': 6, 'paint-order': 'stroke' }, g); s2.textContent = o.sub; }
   return g; }
 // drop-in / settle, fade + blur out
-function titleAt(g, t, t0, t1 = 1e9, x = 540, y = 250, sc = 1) { if (t < t0 || t >= t1) { vis(g, false); return 0; } vis(g, true);
+function titleAt(g, t, t0, t1 = 1e9, x = FW / 2, y = 250, sc = 1) { if (t < t0 || t >= t1) { vis(g, false); return 0; } vis(g, true);
   const u = E.outB(inv(t0, t0 + .45, t), 2.2), out = inv(t1 - .3, t1, t); g.setAttribute('opacity', f3(clamp(inv(t0, t0 + .18, t)) * (1 - out)));
   tf(g, x, y - 46 * (1 - clamp(u)) - 20 * out, sc * lerp(.82, 1, u), sc * lerp(.82, 1, u)); return u; }
 function feltButton(p, str, o = {}) { const size = o.size || 58, g = G(p, { filter: 'url(#fSh)' }); const w = meas(`900 ${size}px Poppins`, o.fit || str) + size * 1.4, h = size * 1.75;
@@ -102,7 +104,7 @@ function lamp(p, o = {}) { const g = G(p), s = o.scale || 1, seed = o.seed || 1;
     vis(fl, lit > .02); fl.setAttribute('transform', `translate(0 ${f3(-14 * s)}) scale(${f3((.9 + .1 * fk) * lit)} ${f3(fk * lit)}) translate(0 ${f3(14 * s)})`);
     glow.setAttribute('opacity', f3(lit * (.75 + .25 * fk))); glow.setAttribute('r', f3((o.glow || 190) * s * (.92 + .08 * fk)));
     smoke.forEach((e, i) => { const u = (t - smokeT - i * .12) / 1.4; if (u < 0 || u > 1) { e.setAttribute('opacity', 0); return; } e.setAttribute('opacity', f3(.55 * (1 - u))); e.setAttribute('cx', f3(Math.sin(u * 5 + i) * 18 * s)); e.setAttribute('cy', f3((-60 - 170 * u) * s)); e.setAttribute('r', f3((14 + 30 * u) * s)); }); } }; }
-function embers(p, n, seed, o = {}) { const r = rng(seed), g = G(p), P = []; const col = o.col || '#FFD27A', h = o.h || 1920, y0 = o.y0 || 0, w = o.w || 1080, x0 = o.x0 || 0;
+function embers(p, n, seed, o = {}) { const r = rng(seed), g = G(p), P = []; const col = o.col || '#FFD27A', h = o.h || FH, y0 = o.y0 || 0, w = o.w || FW, x0 = o.x0 || 0;
   for (let i = 0; i < n; i++) P.push({ e: el('circle', { r: (o.r || 3) * (.5 + r()), fill: col }, g), x: x0 + r() * w, y: r(), sp: .04 + r() * .08, ph: r() * 9, a: .3 + r() * .6 });
   return t => P.forEach(q => { const yy = y0 + ((q.y - t * q.sp) % 1 + 1) % 1 * h; q.e.setAttribute('cx', f3(q.x + 14 * Math.sin(t * .9 + q.ph))); q.e.setAttribute('cy', f3(yy)); q.e.setAttribute('opacity', f3(q.a * (.6 + .4 * Math.sin(t * 3 + q.ph)))); }); }
 function sunburst(p, o = {}) { const g = G(p), R = o.r || 420, sp = G(g);
@@ -118,13 +120,13 @@ function rayFan(p, cx, cy, o = {}) { const g = G(p, { opacity: o.op ?? .3 }); co
 // ---------- camera & focus
 function camAt(g, t, keys) { let i = 0; while (i < keys.length - 1 && t >= keys[i + 1][0]) i++; const A = keys[i], B = keys[Math.min(i + 1, keys.length - 1)];
   const u = B === A ? 0 : E.ioC(inv(A[0], B[0], t)); const x = lerp(A[1], B[1], u), y = lerp(A[2], B[2], u), z = lerp(A[3], B[3], u), r = lerp(A[4] || 0, B[4] || 0, u);
-  g.setAttribute('transform', `translate(540 960) rotate(${f3(r)}) scale(${f3(z)}) translate(${f3(-x)} ${f3(-y)})`); }
+  g.setAttribute('transform', `translate(${FW / 2} ${FH / 2}) rotate(${f3(r)}) scale(${f3(z)}) translate(${f3(-x)} ${f3(-y)})`); }
 const blurOf = u => u > .8 ? 'url(#fB18)' : u > .55 ? 'url(#fB10)' : u > .3 ? 'url(#fB5)' : u > .08 ? 'url(#fB2)' : null;
 function setBlur(e, u) { const f = blurOf(u); if (f) e.setAttribute('filter', f); else e.removeAttribute('filter'); }
 
 // ---------- full-frame overlays (add last)
-function vignette() { return el('rect', { x: -10, y: -10, width: 1100, height: 1940, fill: 'url(#gVign)', 'pointer-events': 'none' }, S); }
-function grain() { const r = el('rect', { x: -600, y: -600, width: 2300, height: 3200, fill: 'url(#grainN)', opacity: .5, 'pointer-events': 'none' }, S);
+function vignette() { return el('rect', { x: -10, y: -10, width: FW + 20, height: FH + 20, fill: 'url(#gVign)', 'pointer-events': 'none' }, S); }
+function grain() { const r = el('rect', { x: -600, y: -600, width: 3200, height: 3200, fill: 'url(#grainN)', opacity: .5, 'pointer-events': 'none' }, S);
   return t => { const f = Math.floor(t * 30), q = rng(f * 7 + 3); Tf(r, `translate(${f3(-q() * 500)} ${f3(-q() * 500)})`); }; }
 
 // ---------- karaoke captions: sentence case, current word gold + pop, dark outline
@@ -134,5 +136,5 @@ function karaoke(words, o = {}) { const y = o.y || 1330, size = o.size || 60, hi
   const els = pages.map(pg => { const g = G(CAP); const ws = pg.map(w => meas(`900 ${size}px Poppins`, w.w)), gap = size * .36, tot = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1); let x = -tot / 2;
     const ts = pg.map((w, i) => { const e = el('text', { x: 0, y: 0, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 900, 'font-size': size, fill: '#FFFFFF', stroke: '#2A0E14', 'stroke-width': size * .16, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }, g); e.textContent = w.w; e.cx = x + ws[i] / 2; x += ws[i] + gap; return e; }); return { g, ts }; });
   return (t, hide) => pages.forEach((pg, i) => { const t0 = pg[0].s, t1 = i + 1 < pages.length ? Math.min(pages[i + 1][0].s - .04, pg[pg.length - 1].e + .7) : pg[pg.length - 1].e + .9; const on = !hide && t >= t0 - .03 && t < t1; vis(els[i].g, on); if (!on) return;
-    Tf(els[i].g, `translate(540 ${y})`); pg.forEach((w, k) => { const e = els[i].ts[k], act = t >= w.s - .03 && t < (pg[k + 1] ? pg[k + 1].s : t1), said = t >= w.s - .03; const pu = act ? 1 + .07 * Math.exp(-(t - w.s) * 9) : 1;
+    Tf(els[i].g, `translate(${FW / 2} ${y})`); pg.forEach((w, k) => { const e = els[i].ts[k], act = t >= w.s - .03 && t < (pg[k + 1] ? pg[k + 1].s : t1), said = t >= w.s - .03; const pu = act ? 1 + .07 * Math.exp(-(t - w.s) * 9) : 1;
       e.setAttribute('fill', act ? hi : '#FFFFFF'); e.setAttribute('opacity', said ? 1 : .55); Tf(e, `translate(${f3(e.cx)} 0) scale(${f3(pu)})`); }); }); }

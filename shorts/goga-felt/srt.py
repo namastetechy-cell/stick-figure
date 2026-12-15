@@ -1,4 +1,4 @@
-# words.json -> output/markandeya-chiranjeevi.srt (one cue per caption line of the script, split at sentence ends)
+# words.json -> output/goga-ji-nagon-ke-rakshak.srt (one cue per caption line of the script, split at sentence ends)
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); J = json.load(open(os.path.join(HERE, 'words.json')))
 ts = lambda t: f"{int(t // 3600):02}:{int(t % 3600 // 60):02}:{int(t % 60):02},{int(round(t % 1 * 1000)) % 1000:03}"
@@ -8,7 +8,7 @@ for w in J['words']:
     cur.append(w)
     if w['w'][-1] in '.?!।…': cues.append(cur); cur = []
 if cur: cues.append(cur)
-out = os.path.join(HERE, '../../output/markandeya-chiranjeevi.srt')
+out = os.path.join(HERE, '../../output/goga-ji-nagon-ke-rakshak.srt')
 with open(out, 'w') as f:
     for i, q in enumerate(cues, 1):
         end = q[-1]['e'] + .2
