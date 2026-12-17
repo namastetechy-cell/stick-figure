@@ -75,7 +75,7 @@ const VANAR_B = { build: 'broad', skin: '#7A5A3E', head: 'round', eyes: 'almond'
 const VANAR_C = { build: 'slim', skin: '#C9923E', head: 'round', eyes: 'almond', eyeOpt: { lashes: false }, vanar: { face: '#FBE6C0' }, earring: false, dhoti: '#C2243A', pleat: '#E8605A', seed: 47 };
 const VISHWAKARMA = { build: 'old', skin: '#D9A074', head: 'long', eyes: 'kind', eyeOpt: { brow: '#F2EEE6' }, beard: 'forked', beardCol: '#F2EEE6', mous: 'droop', locks: '#F2EEE6', mukut: { gem: '#2E9C6A' },
   dhoti: '#E2A93B', pleat: '#F6D98A', belt: '#7A1420', sash: '#7A1420', janeu: true, arm: { band: FELT.gold }, weapon: p => { const h = hathoda(p); Tf(h, 'translate(0 10)'); }, weaponB: p => { const s = gaj(p); Tf(s, 'translate(0 -20)'); }, seed: 48 };
-const AGNI = { build: 'broad', skin: '#C8402A', head: 'oval', eyes: 'almond', eyeOpt: { thickBrow: true, brow: '#5A0A0A', shine: true }, beard: 'short', beardCol: '#7A1A0A', mous: 'thin', flame: true,
+const AGNI = { build: 'broad', skin: '#C8402A', head: 'oval', eyes: 'almond', eyeOpt: { thickBrow: true, brow: '#5A0A0A', shine: true }, beard: 'short', beardCol: '#7A1A0A', mous: 'curl', flame: true,
   earring: FELT.gold, dhoti: '#F2802A', pleat: '#FFD040', belt: '#7A1A0A', janeu: true, arm: { band: FELT.gold }, upright: true, weapon: p => { const t = torch(p); Tf(t, 'translate(0 20)'); }, seed: 49 };
 const RISHI = { build: 'old', skin: '#C9926A', head: 'gaunt', eyes: 'kind', eyeOpt: { brow: '#D8D2C6' }, hair: 'jataGrey', hairCol: '#D8D2C6', beard: 'forked', beardCol: '#D8D2C6', mous: 'droop', tripundra: true,
   mala: true, dhoti: '#E8862A', pleat: '#F2A850', weaponB: p => kamandal(p), seed: 50 };
