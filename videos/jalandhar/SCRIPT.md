@@ -42,3 +42,20 @@ Notes: the disguise is stated briefly and neutrally; curse details (Shaligram, s
 1. Jalandhar Kaun Tha? Jise Harana Shiv Ke Liye Bhi Mushkil Tha
 2. Shiv Ke Krodh Se Janma Asur | Jalandhar Ki Kahani
 3. Vrinda, Jalandhar Aur Tulsi Ka Rahasya
+
+## English version (2026-12-21, ~120 words, ~45-50 s)
+[curious] A demon... born from Lord Shiva's own anger! [pause] And defeating him became difficult even for Mahadev.
+
+[mysterious] According to the Shiva Purana, the fire of Shiva's third eye fell into the ocean, and from it a child was born. He was named Jalandhara.
+
+[serious] He grew up to defeat the gods and seize heaven itself.
+
+[mysterious] But his true strength was his wife, Vrinda, and her unbroken devotion to him. As long as her vow stood, no one could defeat Jalandhara.
+
+[dramatic] Even Shiva's blows could not bring him down.
+
+[serious] Then Lord Vishnu took Jalandhara's form, and Vrinda's vow was broken. In that moment, Mahadev ended Jalandhara.
+
+[sad] When Vrinda learned the truth, she cursed Vishnu, and her memory lives on in the sacred Tulsi plant.
+
+[thoughtful] Jalandhara's power was never his own... it rested on someone else's faith.
