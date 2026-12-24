@@ -2,7 +2,31 @@
 
 9:16 Short, English, single voice (ElevenLabs v3), under 55 s, no CTA. Balanced: viewers judge.
 
-## Voice copy (paste as is)
+## Voice copy v2 — lesser-known facts (USE THIS; 2026-12-24, user asked for facts not everyone knows)
+[curious] Everyone calls Vibhishan the brother who switched sides. [pause] But here's what most people don't know.
+
+[mysterious] One. When Brahma offered him a boon, Vibhishan didn't ask for power. He asked that his mind stay on dharma, even in the worst times. Brahma was so pleased, he made him immortal. That's why he's counted among the seven Chiranjeevis.
+
+[surprised] Two. Ram crowned him King of Lanka on the seashore... before the war even began.
+
+[warm] Three. His wife, Sarama, secretly comforted Sita in the Ashok Vatika, and brought her news of Ram.
+
+[serious] Four. When Indrajit used magic to fake Sita's death, it was Vibhishan who told Ram: it's an illusion.
+
+[thoughtful] So was he a traitor? Or simply... the one person in Lanka who never left dharma?
+
+### v2 fact sheet
+| # | Fact | Source |
+|---|---|---|
+| 1 | Boon: mind fixed on dharma; Brahma grants immortality | Valmiki, Uttara Kanda 10 |
+| 1b | One of the seven Chiranjeevis | Traditional shloka ("Ashwatthama Balir Vyaso..."), not Valmiki |
+| 2 | Anointed king with sea water on arrival, before the war (crowned again after the war, Yuddha 112) | Valmiki, Yuddha Kanda 19 |
+| 3 | Wife Sarama comforts Sita, brings news of Ram's army | Valmiki, Yuddha Kanda 33-34 |
+| 4 | Tells Ram that Indrajit's killing of Sita was an illusion | Valmiki, Yuddha Kanda 81-84 (Maya-Sita) |
+Myths left out: Trijata as his daughter (later tradition; in Valmiki she is an old rakshasi), the kick (Ramcharitmanas).
+
+## v1 (superseded)
+### Voice copy v1
 [curious] Vibhishan left his brother Ravan and joined Shri Ram. [pause] So... was he really a traitor?
 
 [serious] According to the Valmiki Ramayana, when Hanuman burned Lanka, Vibhishan stopped Ravan from killing him. A messenger, he said, must never be killed.
