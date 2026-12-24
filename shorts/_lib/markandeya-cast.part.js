@@ -4,7 +4,7 @@
 //   head:  'oval' | 'long' | 'round' | 'wide' | 'gaunt'
 //   eyes:  'half' (meditative lids) | 'almond' | 'round' (child, shiny) | 'bulge' (red-rimmed) | 'kind' (crow's feet) | 'worried'
 //   hair:  'jata' (Shiva) | 'jataGrey' | 'youngJata' | 'shikha' | 'bun' | 'cap'
-//   beard: 'forked' | 'short';  mous: 'curl' | 'thin' | 'droop';  crown: 'thorn'
+//   beard: 'forked' | 'short';  mous: 'curl' | 'thin' | 'neat' | 'droop';  crown: 'thorn'
 // Feet at y=0. upd(t, { aL, bL, aR, bR, look, mood, tilt, talk, third (0..1 third-eye open), fury (0..1) }).
 
 { const rg = (id, stops) => { const e = el('radialGradient', { id, r: .5 }, defs); stops.forEach(([o, c_, a = 1]) => el('stop', { offset: o, 'stop-color': c_, 'stop-opacity': a }, e)); };
@@ -149,6 +149,7 @@ function feltFig(p, o = {}) { const B = BUILD[o.build || 'slim'], skin = o.skin 
   const fangs = o.fangs ? [-1, 1].map(s => felt(hg, `M${s * (mw - 6)} ${my + 2} L${s * (mw - 2)} ${my + 22} L${s * (mw - 12)} ${my + 4}Z`, '#FFF8EC', { stitch: false, edge: false, tex: 0 })) : [];
   if (o.mous === 'curl') felt(hg, `M0 ${my - 18} Q-40 ${my - 34} -70 ${my - 10} Q-92 ${my - 2} -96 ${my - 30} Q-88 ${my + 10} -66 ${my + 4} Q-36 ${my - 4} 0 ${my - 6} Q36 ${my - 4} 66 ${my + 4} Q88 ${my + 10} 96 ${my - 30} Q92 ${my - 2} 70 ${my - 10} Q40 ${my - 34} 0 ${my - 18}Z`, '#14100E', { stitch: false, edge: false });
   if (o.mous === 'thin') felt(hg, `M-36 ${my - 6} Q-18 ${my - 20} 0 ${my - 12} Q18 ${my - 20} 36 ${my - 6} Q18 ${my - 10} 0 ${my - 6} Q-18 ${my - 10} -36 ${my - 6}Z`, o.beardCol || '#2A1A14', { stitch: false, edge: false });
+  if (o.mous === 'neat') felt(hg, `M0 ${my - 16} Q-30 ${my - 30} -56 ${my - 8} Q-64 ${my} -58 ${my + 4} Q-30 ${my - 8} 0 ${my - 4} Q30 ${my - 8} 58 ${my + 4} Q64 ${my} 56 ${my - 8} Q30 ${my - 30} 0 ${my - 16}Z`, o.beardCol || '#14100E', { stitch: false, edge: false });
   if (o.mous === 'droop') felt(hg, `M0 ${my - 14} Q-30 ${my - 20} -44 ${my + 30} Q-40 ${my - 2} 0 ${my - 6} Q40 ${my - 2} 44 ${my + 30} Q30 ${my - 20} 0 ${my - 14}Z`, o.beardCol || '#D8D2C6', { stitch: false, edge: false });
   for (const s of [-1, 1]) if (o.earring !== false) gem(hg, s * (earX + 4), 36, 8, o.earring || FELT.gold);
   const armF = figArm(g, 1, skin, k, { ...o.arm, L1: B.L1, L2: B.L2 }); if (o.weapon) o.weapon(armF.item); if (o.weaponB) o.weaponB(armB.item);
