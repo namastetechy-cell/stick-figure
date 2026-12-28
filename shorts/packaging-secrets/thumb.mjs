@@ -1,0 +1,3 @@
+import {createRequire} from 'module';const {chromium}=createRequire('/opt/')('playwright');
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+await Promise.all([['a','not-empty'],['b','weird-gap']].map(async([h,n])=>{const p=await b.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+process.cwd()+'/thumb.html#'+h);await p.waitForFunction('window.__ok');await p.waitForTimeout(300);await p.screenshot({path:`../../output/packaging-secrets-thumbnail-${n}.jpg`,type:'jpeg',quality:93})}));await b.close();

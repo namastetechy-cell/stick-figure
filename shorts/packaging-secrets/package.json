@@ -5,12 +5,14 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "esbuild src/main.js --bundle --minify --format=iife --loader:.woff2=dataurl --outfile=assets/bundle.js"
+    "build": "esbuild src/main.js --bundle --minify --format=iife --loader:.woff2=dataurl --outfile=assets/bundle.js",
+    "thumb": "esbuild src/thumb.js --bundle --minify --format=iife --loader:.woff2=dataurl --outfile=assets/thumb.js && node thumb.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@fontsource/anton": "^6.0.1",
     "@fontsource/big-shoulders-stencil-display": "^6.0.1",
     "@fontsource/jetbrains-mono": "^6.0.1",
     "esbuild": "^0.28.2",
