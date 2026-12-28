@@ -1,10 +1,11 @@
 import {THREE,K,P,arc,rnd,thud,lerp,clamp,ease,redrawAll,mesh,M,std,stroke,ringPts,printPlane,font,panel,TH} from './lib.js';
 import {pizzaBox,OPEN,pizza,can,tube,saddle,juice,bottle,bag,ribbon,disc,roundBox,sign,stage,flatSheet} from './props.js';
-import {makeMan} from './man.js';
+import {makeMan,setReal} from './man.js';
+import {chips,soda,juiceS,capS,crisps,finale} from './scenes.js';
 import gsap from 'gsap';
 import f1 from '../node_modules/@fontsource/big-shoulders-stencil-display/files/big-shoulders-stencil-display-latin-900-normal.woff2';
 import f2 from '../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2';
-export const DUR=47;const H=Math.PI/2;
+export const DUR=179.2;const H=Math.PI/2;
 const cv=document.getElementById('gl');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(1920,1080,false);
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -13,7 +14,7 @@ S.add(new THREE.HemisphereLight(0xfff6e6,0xb58a66,1.75));
 const sun=new THREE.DirectionalLight(0xfff0d8,2.5);sun.position.set(-6,11,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-8,near:1,far:32});sun.shadow.radius=5;sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;S.add(sun,sun.target);
 const add=(p,...o)=>{p.add(...o);return o[0]};
 const place=(o,x,y,z,s=1,ry=0)=>{o.position.set(x,y,z);o.scale.setScalar(s);o.rotation.set(0,ry,0);o.visible=s>.02};
-const man=makeMan();S.add(man);
+const man=makeMan(),kid=makeMan();S.add(man,kid);
 const tealStage=stage(0x17897f,'FOLD HERE   /   THIS WAY UP   /   PACKAGING SECRETS'),redStage=stage(0xc9402a,'SECRET 1 OF 6   /   PIZZA BOX   /   FOLD HERE');
 const A=new THREE.Group(),B=new THREE.Group();S.add(A,B);A.add(tealStage);B.add(redStage);
 
@@ -156,7 +157,7 @@ function sceneB(t){
   strings.forEach((m,i)=>{const on=t>42.05&&t<43.15+i*.12;vis(m,on);if(on){const e=(i-1.5)*.17;const side=[.707*e,0,.707*e];const r=.55+.2*(i%2);const sag=1-P(t,42.8,43.1+i*.12,'in');link(m,[d[0]*r+side[0],.19,d[2]*r+side[2]],[d[0]*(out+r)+side[0]*.8,.15+up*lerp(.6,1,sag)+.05,d[2]*(out+r)+side[2]*.8]);m.scale.x=m.scale.z=1.2-.8*g}});
   steam.forEach((m,i)=>{const p=((t*.42+i/7)%1);vis(m,t<44.9);m.position.set((rnd(i)-.5)*1.9+Math.sin(t*2+i*2)*.12,.3+p*2.3,(rnd(i+5)-.5)*1.5-.2);m.scale.set(.6+p*1.3,.9+p*2.2,.6+p);m.material.opacity=.17*Math.sin(p*Math.PI)});
   // teaser: chip bag lands
-  const bt=45.75;const bk=P(t,45.3,bt,'in');vis(bag2,t>45.3);bag2.position.set(3.1,(1-bk)*7+arc(t,bt,bt+.35,.45),.6);bag2.rotation.set(0,-.3,0);const bz_=thud(t,bt,.25)+thud(t,bt+.35,.12);bag2.scale.set(1.25*(1+bz_*.4),1.25*(1-bz_),1.25);bag2.puff(1+.5*bz_);
+  const bt=45.75;const bk=P(t,45.3,bt,'in');vis(bag2,false);bag2.position.set(3.1,(1-bk)*7+arc(t,bt,bt+.35,.45),.6);bag2.rotation.set(0,-.3,0);const bz_=thud(t,bt,.25)+thud(t,bt+.35,.12);bag2.scale.set(1.25*(1+bz_*.4),1.25*(1-bz_),1.25);bag2.puff(1+.5*bz_);
   const mx=-3.05,mz=1.75,my=0,sc=1.05,yaw=.45;// hand follows the crust
   const loc=p=>{const v=new THREE.Vector3(p[0]-mx,p[1]-my,p[2]-mz).applyAxisAngle(new THREE.Vector3(0,1,0),-yaw).multiplyScalar(1/sc);return[v.x,v.y+.0,v.z+.08]};
   const hand=t<41.3?K(t,[[37.6,bposeR],[38.2,bposeR],[38.5,[1.35,.95,.25],'back'],[40.8,[1.3,.8,.25]],[41.3,[1.1,1.0,.4]]]):t<41.95?lerp([1.1,1.0,.4],loc([-1.25,.5,1.25]),P(t,41.3,41.85)):t<44.75?loc(tip):K(t,[[44.75,loc(tip)],[45.0,[.9,1.45,.4],'back'],[45.7,[.9,1.45,.4]],[45.95,bposeR]]);
@@ -166,11 +167,25 @@ function sceneB(t){
   cam.lookAt(...K(t,[[37.35,[-.7,.3,.2]],[38.4,[-.6,.2,.1]],[40.6,[-.5,.2,.1]],[41.6,[-1.0,.8,.4]],[44.6,[-1.1,1.1,.4]],[45.5,[-.05,1.15,.2]]]));
  }}
 const wash=document.getElementById('wash');
-function draw(t){t=clamp(t,0,DUR-.001);const a=t<12.1;A.visible=a;B.visible=!a;S.background=null;S.fog=null;
- if(a)sceneA(t);else sceneB(t);
+// opening + pizza were animated to the first narration; this maps the final voiceover onto that clock
+const WARP=[[0,0],[.25,.47],[3.68,4.08],[4.44,4.7],[4.96,5.26],[6.42,6.78],[6.98,7.18],[10.4,10.75],[11.0,12.1],[11.3,12.45],[12.48,13.76],[13.08,14.26],[13.66,14.76],[14.56,16.08],[15.22,16.56],[16.0,17.26],[16.78,18.3],[17.3,19.2],[17.8,19.6],[18.4,21.05],[18.54,21.19],[19.68,22.14],[20.4,22.8],[21.52,23.83],[22.84,25.3],[24.0,26.9],[25.0,28.0],[25.62,28.9],[26.26,29.62],[27.06,30.44],[28.28,31.76],[29.0,32.7],[29.62,33.16],[30.26,34.0],[31.12,35.3],[32.08,36.2],[32.72,36.9],[33.2,37.35],[34.32,38.4],[36.98,41.82],[37.34,42.22],[38.48,43.9],[39.25,44.95]];
+const old=t=>K(t,WARP.map(([a,b])=>[a,b,'lin']));window.__warp=WARP;
+// cardboard flaps that slam shut over the lens between secrets
+S.add(cam);const FL=new THREE.Group();cam.add(FL);FL.position.z=-3;const flap=s=>{const q=new THREE.Group();q.position.x=s*1.62;const m=panel(1.63,2.1);m.rotation.x=H;m.position.x=-s*.815;m.castShadow=m.receiveShadow=false;q.add(m);const sh=new THREE.Mesh(new THREE.PlaneGeometry(.05,2.1),new THREE.MeshBasicMaterial({color:0x3a200c,transparent:true,opacity:.55}));sh.position.set(-s*1.625,0,.03);q.add(sh);FL.add(q);return q};const fL=flap(-1),fR=flap(1);
+const stamps=['2','3','4','5','6','?'].map(n=>{const p=printPlane(.95,.95,768,768,(g,w,h)=>{g.strokeStyle=g.fillStyle='#d8371f';g.lineWidth=30;g.beginPath();g.arc(w/2,h/2,w*.44,0,7);g.stroke();g.textAlign='center';g.textBaseline='middle';g.font=font(560);g.fillText(n,w/2,h*.54)});p.position.z=.05;p.renderOrder=5;FL.add(p);return p});
+const CUT=[39.25,68.5,94.45,118.55,142.65,169.55];
+const SC=[chips(),soda(),juiceS(),capS(),crisps(),finale(DUR)];SC.forEach(x=>S.add(x.g));
+// subscribe button: small, lower middle, three times
+const SUB=[48.9,102.55,173.0];const sb=document.getElementById('sub'),bt=document.getElementById('btn'),lb=document.getElementById('lbl'),cu=document.getElementById('cur'),bell=document.getElementById('bell');
+function subscribe(t){const a=SUB.find(a=>t>=a&&t<a+2.8);if(a===undefined){sb.style.opacity=0;return}const d=t-a,k=P(d,0,.32,'back'),o=P(d,2.45,2.75,'in');const clicked=d>1.15;sb.style.opacity=1;sb.style.transform=`translate(-50%,${(1-k)*170+o*170}px)`;
+ const pr=arc(d,1.05,1.3,.1);bt.style.transform=`scale(${1-pr})`;bt.style.background=clicked?'#3a3a3a':'#ff0033';lb.textContent=clicked?'SUBSCRIBED':'SUBSCRIBE';bell.style.opacity=clicked?1:0;bell.style.width=clicked?'30px':'0px';bell.style.transform=`rotate(${clicked?Math.sin((d-1.2)*26)*24*Math.exp(-(d-1.2)*2.6):0}deg)`;
+ const c=P(d,.45,1.0,'io');cu.style.opacity=d>.4&&d<1.7?1:0;cu.style.transform=`translate(${(1-c)*130+P(d,1.35,1.7)*60}px,${(1-c)*70+P(d,1.35,1.7)*60}px) scale(${1-pr*1.5})`}
+function draw(t){t=clamp(t,0,DUR-.001);setReal(t);const n=CUT.filter(c=>t>=c).length;const a=n==0&&t<11.0;A.visible=a;B.visible=n==0&&!a;kid.visible=false;
+ SC.forEach((x,i)=>x.g.visible=n==i+1);if(n==0){const o=old(t);if(a)sceneA(o);else sceneB(o)}else SC[n-1].draw(t,man,kid,cam);
  cam.position.x+=Math.sin(t*.9)*.03;cam.position.y+=Math.sin(t*1.3+1)*.02;cam.updateMatrixWorld();
  if(a)rings.forEach(m=>m.quaternion.copy(cam.quaternion));
- wash.style.opacity=t<12.1?P(t,11.95,12.1,'lin'):1-P(t,12.1,12.3,'lin');
+ FL.visible=false;CUT.forEach((c,i)=>{if(t>c-.36&&t<c+.46){FL.visible=true;const k=t<c?P(t,c-.36,c-.08,'in'):1-P(t,c+.1,c+.46,'io');fL.rotation.y=(1-k)*-1.75;fR.rotation.y=(1-k)*1.75;stamps.forEach((p,j)=>{p.visible=j==i&&t>c-.08&&t<c+.12;p.scale.setScalar(1+.5*(1-P(t,c-.08,c-.01,'out')))})}});
+ wash.style.opacity=t<11?P(t,10.9,11.0,'lin'):1-P(t,11.0,11.18,'lin');subscribe(t);
  R.render(S,cam)}
 let last=0;const tl=gsap.timeline({paused:true});const st={t:0};
 tl.to(st,{t:DUR,duration:DUR,ease:'none',onUpdate:()=>draw(last=st.t)},0);

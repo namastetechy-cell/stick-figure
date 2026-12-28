@@ -2,7 +2,8 @@
 import {THREE,M,mesh,std,canvasTex,font,clamp,rnd,lerp} from './lib.js';
 import amp from '../voice/amp.json';
 const V=THREE.Vector3;const WID=[.05,.03,.09,.03,.06,.03,.12,.04,.03,.08,.03,.06,.1,.03,.05];
-export const voice=t=>{const x=t*30,i=Math.floor(x),f=x-i;return (amp[i]||0)*(1-f)+(amp[i+1]||0)*f};
+let real=0;export const setReal=t=>{real=t};
+export const voice=()=>{const x=real*30,i=Math.floor(x),f=x-i;return (amp[i]||0)*(1-f)+(amp[i+1]||0)*f};
 function rr(w,h,r,d){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:8})}
 // question mark layout for the 15 bars: [x,y,angle,len]
 const Q=(()=>{const o=[];for(let i=0;i<10;i++){const a=2.75-i/9*4.1;o.push([Math.cos(a)*.42,.95+Math.sin(a)*.42,a+Math.PI/2,.27])}
@@ -23,12 +24,13 @@ export function makeMan(){const g=new THREE.Group(),body=new THREE.Group(),b=new
  const cap=new THREE.CapsuleGeometry(.05,1,4,10);const limbs=[0,1,2,3].map(()=>{const a=mesh(cap,M.black),c=mesh(cap,M.black),j=mesh(new THREE.SphereGeometry(.052,10,8),M.black);g.add(a,c,j);return{a,c,j}});
  const hands=[0,1].map(()=>{const h=mesh(new THREE.SphereGeometry(.105,16,12),M.white);const r=mesh(new THREE.SphereGeometry(.12,16,12),M.black);r.scale.z=.6;g.add(h);return h});
  const feet=[0,1].map(()=>{const f=mesh(new THREE.SphereGeometry(.13,16,10),M.black);f.scale.set(1,.6,1.5);g.add(f);return f});
+ const spl=new THREE.Group();[[-.3,.75,.3],[.1,.95,.2],[.35,.6,.26],[-.05,.5,.2],[-.45,.4,.13],[.5,1.0,.12]].forEach(([x,y,r])=>{const m=flat(r,std({color:0xff9d1e,roughness:.3}));m.position.set(x,y,.075);spl.add(m)});b.add(spl);g.top=o=>((o.y||0)+(.74+1.2)*(o.s||1));
  const hat=new THREE.Group();hat.add(mesh(new THREE.CylinderGeometry(.42,.38,.3,28),M.white,0,.15,0),...[[-.25,.42,0],[.25,.42,0],[0,.5,.1],[0,.45,-.18]].map(p=>mesh(new THREE.SphereGeometry(.28,18,14),M.white,...p)));b.add(hat);
  const seg=(m,p,q)=>{const d=new V().subVectors(q,p),L=d.length();m.position.copy(p).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new V(0,1,0),d.normalize());m.scale.set(1,L/1.1,1)};
  const limb=(L,p,q,len,bend)=>{const d=new V().subVectors(q,p);let D=d.length();if(D>len*.995){d.multiplyScalar(len*.995/D);q=p.clone().add(d);D=len*.995}
   const h=Math.sqrt(Math.max(0,len*len/4-D*D/4)),n=d.clone().normalize();const bv=bend.clone().addScaledVector(n,-bend.dot(n)).normalize();const k=p.clone().addScaledVector(d,.5).addScaledVector(bv,h);seg(L.a,p,k);seg(L.c,k,q);L.j.position.copy(k);return q};
  g.pose=(o,t)=>{const s={x:0,y:0,z:0,yaw:0,roll:0,pitch:0,sq:0,s:1,hl:[-.95,.1,.1],hr:[.95,.1,.1],fl:null,fr:null,look:[0,0],brow:0,eye:1,limb:1,q:0,hat:0,talk:1,run:null,smile:0,lean:0,...o};
-  const v=voice(t)*s.talk,hip=.74*s.limb;g.position.set(s.x,s.y,s.z);g.rotation.set(s.pitch,s.yaw,s.roll);g.scale.setScalar(s.s);
+  t=real;const v=voice()*s.talk,hip=.74*s.limb;g.position.set(s.x,s.y,s.z);g.rotation.set(s.pitch,s.yaw,s.roll);g.scale.setScalar(s.s);
   const bob=v*.03+Math.sin(t*2.4)*.012*s.limb;let runy=0;
   let fl=s.fl||[-.4,0,0],fr=s.fr||[.4,0,0];
   if(s.run!==null){const a=s.run;fl=[-.3,Math.max(0,Math.sin(a))*.32,Math.cos(a)*.42];fr=[.3,Math.max(0,-Math.sin(a))*.32,-Math.cos(a)*.42];runy=Math.abs(Math.sin(a))*.08}
@@ -40,7 +42,7 @@ export function makeMan(){const g=new THREE.Group(),body=new THREE.Group(),b=new
   const bl=(()=>{const c=(t*.31+.13)%1;return c>.965?Math.abs((c-.9825)/.0175):1})();
   eyes.forEach((e,i)=>{e.scale.set(Math.max(.001,s.eye),Math.max(.001,s.eye*(.08+.92*bl)),1);e.p.position.set(s.look[0]*.09,s.look[1]*.09,0);e.br.position.y=.29+s.brow*.06;e.br.rotation.z=(i?1:-1)*(-.12+s.brow*.25)*-1});
   const mv=clamp(v*1.1);mo.scale.set(1-.25*mv+s.smile*.1,1,.16+.75*mv);lip.scale.set(1.05,1,.55+.45*mv);lo.scale.copy(lip.scale);lo.scale.z+=.05;[mo,lip,lo].forEach(m=>m.visible=s.eye>.3);
-  hat.visible=s.hat>0;hat.position.set(0,1.2+(1-s.hat)*3,0);hat.rotation.z=(1-s.hat)*1.5-.08;
+  spl.visible=s.stain>0;spl.scale.set(1,1,1);spl.children.forEach((m,i)=>{const k=clamp((s.stain||0)*1.5-i*.08,.01,1);m.scale.set(k,1,k*(1+.25*(1-k)))});hat.visible=s.hat>0;hat.position.set(0,1.2+(1-s.hat)*3,0);hat.rotation.z=(1-s.hat)*1.5-.08;
   const vis=s.limb>.05;limbs.forEach(L=>L.a.visible=L.c.visible=L.j.visible=vis);[...hands,...feet].forEach(m=>m.visible=vis);
   if(vis){const B=y=>body.position.y+y*(1-s.sq*.6);const sh=[-.66*(1+s.sq*.45),.66*(1+s.sq*.45)];
    [s.hl,s.hr].forEach((h,i)=>{const p=new V(sh[i],B(.55),0);const q=limb(limbs[i],p,new V(...h).lerp(p,1-s.limb),1.25,new V(i?.6:-.6,-.7,-.3));hands[i].position.copy(q)});
