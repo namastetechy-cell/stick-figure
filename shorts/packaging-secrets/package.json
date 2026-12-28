@@ -7,7 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "esbuild src/main.js --bundle --minify --format=iife --loader:.woff2=dataurl --outfile=assets/bundle.js",
     "thumb": "esbuild src/thumb.js --bundle --minify --format=iife --loader:.woff2=dataurl --outfile=assets/thumb.js && node thumb.mjs",
-    "thumb-pizza": "esbuild src/thumb-pizza.js --bundle --minify --format=iife --loader:.woff2=dataurl --outfile=assets/thumb-pizza.js && node thumb-pizza.mjs"
+    "thumb-pizza": "esbuild src/thumb-pizza.js --bundle --minify --format=iife --loader:.woff2=dataurl --outfile=assets/thumb-pizza.js && node thumb-one.mjs pizza genius-reason",
+    "thumb-swap": "esbuild src/thumb-swap.js --bundle --minify --format=iife --loader:.woff2=dataurl --outfile=assets/thumb-swap.js && node thumb-one.mjs swap genius-reason-2"
   },
   "keywords": [],
   "author": "",
