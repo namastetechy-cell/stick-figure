@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Baloo;src:url(baloo2-800.woff2)}*{margin:0}svg{display:block;font-family:Baloo}</style><script src=tuk.js></script>
+<svg id=s width=1800 height=2000 viewBox="0 0 1800 2000"><rect width=1800 height=2000 fill=#efe4f3 /></svg><script>
+const s=document.getElementById('s'),T=(x,y,t,z=34,c=C.plum,a='middle')=>h('text',{x,y,'font-size':z,fill:c,'text-anchor':a},s).textContent=t;
+const G=(x,y,k)=>h('g',{transform:`translate(${x},${y}) scale(${k})`},s);
+T(70,120,'TUK',110,C.plum,'start');T(300,112,'listens with everything, focuses with a lantern',36,C.tealD,'start');
+h('rect',{x:60,y:170,width:800,height:980,rx:50,fill:'#3a2560'},s);
+makeTuk(G(460,570,.86))({mouth:1,headR:-3},.4);T(460,1118,'Home pose',36,'#ffe6c7');
+const F=[['Shh',{finger:1,hRx:62,hRy:225,px:-1,open:.8,brow:.5,mo:0}],['Hears it',{eL:-48,eR:-30,cL:-20,cR:-20,browY:1,mouth:-.2,mo:.35,px:-1}],['Tuned out',{eL:88,eR:88,cL:34,cR:34,open:.34,mouth:1,L:.9}],['Drained',{slump:1,eL:84,eR:92,open:.42,brow:-1,mouth:-1.2,L:.12,py:.6}]];
+F.forEach((f,i)=>{const x=1100+(i%2)*430,y=170+(i>>1)*500;h('rect',{x:x-200,y,width:410,height:480,rx:40,fill:['#ffc247','#ff9d94','#a9b8ff','#b9a7c9'][i]},s);
+const c=h('clipPath',{id:'c'+i},s);h('rect',{x:x-200,y,width:410,height:415,rx:40},c);const w=h('g',{'clip-path':`url(#c${i})`},s);makeTuk(h('g',{transform:`translate(${x},${y+235}) scale(.5)`},w),null,{chair:false})(f[1],.2);T(x,y+462,f[0],36)});
+T(70,1245,'PIP',80,C.plum,'start');T(220,1240,'night-shift clerk inside the head',34,C.tealD,'start');
+h('rect',{x:60,y:1275,width:800,height:420,rx:50,fill:'#f2788c'},s);makePip(G(270,1470,1)).draw({},0);makePip(G(640,1470,1)).draw({stress:1,lx:-120,ly:-60,rx:120,ry:-60},.31);T(270,1682,'Start of shift',32);T(640,1682,'Never clocked out',32);
+T(900,1245,'THE SOUNDS',60,C.plum,'start');['hum','whirr','mumble'].forEach((k,i)=>{const g=G(1010+i*280,1400,1.5);makeParcel(g,k);T(1010+i*280,1540,['Fridge hum','Fan whirr','TV mumble'][i],34)});
+T(900,1665,'LANTERN = FOCUS',44,C.plum,'start');
+T(70,1790,'COLOURS',44,C.plum,'start');[C.teal,C.tealD,C.cream,C.coral,C.must,C.light,C.chair,'#3a2560','#f2788c','#2c2f73'].forEach((c,i)=>{h('rect',{x:70+i*166,y:1815,width:150,height:100,rx:24,fill:c},s);T(145+i*166,1955,c,26)});
+</script>
