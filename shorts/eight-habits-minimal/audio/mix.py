@@ -1,9 +1,13 @@
 # "8 habits", quiet version: voice plus soft room sounds. No music.
+import json, re
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
-SR=48000;D=42.0;N=int(SR*D);rng=np.random.default_rng(3);fx=np.zeros((N,2))
+SR=48000;D=json.loads(open('../caps.js').read().split('const SYNC=')[1].split(';')[0])[-1][1];N=int(SR*D);rng=np.random.default_rng(3);fx=np.zeros((N,2))
 def f(x,c,k='low',o=2): return sosfilt(butter(o,np.array(c)/(SR/2),k,output='sos'),x,axis=0)
-def put(x,t,g=1,p=0):
+SY=json.loads(open('../caps.js').read().split('const SYNC=')[1].split(';')[0]);from scipy.interpolate import PchipInterpolator
+real=PchipInterpolator([a[0] for a in SY],[a[1] for a in SY])   # scene time -> real time, as in film.js
+def put(x,t,g=1,p=0,raw=0):
+    if not raw: t=float(real(min(t,41.9)))
     i=int(t*SR);x=x[:max(0,N-i)];fx[i:i+len(x),0]+=x*g*np.cos((p+1)*np.pi/4)*1.41;fx[i:i+len(x),1]+=x*g*np.sin((p+1)*np.pi/4)*1.41
 T=lambda d:np.arange(int(d*SR))/SR
 nz=lambda t:rng.standard_normal(len(t))
@@ -35,10 +39,14 @@ put(paper(.25),35.1,.1,.2);put(thud(),37.28,.38);put(tick(520),37.28,.4);put(din
 a=37.5
 while a<41.6: put(tick(760),a,.075,.1);a+=max(.17,.42-(a-37.5)*.16)
 put(tick(700),37.8,.2,.1);[put(ding(h,1.9),38.85+i*.09,.06,(-1)**i*.3) for i,h in enumerate((784,988,1175))]
+# a soft whoosh under every camera move
+for a,x,d in re.findall(r'\[([\d.]+),(\d+),\d+,[\d.]+,([\d.]+)\]',open('../film.js').read().split('const SHOT=')[1].split('.map')[0]):
+    d=float(d)
+    if d: t=T(d+.28);put(f(nz(t),[170,800],'band')*np.sin(np.pi*np.clip(t/(d+.28),0,1))**2.4,float(real(float(a)))-d-.12,.34,0,1)
 ir=rng.standard_normal((int(SR*.7),2))*np.exp(-np.arange(int(SR*.7))/SR*9)[:,None];ir=f(ir,3500);ir/=np.sqrt((ir**2).sum(0))
 fx=f(fx+.18*np.stack([fftconvolve(fx[:,c],ir[:,c])[:N] for c in(0,1)],1),45,'high')
 v,sr=sf.read('vo.wav');v=v if v.ndim==1 else v.mean(1);v=resample_poly(v,SR//sr,1)[:N];v=np.pad(v,(0,N-len(v)));v=f(v,75,'high');v=v+.2*f(v,[2500,6000],'band')
 rms=lambda x:np.sqrt((x**2).mean());v*=.16/rms(v[np.abs(v)>.02])
 fx*=.5;out=fx+v[:,None];z=np.ones(N);n=int(.4*SR);z[-n:]=np.linspace(1,0,n);out*=z[:,None]
-pk=lambda x:round(20*np.log10(np.abs(x).max()+1e-9),1);print('peaks dBFS: voice',pk(v),' fx',pk(fx),' | fx at bulb/door/tear/gear/8th',[pk(fx[int(a*SR):int((a+.5)*SR)]) for a in(2.1,20.8,25,33,37.2)])
+pk=lambda x:round(20*np.log10(np.abs(x).max()+1e-9),1);print('peaks dBFS: voice',pk(v),' fx',pk(fx),' | fx at bulb/door/tear/gear/8th',[pk(fx[int(real(a)*SR):int((real(a)+.4)*SR)]) for a in(2.1,20.8,25,33,37.2)])
 sf.write('raw.wav',np.clip(out*.5,-1,1),SR)

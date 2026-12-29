@@ -3,7 +3,7 @@ from kokoro_onnx import Kokoro
 M,voice,speed,out,script=sys.argv[1:6]
 lines=[l for l in open(script).read().split("## Voice-over")[1].splitlines() if l.strip()]
 # silence after each line (s): beats for the hush and the snap back
-gaps=[.8,.55,.5,.8,.5,.7,.7,3.2]
+gaps=[.22,.16,.14,.22,.14,.2,.16,2.0]
 k=Kokoro(f"{M}/kokoro-v1.0.onnx",f"{M}/voices-v1.0.bin")
 parts=[np.zeros(int(24000*.15),np.float32)]
 for l,g in zip(lines,gaps):

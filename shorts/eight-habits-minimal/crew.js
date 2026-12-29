@@ -74,12 +74,17 @@ function head(g,ch,e,id){const c=CH[ch];
  if(ch==='leo'){[[-52,-58,23],[-34,-82,25],[-6,-94,27],[24,-88,26],[48,-66,24],[-20,-64,19],[8,-68,20],[32,-60,16]].forEach(p=>h('circle',{cx:p[0],cy:p[1],r:p[2],fill:c.hair},g));[[-36,-88],[-6,-100],[26,-92],[-54,-62]].forEach(p=>h('path',{d:`M${p[0]-9},${p[1]+7}q3,-14 18,-12`,stroke:c.hairL,'stroke-width':5.5,fill:'none','stroke-linecap':'round'},g));
   [-1,1].forEach(s=>h('circle',{cx:s*30,cy:-3,r:26,fill:'#fff','fill-opacity':.1,stroke:'#33202a','stroke-width':5.5},g));h('path',{d:'M-5,-6q5,-5 10,0M-56,-6l-9,-3M56,-6l9,-3',stroke:'#33202a','stroke-width':5.5,fill:'none','stroke-linecap':'round'},g)}}
 // hands: drawn pointing down (-y is the wrist)
-function handM(p,at,ang,q,c,k,side){const m=(a,b)=>a+(b-a)*q,g=h('g',{transform:`translate(${n(at[0])},${n(at[1])}) rotate(${n(ang)}) scale(${k})`},p),cap=(x,y,x2,y2,w,col=c.skin)=>h('path',{d:`M${n(x)},${n(y)}L${n(x2)},${n(y2)}`,stroke:col,'stroke-width':n(w),'stroke-linecap':'round',fill:'none'},g),sd=side<0?-1:1,mag=Math.abs(side);
- const FG=[[13,17,24,68,14,39],[4.5,6,9,78,5,43],[-4.5,-6,-7,80,-5,43],[-13,-16,-21,70,-14,38]],e=Math.pow(q,.85);
- FG.forEach(f=>{const bx=f[0]*(sd*mag+(1-mag)*.6),tx=(f[2]+(f[4]-f[2])*Math.min(1,q*1.5))*(sd*mag+(1-mag)*.6);cap(bx,32,tx,f[3]+(f[5]-f[3])*e,m(12.5,14.5))});
- h('path',{d:`M-17,-8 C-26,6 -26,32 -19,43 C-10,50 10,50 19,43 C26,32 26,6 17,-8Z`,fill:c.skin},g);
- [-9,0,9].forEach(x=>h('path',{d:`M${x},${n(m(48,31))}V${n(m(60,48))}`,stroke:c.skinD,'stroke-width':3.2,'stroke-linecap':'round',opacity:n(.25+.75*q)},g));
- const T=q<.5?[lpn(39,27,q*2),lpn(35,40,q*2)]:[lpn(27,-3,q*2-1),lpn(40,31,q*2-1)];const X=T[0]*side;cap(18*side,13,X,T[1],14.5+2.4,c.skinD);cap(18*side,12,X,T[1]-1,14)}
+function handM(p,at,ang,q,c,k,side){const m=(a,b)=>a+(b-a)*q,g=h('g',{transform:`translate(${n(at[0])},${n(at[1])}) rotate(${n(ang)}) scale(${k})`},p),sd=side<0?-1:1,mag=Math.max(.55,Math.abs(side)),X=x=>x*sd*mag,op=Math.max(0,1-q*2.2);
+ const ln=(d,w,col,o=1)=>h('path',{d,stroke:col,'stroke-width':n(w),'stroke-linecap':'round','stroke-linejoin':'round',fill:'none',opacity:n(o)},g);
+ // index, middle, ring, little: base, open tip, closed tip
+ const FG=[[16,30,35,75,14.5,40],[5.5,33,13,86,5,44],[-5.5,33,-11,83,-5,44],[-16,29,-33,68,-14.5,39]],e=Math.pow(q,.8);
+ const thumb=()=>{const T=q<.5?[lpn(50,30,q*2),lpn(40,43,q*2)]:[lpn(30,-4,q*2-1),lpn(43,31,q*2-1)],tx=T[0]*side,bx=15*side,d=`M${n(bx)},10Q${n((bx+tx)/2+7*side*(1-q))},${n(m(16,18))} ${n(tx)},${n(T[1])}`;if(q>.3)ln(d,19.5,c.skinD,Math.min(1,(q-.3)*4));ln(d,m(18.5,15.5),c.skin)};
+ if(q<.5)thumb();
+ h('path',{d:`M-15,-9 C-22,4 -28,20 -24,36 C-14,46 14,46 24,36 C28,20 22,4 15,-9Z`,fill:c.skin},g);
+ FG.forEach(f=>{const bx=X(f[0]),tx=X(f[2]+(f[4]-f[2])*Math.min(1,q*1.35)),ty=f[3]+(f[5]-f[3])*e;ln(`M${n(bx)},${f[1]}Q${n((bx*.55+tx*.45))},${n((f[1]+ty)/2)} ${n(tx)},${n(ty)}`,m(16.6,15),c.skin)});
+ if(op>0){ln(`M${n(X(16))},27Q${n(X(2))},34 ${n(X(-12))},24`,2.8,c.skinD,op*.75);ln(`M${n(X(13))},19Q${n(X(3))},16 ${n(X(1))},2`,2.8,c.skinD,op*.6)}
+ if(q>.35)[-9,0,9].forEach(x=>ln(`M${x},${n(m(50,31))}V${n(m(64,49))}`,3.2,c.skinD,Math.min(1,(q-.35)*2.4)));
+ if(q>=.5)thumb()}
 const lpn=(a,b,k)=>a+(b-a)*k;
 function hand(p,at,ang,type,c,k,flip){const g=h('g',{transform:`translate(${n(at[0])},${n(at[1])}) rotate(${n(ang)}) scale(${(flip?-1:1)*k},${k})`},p),l=(d,w=3.6)=>h('path',{d,stroke:c.skinD,'stroke-width':w,fill:'none','stroke-linecap':'round'},g),cap=(x,y,x2,y2,w)=>h('path',{d:`M${x},${y}L${x2},${y2}`,stroke:c.skin,'stroke-width':w,'stroke-linecap':'round'},g);
  if(type==='thumb'){cap(-10,26,-13,78,19);h('path',{d:'M-24,-8 C-32,6 -32,34 -24,46 C-12,52 18,52 26,46 C34,34 33,4 24,-8Z',fill:c.skin},g);l('M28,6H4M30,20H2M28,34H6')}
@@ -115,7 +120,7 @@ function person(parent,ch,o={}){o=Object.assign({pose:'idle',ex:'proud',x:0,y:0,
  const armShape=(s,A)=>{if(c.bare){h('path',{d:limb(S(s),A[0],A[1],ARM,c.k),fill:c.skin},t)}else if(c.roll){h('path',{d:limb(S(s),A[0],A[1],ARM,c.k*.88),fill:c.skin},t);if(c.tee){h('path',{d:limb(S(s),A[0],A[1],[[0,36],[.14,39],[.4,37],[1,37]],c.k,0,.4,1),fill:c.top},t);h('path',{d:limb(S(s),A[0],A[1],[[0,37],[1,37]],c.k,.355,.4,1.6),fill:c.trim||'#fff6e6'},t)}else{h('path',{d:limb(S(s),A[0],A[1],ARM,c.k,0,p.rig?.68:.6,2),fill:c.top},t);h('path',{d:limb(S(s),A[0],A[1],ARM,c.k,p.rig?.655:.55,p.rig?.735:.63,4),fill:c.trim||(FIT?'#fff6e6':'#b5defa')},t)}}else{h('path',{d:limb(S(s),A[0],A[1],ARM,c.k),fill:c.top},t);if(!L)h('path',{d:limb(S(s),A[0],A[1],ARM,c.k,.93,1,2),fill:ch==='dev'?'#fff':FIT?c.leg:'#172544'},t)}
   if(ch==='dev')h('path',{d:limb([S(s)[0]+s*16,S(s)[1]-24],[A[0][0]+s*14,A[0][1]],[A[1][0]+s*6,A[1][1]],[[0,4],[1,4]],1,.04,.9),fill:'#fff'},t);
   if(!c.bare&&!L)h('path',{d:`M${n(A[0][0]-17)},${n(A[0][1]-6)}q14,13 30,3`,stroke:'#000',opacity:.22,'stroke-width':4.5,fill:'none','stroke-linecap':'round'},t)};
- const hnd=(s,A,ty,ang)=>{if(p.rig){const v=s<0?p.vL:p.vR,b=Math.atan2(A[1][1]-A[0][1],A[1][0]-A[0][0]),r=b*57.3-90+v.w;handM(t,[A[1][0]+Math.cos(b)*5,A[1][1]+Math.sin(b)*5],r,v.c,c,1.02,s*v.m);return}const a=ang!=null?ang:Math.atan2(A[1][1]-A[0][1],A[1][0]-A[0][0])*57.3-90,d=[A[1][0]-A[0][0],A[1][1]-A[0][1]],l=Math.hypot(...d);if(ty==='hip'){hand(t,[A[1][0]+4*s,A[1][1]],s<0?-62:62,'relax',c,.98*Math.max(.86,c.k**.4),s>0);return}hand(t,[A[1][0]+d[0]/l*8,A[1][1]+d[1]/l*8],a,ty,c,1.02*Math.max(.86,c.k**.4),s>0)};
+ const hnd=(s,A,ty,ang)=>{if(p.rig){const v=s<0?p.vL:p.vR,b=Math.atan2(A[1][1]-A[0][1],A[1][0]-A[0][0]),r=b*57.3-90+v.w;handM(t,[A[1][0]+Math.cos(b)*5,A[1][1]+Math.sin(b)*5],r,v.c,c,1.12,s*v.m);return}const a=ang!=null?ang:Math.atan2(A[1][1]-A[0][1],A[1][0]-A[0][0])*57.3-90,d=[A[1][0]-A[0][0],A[1][1]-A[0][1]],l=Math.hypot(...d);if(ty==='hip'){hand(t,[A[1][0]+4*s,A[1][1]],s<0?-62:62,'relax',c,.98*Math.max(.86,c.k**.4),s>0);return}hand(t,[A[1][0]+d[0]/l*8,A[1][1]+d[1]/l*8],a,ty,c,1.02*Math.max(.86,c.k**.4),s>0)};
  const front=A=>!p.rig&&Math.abs(A[1][0])<c.waist+34&&A[1][1]>-700,arms=[[-1,AL,p.hL,p.angL],[1,AR,p.hR,p.angR]];
  arms.filter(a=>!front(a[1])).forEach(a=>{hnd(a[0],a[1],a[2],a[3]);armShape(a[0],a[1])});
  h('path',{d:B},h('clipPath',{id:id+'t'},D));h('path',{d:B,fill:c.top},t);const q=h('g',{'clip-path':`url(#${id}t)`},t),ln=(d,w=4.5,op=.25,s='#000')=>h('path',{d,stroke:s,opacity:op,'stroke-width':w,fill:'none','stroke-linecap':'round'},q);

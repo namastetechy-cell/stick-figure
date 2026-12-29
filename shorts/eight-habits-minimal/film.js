@@ -1,10 +1,15 @@
 // "8 habits", quiet version: one room, one camera, no cuts. Every frame is a pure function of t.
 // The room, left to right: door 230, calendar 640, Leo 1060, window 1385, habit board 1800.
-const TT=42,FL=1560,INK='#2b2a3d',WALL='#f1e8d9',LINE='#cbbda6',GRN='#3f7f6b',ORG='#ff9d1f';
+const TT=SYNC[SYNC.length-1][1],FL=1560,INK='#2b2a3d',WALL='#f1e8d9',LINE='#cbbda6',GRN='#3f7f6b',ORG='#ff9d1f';
 for(let i=0;i<7;i++)GC[i]=['#4f9480','#356e5c','#438571','#fff8ea'];GC[7]=['#ffb21f','#d98410','#f39c14','#fffdf2'];
-const CAM=[[0,1440,1000,.86],[1.6,1470,1000,.87],[4.6,1770,985,1.1],[6.4,1770,985,1.12],[9.0,1060,985,1.06],[10.8,1060,985,1.05],[13.2,690,1000,.92],[20.4,680,1000,.94],[23.2,860,985,1.05],[25.6,860,985,1.07],[28.6,1330,990,.98],[31.2,1690,985,1.0],[34.2,1740,980,1.05],[36.6,1800,945,1.3],[38.3,1800,945,1.32],[40.9,1440,1000,.86],[42.1,1440,1000,.86]];
-// monotone cubic through the keys: the move never jerks, never overshoots
-const camAt=(()=>{const K=CAM,m=[1,2,3].map(c=>{const d=K.slice(1).map((k,i)=>(k[c]-K[i][c])/(k[0]-K[i][0]));return K.map((_,i)=>i===0||i===K.length-1||d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]))});return t=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const H=K[i+1][0]-K[i][0],u=cl((t-K[i][0])/H),a=u*u,b=a*u;return[1,2,3].map((c,j)=>(2*b-3*a+1)*K[i][c]+(b-2*a+u)*H*m[j][i]+(3*a-2*b)*K[i+1][c]+(b-a)*H*m[j][i+1])}})();
+// monotone cubic map between two clocks
+const mono=(X,Y)=>{const D=X.slice(1).map((x,i)=>(Y[i+1]-Y[i])/(x-X[i])),m=X.map((_,i)=>i===0?D[0]:i===X.length-1?D[i-1]:2*D[i-1]*D[i]/(D[i-1]+D[i]));return x=>{let i=0;while(i<X.length-2&&x>=X[i+1])i++;const H=X[i+1]-X[i],u=(x-X[i])/H,a=u*u,b=a*u;return(2*b-3*a+1)*Y[i]+(b-2*a+u)*H*m[i]+(3*a-2*b)*Y[i+1]+(b-a)*H*m[i+1]}};
+const scene=mono(SYNC.map(a=>a[1]),SYNC.map(a=>a[0])),real=mono(SYNC.map(a=>a[0]),SYNC.map(a=>a[1]));
+// one camera. [scene time it arrives, x, y, zoom, move length in real seconds]
+const SHOT=[[0,1800,748,1.95,0],[2.75,1440,1000,.86,.55],[4.45,1800,972,1.2,.45],[7.05,1060,1045,1.72,.5],[8.3,1060,985,1.1,.45],[11.45,640,925,1.85,.5],[12.55,690,1000,.92,.45],[13.85,745,1050,1.1,.35],[15.0,640,925,1.85,.4],[16.6,690,1000,.92,.45],[21.05,985,1045,1.55,.5],[22.25,850,990,1.12,.4],[24.95,890,1000,1.32,.45],[26.1,652,925,1.85,.4],[27.35,1385,905,2.05,.5],[29.95,1730,1000,1.0,.5],[35.3,1800,940,1.3,.4],[38.75,1440,1000,.86,.55]].map((s,i)=>[real(s[0])-s[4],...s.slice(1)]);
+const swift=u=>{u=cl(u);return u<.5?8*u*u*u*u:1-8*Math.pow(1-u,4)};
+function camAt(T){let c=SHOT[0].slice(1,4),z;const hold=(s,T)=>[s[1],s[2],s[3]*(1+.016*Math.max(0,T-s[0]))];c=hold(SHOT[0],T);for(let i=1;i<SHOT.length;i++){const s=SHOT[i];if(T<=s[0])break;const k=swift((T-s[0])/s[4]),b=hold(s,T);c=[lp(c[0],b[0],k),lp(c[1],b[1],k),Math.exp(lp(Math.log(c[2]),Math.log(b[2]),k))]}
+ const h=real(37.3),u=T-h;if(u>0&&u<.5)c=[c[0],c[1]+Math.sin(u*38)*7*Math.exp(-u*9),c[2]*(1+.035*Math.exp(-u*8))];return c}
 const S=(t,a,b)=>io(sg(t,a,b));
 function room(g,t){rect(g,-1500,-1500,5200,1500+FL,WALL);rect(g,-1500,FL,5200,2500,'#e3d6c0');rect(g,-1500,FL-3,5200,6,LINE)}
 const soft=(p,x,y,r,o=.13)=>h('ellipse',{cx:x,cy:y,rx:r,ry:r*.085,fill:INK,opacity:o},p);
@@ -36,9 +41,9 @@ function visitor(g,t){const a=out(sg(t,12.45,14.0)),L=S(t,16.6,18.5);
 // ---------- Leo's arms: fixed bones, joints on springs, wrist and fingers follow through ----------
 // key: [time, shoulder angle, forearm angle, finger curl, upper-arm foreshortening]. 0 = straight down, + = away from the body, - = across it.
 const UA=150,FA=134,SHX=84,SHY=-655,LX=1060,LS=.9,LY=FL+12;
-const REST=[20,3,.5,1],FISTUP=[40,-112,1,.86];
+const REST=[17,3,.5,1],FISTUP=[40,-112,1,.86];
 const KR=[[0,46,70,.12,1],[2.35,34,82,.04,1],[4.3,...REST],[6.5,35,-154,.8,.74],[9.95,...REST],[21.1,...FISTUP],[23.9,...REST],[26.35,...FISTUP],[29.5,60,88,.06,1],[32,...REST],[38.75,128,170,1,1]];
-const KL=[[0,...REST],[2.42,26,104,.04,1],[4.35,...REST],[13.15,62,160,.03,1],[15.35,...REST],[18.5,74,98,.06,1],[20.3,13,-3,.45,1],[21.15,26,-14,1,1],[25.75,24,-2,.5,1],[26.4,26,-14,1,1],[29.6,...REST],[38.83,128,170,1,1]];
+const KL=[[0,...REST],[2.42,26,104,.04,1],[4.35,...REST],[13.0,46,164,.02,1],[15.35,...REST],[18.5,74,98,.06,1],[20.3,13,-3,.45,1],[21.15,26,-14,1,1],[25.75,24,-2,.5,1],[26.4,26,-14,1,1],[29.6,...REST],[38.83,128,170,1,1]];
 const step=(u,w,z)=>{if(u<=0)return 0;const d=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*u)*(Math.cos(d*u)+z*w/d*Math.sin(d*u))};
 const joint=(K,c,t,w,z)=>{let v=K[0][c];for(let i=1;i<K.length&&K[i][0]<t;i++)v+=(K[i][c]-K[i-1][c])*step(t-K[i][0],w,z);return v};
 // calendar: reach, close the fingers on the corner, pull, let go
@@ -46,7 +51,7 @@ const COR=[773,962],GR=[23.75,25.0,25.75],pull=t=>{const u=S(t,GR[1],GR[2]);retu
 const grip=t=>S(t,GR[0],GR[1]-.1)*(1-S(t,GR[2]+.04,GR[2]+.75));
 function armAt(s,t){const K=s<0?KL:KR;let a=joint(K,1,t,5.3,.88),f=joint(K,2,t-.07,5.1,.83),c=cl(joint(K,3,t-.03,8,.95)),u=joint(K,4,t,5.3,.95);
  a+=Math.sin(t*1.5+s)*1.1;f+=Math.sin(t*1.5+s-.5)*1.8;
- if(s<0){const e=S(t,13.65,14.0)*(1-S(t,15.05,15.4));f+=Math.sin((t-13.65)*8.4)*15*e;a+=Math.sin((t-13.65)*8.4-.4)*2.5*e}
+ if(s<0){const e=S(t,13.65,14.0)*(1-S(t,15.05,15.4));f+=Math.sin((t-13.65)*9)*17*e;a+=Math.sin((t-13.65)*8.4-.4)*2.5*e}
  const y=S(t,39.2,39.5)*(1-S(t,40.6,41.2));a+=Math.sin((t-39.2)*7.5)*5*y;f+=Math.sin((t-39.2)*7.5-.5)*7*y;
  if(s<0){const g=grip(t);if(g>0){const P=pull(t),sx=LX-SHX*LS,sy=LY+SHY*LS,vx=P[0]-sx,vy=P[1]-sy,vd=Math.hypot(vx,vy),X=(vx/LS)*(1-34*LS/vd),Y=(vy/LS)*(1-34*LS/vd),d=Math.min(Math.hypot(X,Y),UA+FA-1),th=Math.atan2(-X,Y)*57.3,A=Math.acos(cl((UA*UA+d*d-FA*FA)/(2*UA*d)))*57.3,B=Math.acos(cl((FA*FA+d*d-UA*UA)/(2*FA*d)))*57.3;a=lp(a,th-A,g);f=lp(f,th+B,g);const cc=t<GR[1]?lp(.08,.95,S(t,GR[1]-.2,GR[1]-.02)):lp(.95,.15,S(t,GR[2]-.02,GR[2]+.16));c=lp(c,cc,Math.min(1,g*1.5))}}
  return{a,f,c,u}}
@@ -58,6 +63,9 @@ function leoAt(g,t){const LG=[[0,F('idle')],[21.0,F('hero')],[24.2,F('idle')],[2
  const E=[[0,'warm',{px:.8,py:-.4}],[2.3,'worry',{px:.8,py:-.4}],[6.8,'smirk',{px:.3,py:-.8}],[10.0,'warm',{px:0,py:-.8}],[12.5,'warm',{px:-.9}],[13.6,'joy',{}],[15.4,'warm',{px:-.8}],[17,'worry',{px:-.9}],[20.4,'tired',{}],[21.3,'locked',{}],[24.1,'locked',{px:-.8}],[25.8,'proud',{}],[29.6,'fired',{px:.9}],[38.8,'joy',{}]];let e=0;while(e<E.length-1&&t>=E[e+1][0])e++;
  soft(g,LX,FL+18,165);leo(g,{x:LX,y:LY,s:LS,pose:{lL:legs.lL,lR:legs.lR,drop:dr,tilt:tilt+Math.sin(t*1.1)*1.2,rig:1,aL:L.A,aR:R.A,vL:L.v,vR:R.v,hL:'',hR:''},ex:EXb(E[e][1],t,E[e][2]),rim:'#fffaf0',sh:'#4a3a4a'})}
 function cap(t){const i=CAPS.findIndex((c,i)=>t>=c[0].s-.08&&t<(CAPS[i+1]?Math.min(CAPS[i+1][0].s-.08,c[c.length-1].e+.7):c[c.length-1].e+.5));if(i<0)return;const c=CAPS[i];h('text',{x:540,y:250,'text-anchor':'middle','font-size':72,fill:INK,opacity:sg(t,c[0].s-.08,c[0].s+.14)},root).textContent=c.map(w=>w.w).join(' ')}
-function draw(t){t=cl(t,0,TT-.001);UID=0;gid=0;root.textContent='';defs=h('defs',{},root);const g=cam(...camAt(t));room(g,t);
+function draw(T){T=cl(T,0,TT-.001);const t=Math.min(scene(T),41.99);UID=0;gid=0;root.textContent='';defs=h('defs',{},root);
+ const c=camAt(T),p=camAt(T-1/60),vx=Math.abs(c[0]-p[0])*c[2],vz=Math.abs(c[2]/p[2]-1)*420,B=h('g',{},root),bx=Math.max(vx*.24,vz*.22),by=vz*.22;
+ if(bx>2.2){const F=h('filter',{id:'mb',filterUnits:'userSpaceOnUse',x:-60,y:-60,width:1200,height:2040,'color-interpolation-filters':'sRGB'},defs);h('feGaussianBlur',{stdDeviation:`${n(Math.min(16,bx-1.5))} ${n(Math.min(7,Math.max(0,by-1)))}`},F);B.setAttribute('filter','url(#mb)')}
+ const g=cam(...c);B.appendChild(g);room(g,t);
  const op=S(t,11.75,12.5)*(1-S(t,20.15,20.9));door(g,op);if(op>0)glow(g,230,FL-380,420,'#ffe2a8',.35*op*(1-S(t,15,16.5)));cal(g,t);win(g,t);board(g,t);torn(g,t);leoAt(g,t);memories(g,t);visitor(g,t);
- const dim=S(t,15.2,17)*(1-S(t,21,22.4));if(dim>0)rect(root,0,0,1080,1920,'#3a4270',{opacity:.2*dim});cap(t)}
+ const dim=S(t,15.2,17)*(1-S(t,21,22.4));if(dim>0)rect(root,0,0,1080,1920,'#3a4270',{opacity:.2*dim});cap(T)}
