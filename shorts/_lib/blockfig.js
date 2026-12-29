@@ -83,8 +83,11 @@ function hairCap(p, col, long) { const m = plastic(col, { roughness: .45 }); con
   add(g, mesh(new THREE.SphereGeometry(.5, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), m), 0, .78, 0).scale.set(1, .55, 1);
   add(g, mesh(new THREE.CylinderGeometry(.495, .495, .5, 48, 1, true, 1.05, Math.PI * 2 - 2.1), m), 0, .62, 0);   // open in front (theta 0 = +z) for the face
   add(g, mesh(new THREE.CylinderGeometry(.495, .495, .1, 48, 1, true, -1.05, 2.1), m), 0, .82, 0);   // fringe over the forehead
-  if (long === 'waist') { add(g, mesh(new RoundedBoxGeometry(1.25, 2.1, .2, 4, .09), m), 0, -.22, -.52);
-    for (const s of [-1, 1]) { const l = add(g, mesh(new RoundedBoxGeometry(.24, 1.05, .14, 4, .06), m), s * .41, -.24, .5); l.rotation.z = s * .06; add(g, mesh(new THREE.SphereGeometry(.09, 16, 12), gold()), s * .43, -.72, .55); } }
+  if (long === 'waist') { add(g, mesh(new RoundedBoxGeometry(1.45, 2.2, .2, 4, .1), m), 0, -.3, -.5);
+    for (const s of [-1, 1]) { const c = add(g, mesh(new RoundedBoxGeometry(.17, 1.0, .52, 4, .08), m), s * .5, .26, -.06); c.rotation.z = s * .07; }
+    const cv = new THREE.CubicBezierCurve3(new THREE.Vector3(-.5, -.12, .12), new THREE.Vector3(-.6, -.35, .5), new THREE.Vector3(-.44, -.7, .58), new THREE.Vector3(-.38, -1.3, .54));   // braid over the right shoulder
+    const hm = plastic(col, { roughness: .6, clearcoat: .2 }); for (let i = 0; i <= 24; i++) { const u = i / 24, pt = cv.getPoint(u), b = add(g, mesh(new THREE.SphereGeometry(.12 - .04 * u, 20, 14), hm), pt.x + (i % 2 ? .03 : -.03), pt.y, pt.z); b.scale.set(1, 1.35, .75); b.rotation.z = i % 2 ? .5 : -.5; }
+    const e = cv.getPoint(1); add(g, mesh(new THREE.CylinderGeometry(.05, .09, .2, 16), gold()), e.x, e.y - .14, e.z); add(g, mesh(new THREE.SphereGeometry(.06, 16, 12), plastic('#D7263D')), e.x, e.y - .28, e.z); }
   else if (long) add(g, mesh(new RoundedBoxGeometry(1.0, 1.15, .22, 4, .08), m), 0, .3, -.38);
   p.add(g); return g; }
 function jata(p) { const m = plastic('#2A2030', { roughness: .5 }), g = new THREE.Group(); hairCap(g, '#2A2030', true);
@@ -149,8 +152,14 @@ export function blockFig(o) { const fig = new THREE.Group(), sk = plastic(o.skin
     const it = o.items?.[side]; if (it) { const I = typeof it === 'string' ? ITEMS[it]() : it(); if (A.item) { I.position.set(...(A.item.pos || [0, 0, 0])); I.rotation.set(...(A.item.rot || [0, 0, 0])); } hand.add(I); } }
   fig.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } });
   return fig; }
-function beard(hd, long = true) { if (long) { const lb = mesh(new THREE.ConeGeometry(.4, 1.15, 32, 1), plastic('#F6F4EE', { roughness: .5 })); lb.rotation.x = Math.PI; lb.scale.set(1, 1, .42); lb.position.set(0, -.38, .44); hd.add(lb);
-  const tip = mesh(new THREE.SphereGeometry(.08, 16, 12), plastic('#F6F4EE', { roughness: .5 })); tip.position.set(0, -.92, .44); hd.add(tip); } const b = mesh(new THREE.SphereGeometry(.4, 32, 20, 0, Math.PI * 2, Math.PI * .4, Math.PI * .6), plastic('#F6F4EE', { roughness: .5 })); b.scale.set(1.05, 1.2, .7); b.position.set(0, .3, .2); hd.add(b); }
+function beard(hd, long = true) { if (long) { const W = plastic('#F6F4EE', { roughness: .55 }), sh = new THREE.Shape();
+    sh.moveTo(-.36, .14); sh.bezierCurveTo(-.44, -.2, -.38, -.5, -.25, -.72); sh.quadraticCurveTo(-.2, -.64, -.14, -.84); sh.quadraticCurveTo(-.08, -.74, 0, -.98);
+    sh.quadraticCurveTo(.08, -.74, .14, -.84); sh.quadraticCurveTo(.2, -.64, .25, -.72); sh.bezierCurveTo(.38, -.5, .44, -.2, .36, .14); sh.quadraticCurveTo(0, .22, -.36, .14);
+    const bd = mesh(new THREE.ExtrudeGeometry(sh, { depth: .08, bevelEnabled: true, bevelThickness: .07, bevelSize: .05, bevelSegments: 6, curveSegments: 20 }), W); bd.position.set(0, .02, .36); hd.add(bd);
+    const L = plastic('#DCD6CC', { roughness: .6 });   // a few strand grooves
+    for (const x of [-.16, 0, .16]) { const cv = new THREE.QuadraticBezierCurve3(new THREE.Vector3(x * .9, .02, .52), new THREE.Vector3(x * 1.3, -.4, .53), new THREE.Vector3(x * .7, -.78 - (x ? 0 : .1), .5));
+      hd.add(mesh(new THREE.TubeGeometry(cv, 24, .012, 6), L)); } }
+  const b = mesh(new THREE.SphereGeometry(.4, 32, 20, 0, Math.PI * 2, Math.PI * .4, Math.PI * .6), plastic('#F6F4EE', { roughness: .5 })); b.scale.set(1.05, 1.2, .7); b.position.set(0, .3, .2); hd.add(b); }
 
 // ---------- stage: renderer, purple studio, lights, shadow catcher
 export function stage(W, H, { bg = ['#7A4AB8', '#3A1A6A', '#1E0E3A'] } = {}) {
