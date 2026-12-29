@@ -83,12 +83,15 @@ function hairCap(p, col, long) { const m = plastic(col, { roughness: .45 }); con
   add(g, mesh(new THREE.SphereGeometry(.5, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), m), 0, .78, 0).scale.set(1, .55, 1);
   add(g, mesh(new THREE.CylinderGeometry(.495, .495, .5, 48, 1, true, 1.05, Math.PI * 2 - 2.1), m), 0, .62, 0);   // open in front (theta 0 = +z) for the face
   add(g, mesh(new THREE.CylinderGeometry(.495, .495, .1, 48, 1, true, -1.05, 2.1), m), 0, .82, 0);   // fringe over the forehead
-  if (long) add(g, mesh(new RoundedBoxGeometry(1.0, 1.15, .22, 4, .08), m), 0, .3, -.38);
+  if (long === 'waist') { add(g, mesh(new RoundedBoxGeometry(1.25, 2.1, .2, 4, .09), m), 0, -.22, -.52);
+    for (const s of [-1, 1]) { const l = add(g, mesh(new RoundedBoxGeometry(.24, 1.05, .14, 4, .06), m), s * .41, -.24, .5); l.rotation.z = s * .06; add(g, mesh(new THREE.SphereGeometry(.09, 16, 12), gold()), s * .43, -.72, .55); } }
+  else if (long) add(g, mesh(new RoundedBoxGeometry(1.0, 1.15, .22, 4, .08), m), 0, .3, -.38);
   p.add(g); return g; }
 function jata(p) { const m = plastic('#2A2030', { roughness: .5 }), g = new THREE.Group(); hairCap(g, '#2A2030', true);
   [[.34, .95], [.3, 1.13], [.25, 1.3], [.19, 1.45]].forEach(([R, y]) => add(g, mesh(new THREE.TorusGeometry(R, .11, 16, 40), m), 0, y, -.05).rotation.x = Math.PI / 2);
   add(g, mesh(new THREE.SphereGeometry(.17, 24, 16), m), 0, 1.58, -.05);
-  const moon = add(g, mesh(new THREE.TorusGeometry(.14, .035, 12, 32, Math.PI * 1.15), silver()), .2, 1.5, .18); moon.rotation.z = -.4;
+  const cs = new THREE.Shape(), d2r = Math.PI / 180; cs.absarc(0, 0, .17, 28.3 * d2r, 151.7 * d2r, true); cs.absarc(0, .07, .15, 175.9 * d2r, 4.1 * d2r, false);
+  const moon = add(g, mesh(new THREE.ExtrudeGeometry(cs, { depth: .05, bevelEnabled: true, bevelThickness: .015, bevelSize: .012, bevelSegments: 3, curveSegments: 24 }), silver()), .2, 1.2, .28); moon.scale.setScalar(1.35);
   p.add(g); return g; }
 
 // items, built around their grip point (the hand) at the origin
@@ -131,7 +134,7 @@ export function blockFig(o) { const fig = new THREE.Group(), sk = plastic(o.skin
   if (o.earrings) for (const s of [-1, 1]) add(hd, mesh(new THREE.SphereGeometry(.06, 16, 12), gold()), s * .47, .32, 0);
   if (o.head === 'three') { // Brahma: three crowned heads (front, and two turned to the sides)
     crown(hd, o.crown).position.set(0, .86, 0);
-    for (const s of [-1, 1]) { const h2 = head(o.skin, o.face); h2.scale.setScalar(.92); h2.position.set(s * .46, .02, -.3); h2.rotation.y = s * 1.15; fig.add(h2); h2.position.y += 2.92; crown(h2, o.crown).position.set(0, .86, 0); beard(h2); } }
+    for (const s of [-1, 1]) { const h2 = head(o.skin, o.face); h2.scale.setScalar(.92); h2.position.set(s * .46, .02, -.3); h2.rotation.y = s * 1.15; fig.add(h2); h2.position.y += 2.92; crown(h2, o.crown).position.set(0, .86, 0); beard(h2, false); } }
   if (o.face && o.face.beard === 'white') beard(hd);
   // arms: shoulder ball, sleeve, wrist, C hand; then the held item at the hand
   const armM = plastic(o.arms || o.torso);
@@ -146,7 +149,8 @@ export function blockFig(o) { const fig = new THREE.Group(), sk = plastic(o.skin
     const it = o.items?.[side]; if (it) { const I = typeof it === 'string' ? ITEMS[it]() : it(); if (A.item) { I.position.set(...(A.item.pos || [0, 0, 0])); I.rotation.set(...(A.item.rot || [0, 0, 0])); } hand.add(I); } }
   fig.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } });
   return fig; }
-function beard(hd) { const b = mesh(new THREE.SphereGeometry(.4, 32, 20, 0, Math.PI * 2, Math.PI * .4, Math.PI * .6), plastic('#F6F4EE', { roughness: .5 })); b.scale.set(1.05, 1.2, .7); b.position.set(0, .3, .2); hd.add(b); }
+function beard(hd, long = true) { if (long) { const lb = mesh(new THREE.ConeGeometry(.4, 1.15, 32, 1), plastic('#F6F4EE', { roughness: .5 })); lb.rotation.x = Math.PI; lb.scale.set(1, 1, .42); lb.position.set(0, -.38, .44); hd.add(lb);
+  const tip = mesh(new THREE.SphereGeometry(.08, 16, 12), plastic('#F6F4EE', { roughness: .5 })); tip.position.set(0, -.92, .44); hd.add(tip); } const b = mesh(new THREE.SphereGeometry(.4, 32, 20, 0, Math.PI * 2, Math.PI * .4, Math.PI * .6), plastic('#F6F4EE', { roughness: .5 })); b.scale.set(1.05, 1.2, .7); b.position.set(0, .3, .2); hd.add(b); }
 
 // ---------- stage: renderer, purple studio, lights, shadow catcher
 export function stage(W, H, { bg = ['#7A4AB8', '#3A1A6A', '#1E0E3A'] } = {}) {

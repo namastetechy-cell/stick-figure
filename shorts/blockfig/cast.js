@@ -17,6 +17,6 @@ export const CAST = {
     face: { eyes: 'lid', lidCol: '#C46A96', mous: 'curl', tilak: 'tri', third: true }, items: { R: 'trishul' }, pose: { R: { out: .3, fwd: .7 }, L: { out: .25, fwd: .3, open: 0 } } },
   ram: { name: 'Ram', skin: '#3E6AC0', torso: '#3E6AC0', hips: '#C2243A', legs: '#F2B52A', chest: both(sash('#C2243A'), neck()), hair: '#14101A', longHair: true, head: 'crown', earrings: true,
     face: { mous: 'neat', tilak: 'u' }, crown: { tiers: 4, tip: '#F2C35A', band: '#D7263D', gem: '#D7263D', r: .52 }, items: { L: 'bow' } },
-  sita: { name: 'Sita', skin: '#F0C49A', torso: '#D8641E', arms: '#F0C49A', legs: '#E8862A', skirt: true, skirtBand: '#F2C230', chest: both(sash('#F6A040', 90), neck()), hair: '#14101A', longHair: true, head: 'tiara', earrings: true,
+  sita: { name: 'Sita', skin: '#F0C49A', torso: '#D8641E', arms: '#F0C49A', legs: '#E8862A', skirt: true, skirtBand: '#F2C230', chest: both(sash('#F6A040', 90), neck()), hair: '#14101A', longHair: 'waist', head: 'tiara', earrings: true,
     face: { eyes: 'lash', lips: true, bindi: true, cheek: true }, items: { L: 'lotus' } },
 };
