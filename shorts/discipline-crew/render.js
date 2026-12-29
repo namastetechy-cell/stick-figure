@@ -1,0 +1,3 @@
+// node render.js <outdir> [scale] : renders every sheet to JPG
+const {chromium}=require('playwright');(async()=>{const o=process.argv[2],b=await chromium.launch();const p=await b.newPage({viewport:{width:1600,height:2000},deviceScaleFactor:+(process.argv[3]||2)});p.on('console',m=>console.log(m.text()));p.on('pageerror',e=>console.log(String(e)));
+for(const c of ["kai","maya","dev","leo","later","all"]){await p.setViewportSize({width:1600,height:c==='all'?1100:1900});await p.goto(`file://${__dirname}/sheet.html?c=${c}`);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);await p.screenshot({path:`${o}/crew-${c}.jpg`,type:'jpeg',quality:92})}await b.close()})()

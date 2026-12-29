@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Osw;src:url(oswald-600.woff2)}*{margin:0}svg{display:block;font-family:Osw}</style><body><script src=crew.js></script><script>
+const who=new URLSearchParams(location.search).get('c')||'all',W=1600,H=who==='all'?1100:1900;
+const s=h('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`},document.body),D=h('defs',{},s);
+const T=(x,y,t,z,c='#fff',a='start')=>h('text',{x,y,'font-size':z,fill:c,'text-anchor':a,'letter-spacing':1},s).textContent=t;
+const gr=(id,st,rad)=>{const g=h(rad?'radialGradient':'linearGradient',rad?{id}:{id,x1:0,y1:0,x2:0,y2:1},D);st.forEach(q=>h('stop',{offset:q[0],'stop-color':q[1],'stop-opacity':q[2]??1},g));return`url(#${id})`};
+let pn=0;function panel(x,y,w,hh,a,b,floor,rays){const id='p'+pn++;h('rect',{x,y,width:w,height:hh,rx:18},h('clipPath',{id},D));const g=h('g',{'clip-path':`url(#${id})`},s);h('rect',{x,y,width:w,height:hh,fill:gr(id+'b',[[0,a],[1,b]])},g);
+ if(rays){const cx=x+w/2,cy=y+hh*rays;for(let i=0;i<18;i++){const t=i/18*6.283,u=t+.17;h('path',{d:`M${cx},${cy}L${cx+2200*Math.cos(t)},${cy+2200*Math.sin(t)}L${cx+2200*Math.cos(u)},${cy+2200*Math.sin(u)}Z`,fill:'#fff',opacity:.07},g)}h('circle',{cx,cy,r:w*.42,fill:gr(id+'s',[[0,'#fff3c9',.75],[.5,'#ffd98a',.3],[1,'#ffd98a',0]],1)},g)}
+ if(floor){h('rect',{x,y:y+hh-floor,width:w,height:floor,fill:'#1c1030'},g);h('rect',{x,y:y+hh-floor,width:w,height:5,fill:'#ffd49a',opacity:.7},g)}return g}
+const sh=(g,x,y,r)=>h('ellipse',{cx:x,cy:y,rx:r,ry:r*.09,fill:'#000',opacity:.45},g);
+const clock=(g,x,y,k)=>{const q=h('g',{transform:`translate(${x},${y}) scale(${k}) rotate(-10)`},g);h('circle',{cx:-26,cy:-40,r:15,fill:'#d8ff5c'},q);h('circle',{cx:26,cy:-40,r:15,fill:'#d8ff5c'},q);h('circle',{r:48,fill:'#d8ff5c'},q);h('circle',{r:37,fill:'#fff'},q);h('path',{d:'M0,-24V0L15,10',stroke:'#24133f','stroke-width':7,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},q)};
+const I={
+kai:['KAI','The one who shows up','#ff7a1f','#ffb347',['LEAD: he is the viewer. Every story is his choice.','Ember on his chest = willpower. Dim, flicker, blaze.','Scripts: 5 AM, first day, day 100, starting again'],'hero','fired',[['tired','slump','5 AM'],['locked','idle','LOCKED IN'],['shout','yes','ONE MORE!'],['joy','yes','DAY 100']],['#2a3d73','#ff8f4a']],
+maya:['MAYA','The spark','#ff5a4d','#ff8d6b',['ENERGY: she pulls people off the couch.','Always moving. Ponytail and lightning bolt = momentum.','Scripts: "just start", habits, running, team wins'],'cheer','joy',[['fired','yes','LET\'S GO!'],['smirk','coach','TRY ME'],['locked','idle','FOCUSED'],['warm','idle','I GOT YOU']],['#0f8f93','#ffb36b']],
+dev:['COACH DEV','The voice of discipline','#1d7a55','#ffd23f',['TRUTH: he says the hard line, then smiles.','Whistle = the call to act. One blast changes the scene.','Scripts: tough love, rules, "motivation is a guest"'],'coach','proud',[['shout','idle','NO EXCUSES!'],['locked','idle','AGAIN.'],['warm','coach','PROUD OF YOU'],['fired','yes','THAT\'S IT!']],['#7a2f4f','#ffb04a']],
+leo:['LEO','The late starter','#7cc0ee','#ffb21f',['HEART: tired, funny, honest. He fails, then goes again.','Backpack = the load he carries. Loose tie = long day.','Scripts: office life, money stress, comeback, first win'],'yes','joy',[['worry','idle','CAN I?'],['tired','slump','LONG DAY'],['locked','idle','OKAY. AGAIN.'],['fired','yes','I DID IT!']],['#3b3f9e','#ff9f7a']],
+later:['LATER','The excuse','#8a5be0','#d8ff5c',['ENEMY: every "later" you ever said, alive and smiling.','Grows with excuses. Shrinks to a puff when you act.','Scripts: snooze, scrolling, "from Monday"'],'tempt','fired',[['smirk','tempt','"FIVE MORE MINUTES"'],['proud','idle','"FROM MONDAY"'],['joy','yes','HE IS WINNING'],['worry','slump','YOU GOT UP']],['#150a2b','#6a3fb5']]};
+if(who==='all'){const g=panel(0,0,W,H,'#33307a','#ff9a52',190,.5);
+ const L=[['later',800,905,1.02,'tempt','fired'],['leo',225,935,.79,'yes','joy'],['dev',1365,935,.83,'coach','proud'],['maya',1090,975,.82,'cheer','joy'],['kai',600,985,.88,'hero','fired']];
+ person(g,'later',{pose:'loom',ex:'fired',x:868,y:890,s:.9,rim:'#b48cff'}).setAttribute('opacity',.96);
+ L.slice(1).forEach(a=>{sh(g,a[1],a[2]-2,130);person(g,a[0],{x:a[1],y:a[2]-14,s:a[3],pose:a[4],ex:a[5]})});
+ [['LEO',225],['KAI',600],['MAYA',1090],['COACH DEV',1365]].forEach(a=>T(a[1],1062,a[0],46,'#fff','middle'));T(872,1062,'LATER',46,'#d8ff5c','middle')
+}else{const d=I[who];h('rect',{width:W,height:H,fill:'#150c26'},s);T(60,140,d[0],118,'#fff');T(64,204,d[1],46,d[3]);
+ const g=panel(60,250,740,1180,d[8][0],d[8][1],110,.42);if(who!=='later')sh(g,430,1376,220);person(g,who,{x:who==='cheer'?410:who==='maya'?405:430,y:1362,s:who==='maya'?1.02:who==='later'?1.05:1.05,pose:d[5],ex:d[6],rim:who==='later'?'#c9a4ff':'#ffe0ae'});if(who==='later')clock(g,170,470,1.25);
+ d[7].forEach((e,i)=>{const x=830+(i%2)*365,y=250+(i>>1)*597,w=345,hh=583,c=[['#ffcf5c','#ff9a3d'],['#ff8a78','#e0485a'],['#4fd0c0','#1f7fa0'],['#a88bff','#5a45c0']][i],q=panel(x,y,w,hh,...(who==='later'?[['#2a1650','#7a4fc4'],['#341a5e','#a05fd0'],['#1c0f38','#5b7a2f'],['#ffcf5c','#ff9a3d']][i]:c),0,i===2||i===3?.45:0),up=e[1]==='yes'||e[1]==='tempt';
+  const k=up?(who==='dev'?.69:e[1]==='tempt'?.6:.74):who==='later'&&e[0]==='worry'?.8:1.1;person(q,who,{pose:e[1],ex:e[0],x:x+w/2,y:up?y+75+(e[1]==='tempt'?1010:935)*k:y+290+800*k,s:k,ember:e[0]==='tired'?.25:1,rim:who==='later'?'#d9c2ff':'#fff2d0'});h('rect',{x,y:y+hh-130,width:w,height:130,fill:'url(#cg)'},q);T(x+w/2,y+hh-28,e[2],e[2].length>14?34:42,'#fff','middle')});
+ gr('cg',[[0,'#150c26',0],[.7,'#150c26',.88]]);
+ d[4].forEach((l,i)=>{h('rect',{x:62,y:1498+i*112,width:10,height:58,rx:5,fill:d[3]},s);T(98,1543+i*112,l,46,'#f3ecff')})}
+</script>
