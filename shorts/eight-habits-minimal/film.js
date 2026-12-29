@@ -40,7 +40,7 @@ function visitor(g,t){const a=out(sg(t,12.45,14.0)),L=S(t,16.6,18.5);
  goals();if(a>0&&L<1)moti(g,{x:L>0?lp(355,230,out(L)):lp(230,355,a),y:L>0?lp(FL+96,FL-2,L):lp(FL-2,FL+96,a),s:L>0?lp(.86,.36,L):lp(.36,.86,a),t:t*.75,walk:L>0?.7:1-sg(t,13.6,14.0),tip:1,case:1,hk:S(t,15.3,16.0),pose:'wave',ex:t<15.2?'joy':'smirk',op:Math.min(1,a*5)*(1-sg(L,.85,1))})}
 // ---------- Leo's arms: fixed bones, joints on springs, wrist and fingers follow through ----------
 // key: [time, shoulder angle, forearm angle, finger curl, upper-arm foreshortening]. 0 = straight down, + = away from the body, - = across it.
-const UA=150,FA=134,SHX=84,SHY=-655,LX=1060,LS=.9,LY=FL+12;
+const UA=150,FA=134,SHX=104,SHY=-651,LX=1060,LS=.9,LY=FL+12;
 const REST=[17,3,.5,1],FISTUP=[40,-112,1,.86];
 const KR=[[0,46,70,.12,1],[2.35,34,82,.04,1],[4.3,...REST],[6.5,35,-154,.8,.74],[9.95,...REST],[21.1,...FISTUP],[23.9,...REST],[26.35,...FISTUP],[29.5,60,88,.06,1],[32,...REST],[38.75,128,170,1,1]];
 const KL=[[0,...REST],[2.42,26,104,.04,1],[4.35,...REST],[13.0,46,164,.02,1],[15.35,...REST],[18.5,74,98,.06,1],[20.3,13,-3,.45,1],[21.15,26,-14,1,1],[25.75,24,-2,.5,1],[26.4,26,-14,1,1],[29.6,...REST],[38.83,128,170,1,1]];
