@@ -27,7 +27,7 @@ for i in range(5): put(tick(1100),15.9+2.9*(i+1)/5.99,.09,-.1)
 for i in range(6): put(step(),16.75+i*.29,.22-.02*i,-.3-.05*i)       # tiptoe away
 for i in range(11): put(step(),18.6+i*.19,.13,-.3)
 put(creak(.6),20.15,.15,-.5);put(thud(),20.88,.42,-.5)
-put(paper(),22.3,.22,-.1);put(paper(.6),25.02,.34,-.1);put(ding(784),25.5,.07)
+put(paper(),22.3,.22,-.1);put(tick(900),24.95,.12,-.1);put(paper(.7),25.02,.34,-.1);put(ding(784),25.6,.07);put(step(),27.08,.2,-.4)
 put(air(2.4),26.4,.12,.2)
 PEN=[523,587,659,784,880,988,1175]
 for i in range(7): a=30.5+i*.42;put(paper(.22),a-.45,.09,.3);put(pop(300+i*22),a,.12,.3);put(tick(620),a+1.3,.26,.3);put(ding(PEN[i],.9),a+1.32,.035,.3)

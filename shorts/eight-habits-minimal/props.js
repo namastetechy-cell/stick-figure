@@ -16,9 +16,9 @@ function moti(p,o){const t=o.t,g=h('g',{transform:`translate(${o.x},${o.y}) scal
  const X=typeof o.ex==='string'?EX[o.ex]:o.ex;face(gt(B,0,-292,1.32),'moti',X,'mf'+gid++);
  pa(B,'M0,-166L-54,-196V-138ZM0,-166L54,-196V-138Z','#d8232f');ci(B,0,-167,13,'#9c1420');
  const H=gt(B,-20,-520+f(3)*.4,.9,-12+f(2)*.4);pa(H,'M-92,6C-60,-14 60,-14 92,6C60,26 -60,26 -92,6Z','#2a1a4a');pa(H,'M-58,4L-66,-104C-30,-118 30,-118 66,-104L58,4C30,14 -30,14 -58,4Z','#3a2566');pa(H,'M-60,-22C-30,-12 30,-12 60,-22L58,4C30,14 -30,14 -58,4Z','#d8232f');
- const arm=(s,E,W,open)=>{const S0=[s*138,-262-bob];pa(q,limb(S0,E,W,[[0,18],[1,14]]),'#e8790f');const a=Math.atan2(W[1]-E[1],W[0]-E[0])*57.3-90;hand(q,W,a,open?'open':'fist',{skin:'#fff6e6',skinD:'#c9b79a'},.86,s>0)};
+ const arm=(s,E,W,open)=>{const S0=[s*138,-262-bob];pa(q,limb(S0,E,W,[[0,18],[1,14]]),'#e8790f');const a=Math.atan2(W[1]-E[1],W[0]-E[0])*57.3-90;handM(q,W,a,typeof open==='number'?open:open?.05:.95,{skin:'#fff6e6',skinD:'#c9b79a'},.86,s)};
  const wv=Math.sin(t*12)*22;
- if(o.pose==='wave'||o.pose==='enter')arm(1,[218,-330-bob],[246+wv,-440-bob],1);else if(o.pose==='shrug')arm(1,[210,-206-bob],[272,-290-bob],1);else if(o.pose==='hush')arm(1,[196,-190-bob],[70,-226-bob]);else arm(1,[208,-196-bob],[196,-130-bob]);
+ if(o.hk!=null){const k=o.hk,L2=(a,b)=>[lp(a[0],b[0],k)+Math.sin(k*Math.PI)*26,lp(a[1],b[1],k)];arm(1,L2([218,-330-bob],[196,-190-bob]),L2([246+wv*(1-k),-440-bob],[70,-226-bob]),lp(.05,.95,k))}else if(o.pose==='wave'||o.pose==='enter')arm(1,[218,-330-bob],[246+wv,-440-bob],1);else if(o.pose==='shrug')arm(1,[210,-206-bob],[272,-290-bob],1);else if(o.pose==='hush')arm(1,[196,-190-bob],[70,-226-bob]);else arm(1,[208,-196-bob],[196,-130-bob]);
  if(o.case){const c=gt(q,-206,-86-bob,.95,Math.sin(ph)*5*w);st(c,'M-26,-44V-66H26V-44','#4a2415',10);h('rect',{x:-88,y:-46,width:176,height:122,rx:16,fill:'#a8522a'},c);h('rect',{x:-88,y:4,width:176,height:10,fill:'#7c3719'},c);[-54,54].forEach(x=>{h('rect',{x:x-9,y:-46,width:18,height:122,fill:'#7c3719'},c);h('rect',{x:x-11,y:-4,width:22,height:24,rx:4,fill:'#ffd23f'},c)});pa(gt(c,0,-18,1,-8),'M-24,-13H24V13H-24Z','#fff6e6');arm(-1,[-200,-226-bob],[-206,-160-bob])}else if(o.pose==='shrug')arm(-1,[-210,-206-bob],[-272,-290-bob],1);else arm(-1,[-214,-206-bob],[-150,-150-bob]);
  return g}
 // ---------- goals with legs ----------
