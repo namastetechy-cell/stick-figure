@@ -1,5 +1,5 @@
 {
- "skill": "97be1c24.234704a6",
+ "skill": "97be1c24.251f885c",
  "harness": "1.1",
  "name": "Gullu Kharcha",
  "prompt": "A simple expense tracker widget for iPhone, for Indians, cute and Hinglish: I put in the amount and what it was spent on, that is all.",
@@ -21,7 +21,7 @@
   {
    "kind": "clock",
    "origin": "inferred",
-   "every": 360
+   "every": 1440
   }
  ]
 }
