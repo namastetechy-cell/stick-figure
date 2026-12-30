@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>Gullu kharcha tracker</title>
+<meta name="claude:search" content="A cosy Hinglish expense tracker for India, starring Gullu, a clay gullak that reacts to your spending. Log expenses in rupees in two taps, see how much is safe to spend today, split with friends over WhatsApp, track subscriptions, EMIs and SIPs, and earn streaks and badges. Budget app, kharcha diary, money tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff6f4,#22121d);--card:light-dark(#ffffff,#33202d);--ink:light-dark(#3a1b30,#ffeaf0);--soft:light-dark(#79566c,#cfa9bd);
+--line:light-dark(#f3dcdc,#4b3142);--hero:light-dark(#ffd873,#4b2844);--floor:light-dark(#ffbd6b,#381c33);--hot:light-dark(#c4265f,#ff8db0);--onhot:light-dark(#fff,#3a1226);
+--track:light-dark(#f8e4e2,#48303f);--good:light-dark(#1d7a4c,#7fdcaa);--bubble:light-dark(#fff,#fff1e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,.big,.amt,.brand{font-family:"Baloo 2",Nunito,sans-serif;font-weight:700;line-height:1.1}
+h2{font-size:23px}
+button,input,select{font:inherit;color:inherit}
+button,.btn{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;background:var(--track);font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink)}
+.main{background:var(--hot);color:var(--onhot)}
+button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input:not([type=checkbox],[type=radio]),select{width:100%;height:48px;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+label{display:block;font-size:14px;font-weight:800;color:var(--soft)}label>input,label>select{margin-top:4px;color:var(--ink);font-weight:700}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:44px;padding:0;background:none}
+/* hero */
+#hero{background:var(--hero);position:relative;overflow:hidden;padding:12px 18px 0}
+#hero::after{content:"";position:absolute;inset:auto 0 0;height:52px;background:var(--floor)}
+#hero>*{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:24px}
+.streak{font-weight:800;font-size:14px;margin-inline-start:auto;padding-inline-end:4px}
+.big{font-size:clamp(54px,17vw,84px);font-weight:800;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 172px;align-items:end;gap:4px;margin-top:8px}
+#bubble{background:var(--bubble);color:#3a1b30;border-radius:22px 22px 4px 22px;padding:12px 14px;font-weight:700;font-size:16px;line-height:1.3;align-self:center;margin-bottom:58px}
+#gullu{display:block;width:180px;height:180px;margin-bottom:8px}
+#gullu .pot{transform-origin:50% 95%;animation:br 3.6s ease-in-out infinite}@keyframes br{50%{transform:scale(1.02,.98)}}
+#gullu .coin{opacity:0}#gullu.drop .coin{animation:dr .7s ease-in}@keyframes dr{0%{opacity:1;transform:translateY(-40px)}80%{opacity:1;transform:translateY(26px)}100%{opacity:0;transform:translateY(34px)}}
+#setup{display:grid;gap:10px;margin-top:6px;max-width:420px}#setup .row{display:flex;gap:8px}
+#setup button{white-space:nowrap;flex:none}
+#quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#quick button{font-size:14px;padding:0}
+/* panes */
+main{padding:20px 16px 104px;max-width:660px;margin:0 auto;width:100%}
+section{display:none;gap:22px}section.on{display:grid}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:2px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav a{flex:1;display:grid;justify-items:center;gap:1px;color:var(--soft);text-decoration:none;font-weight:800;font-size:13px;padding:5px 0;border-radius:18px}
+nav a[aria-current]{background:var(--track);color:var(--hot)}
+.box{background:var(--card);border-radius:28px;padding:16px;display:grid;gap:12px}
+.money{display:flex;align-items:center;gap:6px;border-bottom:3px solid var(--line)}.money b{font:700 40px/1 "Baloo 2",sans-serif}
+.money input:not([type=checkbox]){border:0;background:none;height:62px;font:700 44px/1 "Baloo 2",sans-serif;padding:0;outline-offset:-2px}
+.money input::placeholder{color:var(--soft);opacity:.55}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{flex:1 1 52px;padding:0 6px}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cats button{flex-direction:column;gap:3px;height:74px;border-radius:20px;padding:4px 0;font-size:13px;letter-spacing:-.02em;background:var(--tint)}
+.tint{background:var(--tint);width:44px;height:44px;border-radius:15px;display:grid;place-items:center;flex:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.seg{display:flex;background:var(--track);border-radius:999px;padding:4px}.seg label{flex:1;color:var(--ink)}.seg input{position:absolute;opacity:0}
+.seg span{display:grid;place-items:center;height:40px;border-radius:999px;cursor:pointer;text-align:center}.seg input:checked+span{background:var(--card);color:var(--hot)}.seg input:focus-visible+span{outline:3px solid var(--hot)}
+li.r{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:2px solid var(--line)}li.r:last-child{border:0}
+li.r>div,button.r>span.t{flex:1}li b{display:block;overflow-wrap:anywhere}small{font-size:14px;color:var(--soft);font-weight:700}
+button.r{background:none;width:100%;border-radius:12px;padding:0;gap:12px;text-align:start;min-height:52px;font-weight:500}
+.amt{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{color:var(--soft);font-weight:700;padding:6px 0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bar{height:14px;border-radius:9px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--hot)}
+.days{display:flex;align-items:flex-end;gap:2px;height:130px}.days i{flex:1;background:var(--floor);border-radius:5px 5px 2px 2px;min-height:3px}.days i.now{background:var(--hot)}
+.ax{display:flex;justify-content:space-between}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;font-weight:800;color:var(--soft)}
+.week i{display:grid;place-items:center;aspect-ratio:1;max-height:52px;margin:0 auto 3px;width:100%;max-width:52px;border-radius:50%;background:var(--track);font-style:normal}.week i.y{background:var(--hero);color:var(--ink)}.week i.z{background:var(--good);color:var(--card)}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;text-align:center}.badges b{display:block;font-size:14px;line-height:1.2}.badges small{font-size:13px;line-height:1.2;display:block}
+.badges span{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 5px;border-radius:50% 50% 46% 46%;background:var(--track);color:var(--soft)}.badges .got span{background:var(--hero);color:var(--ink)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}.acts>*{min-height:44px;padding:0 14px;font-size:14px}
+details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;color:var(--hot)}
+.good{color:var(--good)}.bad{color:var(--hot)}
+dialog{border:0;border-radius:30px;background:var(--bg);color:var(--ink);width:min(440px,calc(100% - 24px));padding:20px}dialog::backdrop{background:#22101caa}
+dialog form{display:grid;gap:14px}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px;color:var(--ink)}.chk input{width:24px;height:24px;accent-color:var(--hot);margin:0}
+#toast{position:fixed;inset:auto 12px calc(84px + env(safe-area-inset-bottom,0px));margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:22px;padding:8px 8px 8px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;z-index:9}
+#toast button{background:none;color:inherit;text-decoration:underline}
+[hidden]{display:none!important}
+@media(max-width:899px){body:not([data-p=aaj]) #hero{display:none}}
+@media(max-width:359px){#quick{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(4,minmax(0,1fr))}.stage{grid-template-columns:minmax(0,1fr) 140px}#gullu{width:140px;height:140px}}
+@media(min-width:900px){body{display:grid;grid-template-columns:minmax(380px,42%) 1fr}#hero{height:100vh;position:sticky;top:0;padding:24px 36px 0;display:flex;flex-direction:column}#hero::after{height:22%}.stage{margin-top:auto;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);padding-bottom:6%}#gullu{width:100%;height:auto;max-height:48vh}#bubble{margin-bottom:45%;font-size:18px}
+nav{position:sticky;inset:0 auto auto 0;border:0;border-bottom:2px solid var(--line)}.right{height:100vh;overflow:auto}main{padding-bottom:40px}#toast{inset:auto 24px 24px auto;width:400px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body data-p="aaj">
+<header id="hero">
+  <div class="top"><h1 class="brand">Gullu</h1><span class="streak" id="streak"></span><button class="ib" id="gear" aria-label="Settings"><svg class="i"><use href="#s-gear"/></svg></button></div>
+  <div id="safe" hidden><p id="safeL" style="font-weight:800">Aaj itna uda sakte ho</p><p class="big" id="safeN"></p><p id="safeS" style="font-weight:700;margin-top:4px"></p></div>
+  <form id="setup" hidden><h2>Mahine ka budget kitna hai?</h2><div class="row"><input id="su-budget" inputmode="numeric" placeholder="₹ 15,000" aria-label="Mahine ka budget" autocomplete="off"><button class="main">Set karo</button></div><p><small style="color:inherit">Salary ya pocket money ki date settings mein badal sakte ho.</small></p></form>
+  <p id="wait" hidden style="font-weight:800;padding:20px 0">Khata khul raha hai…</p>
+  <div class="stage"><p id="bubble" aria-live="polite"></p>
+  <svg id="gullu" viewBox="0 0 200 200" role="img" aria-label="Gullu, mitti ka gullak">
+    <defs><clipPath id="cp"><path d="M100 42C150 42 184 76 184 118C184 160 150 186 100 186S16 160 16 118C16 76 50 42 100 42Z"/></clipPath><linearGradient id="g" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#f58b62"/><stop offset="1" stop-color="#dc5c45"/></linearGradient></defs>
+    <ellipse cx="104" cy="187" rx="84" ry="9" fill="#3a1b30" opacity=".22"/>
+    <g class="coin"><circle cx="100" cy="16" r="14" fill="#fff0a8" stroke="#c98a12" stroke-width="3"/><path d="M95 10h10M95 15h10M97 10c8 0 8 9 0 9l7 5" stroke="#9b6508" stroke-width="2" fill="none"/></g>
+    <g class="pot"><path d="M74 48c2-13 10-18 26-18s24 5 26 18z" fill="#dc5c45"/>
+    <path d="M100 42C150 42 184 76 184 118C184 160 150 186 100 186S16 160 16 118C16 76 50 42 100 42Z" fill="url(#g)"/>
+    <g clip-path="url(#cp)"><path d="M150 40C176 90 160 160 80 190H200V40Z" fill="#a93650" opacity=".25"/><path d="M34 96C40 72 58 58 76 54" stroke="#ffc3a0" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M10 156q15-13 30 0t30 0 30 0 30 0 30 0 30 0" fill="none" stroke="#fff1e0" stroke-width="4"/><g fill="#fff1e0"><circle cx="25" cy="164" r="3"/><circle cx="55" cy="164" r="3"/><circle cx="85" cy="164" r="3"/><circle cx="115" cy="164" r="3"/><circle cx="145" cy="164" r="3"/><circle cx="175" cy="164" r="3"/></g></g>
+    <rect x="78" y="51" width="44" height="8" rx="4" fill="#57203a"/>
+    <g id="face"></g></g>
+  </svg></div>
+</header>
+<div class="right">
+<nav aria-label="Pages"><a href="#aaj"><svg class="i"><use href="#s-plus"/></svg>Aaj</a><a href="#hisaab"><svg class="i"><use href="#s-bars"/></svg>Hisaab</a><a href="#dost"><svg class="i"><use href="#s-dost"/></svg>Dost</a><a href="#bills"><svg class="i"><use href="#s-bell"/></svg>Bills</a></nav>
+<main>
+<section id="p-aaj">
+  <form class="box" id="add"><div class="money"><b>₹</b><input id="amt" inputmode="decimal" placeholder="0" aria-label="Kitna kharcha hua" autocomplete="off"><button type="button" class="ib" id="clr" aria-label="Amount saaf karo"><svg class="i"><use href="#s-x"/></svg></button></div>
+    <div class="chips" id="quick"></div>
+    <input id="note" placeholder="Kis cheez pe? (optional)" aria-label="Note" maxlength="60" autocomplete="off">
+    <p style="font-weight:800">Category dabao, save ho jayega</p>
+    <div class="cats" id="cats"></div>
+    <details><summary>Date aur payment badlo</summary><div class="two"><label>Date (khali = aaj)<input type="date" id="when"></label><label>Kaise diya<select id="pay"><option>UPI</option><option>Cash</option><option>Card</option></select></label></div></details></form>
+  <div><div class="hd"><h2>Aaj ka kharcha</h2><span class="amt" id="todayT"></span></div><ul id="today"></ul><button id="nospend" style="margin-top:8px">Aaj zero kharcha</button></div>
+  <div class="box"><h2 id="stT"></h2><div class="week" id="week"></div></div>
+  <div><h2 style="margin-bottom:14px">Badges</h2><div class="badges" id="badges"></div></div>
+</section>
+<section id="p-hisaab">
+  <div class="hd"><button class="ib" id="prev" aria-label="Pichla mahina"><svg class="i"><use href="#s-left"/></svg></button><h2 id="cyT"></h2><button class="ib" id="next" aria-label="Agla mahina"><svg class="i"><use href="#s-right"/></svg></button></div>
+  <div class="box"><div class="hd"><span class="big" id="cyN" style="font-size:44px"></span><small id="cyS"></small></div><div class="bar" id="cyB"><i></i></div><div class="days" id="days" role="img"></div><div class="ax"><small id="ax1"></small><small id="axm"></small><small id="ax2"></small></div></div>
+  <div><h2>Paisa gaya kahan</h2><ul id="byCat"></ul></div>
+  <div style="display:grid;gap:10px"><h2>Saare kharche</h2><input id="find" type="search" placeholder="Dhundo: chai, metro, Zomato…" aria-label="Kharche dhundo"><ul id="all"></ul><button id="csv">Is mahine ka CSV copy karo</button></div>
+</section>
+<section id="p-dost">
+  <form class="box" id="split"><h2>Bill baanto</h2><div class="money"><b>₹</b><input id="sp-amt" inputmode="decimal" placeholder="0" aria-label="Total bill" autocomplete="off"></div>
+    <label>Dost ke naam (comma lagao)<input id="sp-who" placeholder="Aman, Riya" autocomplete="off" maxlength="200"></label><div class="two"><label>Kis baat ka<input id="sp-note" placeholder="Momos, Goa trip…" maxlength="60" autocomplete="off"></label><label>Category<select id="sp-cat"></select></label></div>
+    <div class="seg"><label><input type="radio" name="by" id="by-me" checked><span>Maine diya</span></label><label><input type="radio" name="by" id="by-them"><span>Dost ne diya</span></label></div>
+    <label class="chk"><input type="checkbox" id="sp-me" checked>Mera hissa bhi hai</label>
+    <p id="sp-out" class="good" style="font-weight:800"></p><button class="main">Baant do</button></form>
+  <div><div class="hd"><h2>Udhaar khata</h2><span id="netT" style="font-weight:800"></span></div><ul id="friends"></ul></div>
+</section>
+<section id="p-bills">
+  <div><h2>Aane wale bills</h2><p id="billS" class="empty"></p><ul id="billL"></ul></div>
+  <form class="box" id="bill"><h2>Naya bill</h2><div class="chips" id="billQ"></div><label>Naam<input id="b-name" placeholder="Netflix, bike EMI…" maxlength="40" autocomplete="off"></label>
+    <div class="two"><label>Amount (₹)<input id="b-amt" inputmode="decimal" autocomplete="off"></label><label>Agli date<input type="date" id="b-next"></label><label>Type<select id="b-type"><option>Subscription</option><option>EMI</option><option>SIP</option><option>Recharge</option><option>Rent</option><option>Aur kuch</option></select></label><label>Kitni baar<select id="b-cyc"><option value="m">Har mahine</option><option value="28">Har 28 din</option><option value="84">Har 84 din</option><option value="y">Har saal</option></select></label></div><button class="main">Bill add karo</button></form>
+</section>
+</main></div>
+<div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<dialog id="dEdit" aria-label="Kharcha badlo"><form><h2>Kharcha badlo</h2><div class="two"><label>Amount (₹)<input id="e-amt" inputmode="decimal"></label><label>Category<select id="e-cat"></select></label><label>Date<input type="date" id="e-day"></label><label>Kaise diya<select id="e-pay"><option>UPI</option><option>Cash</option><option>Card</option></select></label></div><label>Note<input id="e-note" maxlength="60"></label><button class="main">Save</button><div class="two"><button type="button" id="e-del">Delete</button><button type="button" class="close">Rehne do</button></div></form></dialog>
+<dialog id="dSet" aria-label="Settings"><form><h2>Settings</h2><label>Mahine ka budget (₹)<input id="s-budget" inputmode="numeric"></label><label>Salary / pocket money ki date<select id="s-day"></select></label><label class="chk"><input type="checkbox" id="s-roast">Gullu roast kare</label><p id="syncS"><small></small></p><button class="main">Save</button><button type="button" class="close">Rehne do</button></form></dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="syms"></defs></svg>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P={ // icon paths, 24 grid
+plus:'M12 5v14M5 12h14',bars:'M5 20v-6M12 20V5M19 20v-10',dost:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2.5 20c0-8 13-8 13 0M16 4.500a3.500 3.500 0 0 1 0 6.500M18.500 14c2 1 3 3 3 6',bell:'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',x:'M6 6l12 12M18 6L6 18',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',gear:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',
+khana:'M3 11h18a9 9 0 0 1-6 8.500H9A9 9 0 0 1 3 11M9 7c-1.500-1.500 1.500-2 0-4M14 7c-1.500-1.500 1.500-2 0-4',chai:'M5 9h11l-1.500 11h-8zM16 11h1.500a2.500 2.500 0 0 1 0 5H15M9 6c-1-1.300 1-1.700 0-3M13 6c-1-1.300 1-1.700 0-3',safar:'M3 17V12l3-6h9c3 0 5 3 6 7v4h-2M15 17H9M5 17H3M4 12h9V6M7 19.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4M17 19.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4',kirana:'M4 10h16l-2 10H6zM8 10l3-6M16 10l-3-6M10 14v3M14 14v3',shop:'M5 8h14l1 13H4zM8.500 11V7a3.500 3.500 0 0 1 7 0v4',phone:'M7 3h10v18H7zM11 18h2',ghar:'M4 11l8-7 8 7v9H4zM10 20v-5h4v5',masti:'M3 7h18v3.500a1.500 1.500 0 0 0 0 3V17H3v-3.500a1.500 1.500 0 0 0 0-3zM14 7v2M14 11v2M14 15v2',sehat:'M12 20S4 15 4 9.500C4 5 10 4 12 8c2-4 8-3 8 1.500C20 15 12 20 12 20M12 10v5M9.500 12.500h5',padhai:'M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1M12 6v14',aur:'M5 12h.01M12 12h.01M19 12h.01',
+fire:'M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2.500-5 .5 2 1.500 2.500 2 2.500C11 9 10 6 12 3',star:'M12 3.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L12 17l-5.300 3 1.100-6L3.400 9.800l6-.8z',crown:'M4 18L3 8l5 4 4-7 4 7 5-4-1 10z',hand:'M3 12l4-5 5 2 5-2 4 5-4 5-5 3-5-3zM9 13l3-4 4 4',leaf:'M5 19C4 9 10 4 20 4c0 10-5 16-13 13M5 19l7-8'};
+$('syms').innerHTML=Object.entries(P).map(([k,d])=>`<symbol id="s-${k}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`).join('');
+const ic=k=>`<svg class="i" aria-hidden="true"><use href="#s-${k}"/></svg>`;
+const CATS=[['khana','Khana',40],['chai','Chai',75],['safar','Safar',145],['kirana','Kirana',120],['shop','Shop',350],['phone','Recharge',230],['ghar','Ghar',55],['masti','Masti',310],['sehat','Sehat',15],['padhai','Padhai',255],['aur','Aur',0]];
+const cat=k=>CATS.find(c=>c[0]===k)||CATS[10],tint=c=>`--tint:light-dark(oklch(.9 ${c[2]?.075:.02} ${c[2]}),oklch(.42 ${c[2]?.075:.02} ${c[2]}))`;
+const tile=k=>`<span class="tint" style="${tint(cat(k))}">${ic(cat(k)[0])}</span>`;
+const nf2=new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),nf=new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}),rs=n=>(n<0?'-':'')+'₹'+(n%1?nf2:nf).format(Math.abs(n)),r2=n=>Math.round(n*100)/100;
+const num=v=>{const n=r2(parseFloat(String(v).replace(/[₹,\s]/g,'')));return n>0&&n<1e8?n:0};
+/* dates: all local */
+const pad=n=>String(n).padStart(2,'0'),ymd=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return ymd(d)},gap=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const clampDay=(y,m,day)=>ymd(new Date(y,m,Math.min(day,new Date(y,m+1,0).getDate())));
+const dl=s=>D(s).toLocaleDateString('en-IN',{day:'numeric',month:'short'}),nice=s=>s===ymd()?'Aaj':s===addD(ymd(),-1)?'Kal':dl(s);
+const cycle=(s,pay)=>{const d=D(s),y=d.getFullYear(),m=d.getMonth();let a=clampDay(y,m,pay);if(a>s)a=clampDay(y,m-1,pay);const q=D(a);return[a,clampDay(q.getFullYear(),q.getMonth()+1,pay)]};
+const step=b=>{const d=D(b.next);return b.cyc==='m'?clampDay(d.getFullYear(),d.getMonth()+1,b.day):b.cyc==='y'?clampDay(d.getFullYear()+1,d.getMonth(),b.day):addD(b.next,+b.cyc)};
+/* store: local cache + outbox, synced to the viewer's private db when there is one */
+const KEY='gullu-v1';let S={uid:null,items:{},pend:{}};try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.items)S=o}catch{}
+let col=null,sync='local',loading=!!(self.claude?.use)&&!S.items.meta,busy=false,off=0;
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+async function flush(){if(!col||busy)return;busy=true;try{for(let k;(k=Object.keys(S.pend)[0]);){const v=S.pend[k],r=col.doc(k);v?await r.set(v):await r.delete();if(S.pend[k]===v)delete S.pend[k];keep()}sync='db'}catch(e){sync='err'}busy=false}
+let undoSet=null,tt;
+function put(ch,msg){const inv=ch.map(([k])=>[k,S.items[k]||null]);for(const[k,v]of ch){if(v)S.items[k]=v;else delete S.items[k];S.pend[k]=v}keep();draw();flush();if(msg){undoSet=inv;say(msg,true)}}
+function say(m,u){$('toast').firstChild.textContent=m;$('toast').lastChild.hidden=!u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
+$('toast').lastChild.onclick=()=>{const u=undoSet;$('toast').hidden=true;if(u)put(u)};
+async function connect(){if(!self.claude?.use){loading=false;return draw()}
+ const t=setTimeout(()=>{loading=false;draw()},10000);
+ try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]),id=db&&user&&await user.id();if(!id)throw 0;
+  if(S.uid&&S.uid!==id)S={uid:id,items:{},pend:{}};
+  const c=db.collection('data/users/'+id);let first=true;
+  c.onSnapshot(q=>{if(q.metadata?.fromCache)return;const srv={};q.docs.forEach(d=>srv[d.id]={...d.data()});
+   if(first&&!S.uid&&srv.meta)delete S.pend.meta;S.uid=id;first=false;
+   for(const k in S.pend)if(S.pend[k])srv[k]=S.pend[k];else delete srv[k];
+   S.items=srv;keep();clearTimeout(t);loading=false;col=c;sync='db';draw();flush()},()=>{sync='err';loading=false;draw()});
+ }catch{clearTimeout(t);loading=false;draw()}}
+/* numbers */
+const all=k=>Object.values(S.items).filter(x=>x.kind===k),meta=()=>({budget:0,payday:1,roast:true,...S.items.meta}),sum=a=>r2(a.reduce((n,x)=>n+x.amt,0)),exps=()=>all('exp').sort((a,b)=>b.day.localeCompare(a.day)||b.at-a.at);
+function due(b,end){let n=0,q={...b};while(q.next<end&&n<40){n++;q.next=step(q)}return n*b.amt}
+function calc(){const m=meta(),t=ymd(),[a,z]=cycle(t,m.payday),ex=exps(),cy=ex.filter(e=>e.day>=a&&e.day<=t),tod=cy.filter(e=>e.day===t),spent=sum(cy),bills=r2(all('sub').reduce((n,b)=>n+due(b,z),0)),free=sum(tod.filter(e=>!e.sub)),left=gap(t,z);
+ const allow=(m.budget-(spent-free)-bills)/left;return{m,t,a,z,ex,cy,tod,spent,bills,left,free,allow,safe:Math.floor(allow-free),rem:r2(m.budget-spent-bills)}}
+function streak(){const d=new Set([...all('exp'),...all('zero')].map(x=>x.day));let s=ymd(),n=0;if(!d.has(s))s=addD(s,-1);while(d.has(s)){n++;s=addD(s,-1)}
+ let best=0,run=0,p='';for(const x of[...d].sort()){run=p&&addD(p,1)===x?run+1:1;best=Math.max(best,run);p=x}return{n,d,best}}
+function mood(c,st){const l=c.tod[0],h=new Date().getHours(),pick=a=>a[(l?[...l.id].reduce((n,x)=>n*31+x.charCodeAt(0)>>>0,7):D(c.t).getDate())%a.length],R=c.m.roast,inC=k=>c.cy.filter(e=>e.cat===k);
+ if(!c.m.budget)return['ok','Namaste! Main Gullu. Budget bata do, baaki main sambhal lunga.'];
+ if(c.rem<0)return['cry',R?pick(['Budget khatam, mahina baaki. Ab Maggi hi family hai.','Main toot gaya, bhai. Literally. Dekh crack.']):'Budget cross ho gaya. Koi na, ab se dheere chalte hain.'];
+ if(c.safe<0)return['sad',R?pick(['Aaj ka quota khatam. Wallet ko so jaane do.','Kal wale tum, aaj wale tum se bahut naraaz honge.','UPI PIN bhool jao, bas aaj ke liye.']):'Aaj ka limit thoda cross hua. Kal ka number adjust ho gaya hai.'];
+ if(S.items['z-'+c.t])return['wow',R?'Zero kharcha? Kaun ho tum, aur mera dost kahan hai?':'Zero kharcha din! Bahut badhiya.'];
+ if(l&&R){const sz=l.amt>c.allow*.6,n=c.tod.filter(e=>e.cat===l.cat).length,tot=sum(inC(l.cat));
+  if(l.cat==='chai'&&n>=3)return['side',`Aaj ki chai number ${n}. Khoon mein ab sirf adrak hai.`];
+  if(l.cat==='khana'&&h<5)return['side','Raat ke is time khana? Neend free thi, bhai.'];
+  if(l.cat==='khana'&&tot>c.m.budget*.2)return['side',`Khane pe ${rs(tot)} is mahine. Ghar pe bhi gas aati hai.`];
+  if(l.cat==='shop')return['side',pick(['Cart khali kiya ya account?','Almari bhari hai, phir bhi "kuch pehenne ko nahi hai".'])];
+  if(l.cat==='masti'&&sz)return['side','Weekend vibes, Monday ko tears.'];
+  if(sz)return['side',`${rs(l.amt)} ek jhatke mein? Main baith jaata hoon.`];
+  return['ok',pick(['Theek hai, itna chalta hai. Dekh raha hoon main.','Likh liya. Judge bhi kar liya, thoda sa.','Control mein ho. Shak ho raha hai mujhe.','Chalo, discipline toh dikha.'])]}
+ if(l)return['ok',pick(['Likh liya! Sab control mein hai.','Badhiya, hisaab saaf hai.'])];
+ if(h>=23||h<5)return['zz','Zzz… kharcha kal. Abhi so jao.'];
+ return['ok',st.n?(R?`${st.n} din ka streak hai. Aaj bhool gaye toh main rounga.`:`${st.n} din ka streak! Aaj ka bhi likh do.`):(R?'Aaj kuch nahi likha. Sach mein, ya chhupa rahe ho?':'Aaj ka pehla kharcha likho.')]}
+const eye=(x,p)=>`<circle cx="${x}" cy="108" r="12" fill="#fff"/><circle cx="${x+p}" cy="${p?108:110}" r="7" fill="#3a1b30"/><circle cx="${x+p-2}" cy="106" r="2.500" fill="#fff"/>`,ln=d=>`<path d="${d}" fill="none" stroke="#3a1b30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,mouthO='<path d="M86 126h28c0 20-28 20-28 0z" fill="#57203a"/><path d="M92 138c4-5 12-5 16 0-4 4-12 4-16 0z" fill="#ff8da0"/>';
+const FACE={ok:eye(68,0)+eye(132,0)+ln('M88 128q12 11 24 0'),wow:ln('M56 110q12-14 24 0M120 110q12-14 24 0')+mouthO,side:eye(68,5)+eye(132,5)+ln('M54 92l26 4M120 96l26-9M90 132h20'),sad:eye(68,0)+eye(132,0)+ln('M54 94l22-7M146 94l-22-7M88 135q12-11 24 0'),cry:eye(68,0)+eye(132,0)+ln('M54 94l22-7M146 94l-22-7M88 137q12-12 24 0')+'<path d="M56 122c-9 13-7 20 0 20s9-7 0-20M144 122c-9 13-7 20 0 20s9-7 0-20" fill="#8fdcff"/><path d="M128 44l-8 16 13 8-7 14" fill="none" stroke="#57203a" stroke-width="4" stroke-linejoin="round"/>',zz:ln('M56 108q12 10 24 0M120 108q12 10 24 0M94 131h12')};
+const cheeks='<ellipse cx="48" cy="126" rx="10" ry="6" fill="#ffb0a0"/><ellipse cx="152" cy="126" rx="10" ry="6" fill="#ff9d94"/>';
+/* views */
+const row=(e,d)=>`<li class="r"><button class="r" data-e="${esc(e.id)}">${tile(e.cat)}<span class="t"><b>${esc(e.note||cat(e.cat)[1])}</b><small>${d?nice(e.day)+' · ':''}${esc(e.note?cat(e.cat)[1]+' · ':'')}${esc(e.pay)}</small></span><span class="amt">${rs(e.amt)}</span></button></li>`;
+const none=t=>`<li class="empty">${t}</li>`;
+function draw(){const c=calc(),st=streak(),[md,tx]=mood(c,st);
+ $('wait').hidden=!loading;$('safe').hidden=loading||!c.m.budget;$('setup').hidden=loading||!!c.m.budget;
+ $('safeL').textContent=c.safe<0?'Aaj limit se upar':'Aaj itna uda sakte ho';$('safeN').textContent=rs(Math.abs(c.safe));$('safeS').textContent=c.rem<0?`Budget se ${rs(-c.rem)} zyada, ${c.left} din baaki`:`${rs(c.rem)} bacha, ${c.left} din baaki${c.bills?`. Bills ke ${rs(c.bills)} alag rakhe.`:''}`;
+ $('streak').textContent=st.n?st.n+' din streak':'';$('bubble').textContent=loading?'Ek second…':tx;$('face').innerHTML=cheeks+FACE[loading?'zz':md];
+ $('todayT').textContent=c.tod.length?rs(sum(c.tod)):'';$('today').innerHTML=c.tod.map(e=>row(e)).join('')||none(S.items['z-'+c.t]?'Zero kharcha din. Gullu khush hai.':'Abhi tak kuch nahi. Upar amount daalo.');$('nospend').hidden=!!(c.tod.length||S.items['z-'+c.t]);
+ $('stT').textContent=st.n?`${st.n} din se roz hisaab`:'Aaj likho, streak shuru karo';
+ $('week').innerHTML=[6,5,4,3,2,1,0].map(n=>{const d=addD(c.t,-n),z=S.items['z-'+d],y=st.d.has(d);return`<div><i class="${z?'z':y?'y':''}" role="img" aria-label="${dl(d)}: ${z?'zero kharcha':y?'likha':'khali'}">${z?'₹0':y?ic('fire'):''}</i>${D(d).toLocaleDateString('en-IN',{weekday:'short'})}</div>`}).join('');
+ const pc=cycle(addD(c.a,-1),c.m.payday),pe=c.ex.filter(e=>e.day>=pc[0]&&e.day<pc[1]),zs=all('zero').length;
+ $('badges').innerHTML=[['plus','Pehla kadam','Pehla kharcha likho',c.ex.length],['fire','Hafta pakka','7 din ka streak',st.best>=7],['star','Mahina master','30 din ka streak',st.best>=30],['leaf','Kanjoos cutie',`Zero din: ${Math.min(zs,3)} / 3`,zs>=3],['hand','Hisaab barabar','Ek udhaar settle karo',all('split').some(s=>s.done)],['crown','Budget ka boss','Pichla mahina budget mein',c.m.budget&&new Set(pe.map(e=>e.day)).size>=10&&sum(pe)<=c.m.budget]].map(b=>`<div class="${b[3]?'got':''}"><span>${ic(b[0])}</span><b>${b[1]}</b><small>${b[3]?'Mil gaya!':b[2]}</small></div>`).join('');
+ drawMonth(c);drawDost();drawBills(c)}
+let view=[];
+function drawMonth(c){let[a,z]=[c.a,c.z];for(let i=0;i<off;i++)[a,z]=cycle(addD(a,-1),c.m.payday);
+ view=c.ex.filter(e=>e.day>=a&&e.day<z);const T=sum(view),n=gap(a,z),by={};view.forEach(e=>by[e.day]=(by[e.day]||0)+e.amt);const mx=Math.max(1,...Object.values(by));
+ $('next').disabled=!off;$('next').style.opacity=off?1:.3;$('cyT').textContent=`${dl(a)} se ${dl(addD(z,-1))}`;$('cyN').textContent=rs(T);$('cyS').textContent=c.m.budget?`${rs(c.m.budget)} mein se`:'';$('cyB').hidden=!c.m.budget;$('cyB').firstChild.style.width=Math.min(100,T/(c.m.budget||1)*100)+'%';
+ $('days').innerHTML=Array.from({length:n},(_,i)=>{const d=addD(a,i);return`<i class="${d===c.t?'now':''}" style="height:${(by[d]||0)/mx*100}%" title="${dl(d)}: ${rs(r2(by[d]||0))}"></i>`}).join('');$('days').setAttribute('aria-label','Roz ka kharcha, total '+rs(T));
+ $('ax1').textContent=dl(a);$('ax2').textContent=dl(addD(z,-1));$('axm').textContent=view.length?'Sabse zyada '+rs(r2(mx)):'';
+ $('byCat').innerHTML=CATS.map(k=>[k,sum(view.filter(e=>e.cat===k[0]))]).filter(x=>x[1]).sort((p,q)=>q[1]-p[1]).map(([k,v])=>`<li class="r">${tile(k[0])}<div><div class="hd"><b>${k[1]}</b><span class="amt">${rs(v)}</span></div><div class="bar"><i style="width:${v/T*100}%"></i></div></div></li>`).join('')||none('Is mahine kuch nahi likha.');drawAll()}
+function drawAll(){const q=$('find').value.trim().toLowerCase(),l=view.filter(e=>!q||(e.note+' '+cat(e.cat)[1]+' '+e.pay+' '+e.amt).toLowerCase().includes(q));$('all').innerHTML=l.map(e=>row(e,1)).join('')||none(q?'Kuch nahi mila.':'Khali hai.')}
+function drawDost(){const g={};all('split').filter(s=>!s.done).sort((a,b)=>b.at-a.at).forEach(s=>(g[s.who.toLowerCase()]??=[]).push(s));const L=Object.values(g).map(l=>[l[0].who,sum(l),l]).sort((a,b)=>b[1]-a[1]),net=r2(L.reduce((n,x)=>n+x[1],0)),R=meta().roast;
+ $('netT').textContent=L.length?(net>=0?`${rs(net)} aane hain`:`${rs(-net)} dene hain`):'';$('netT').className=net>=0?'good':'bad';
+ $('friends').innerHTML=L.map(([w,n,l])=>{const what=[...new Set(l.map(s=>s.note).filter(Boolean))].slice(0,3).join(', '),msg=`Oye ${w}! ${what?what+' ke ':''}${rs(n)} pending hain. ${R?'UPI kar de na, mera gullak ro raha hai.':'Jab time mile UPI kar dena.'}`;
+  return`<li class="r" style="flex-wrap:wrap"><div><b>${esc(w)}</b><small>${n>0?'Tumhe dega':n<0?'Tum doge':'Barabar'}</small></div><span class="amt ${n>=0?'good':'bad'}">${rs(Math.abs(n))}</span><div class="acts" style="flex:1 0 100%">${n>0?`<a class="btn main" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">WhatsApp pe yaad dilao</a><button data-copy="${esc(msg)}">Copy</button>`:''}<button data-settle="${esc(w.toLowerCase())}">Settle ho gaya</button></div>
+  <details style="flex:1 0 100%"><summary>Poora hisaab (${l.length})</summary><ul>${l.map(s=>`<li class="r"><div><b>${esc(s.note||'Bill')}</b><small>${nice(s.day)}</small></div><span class="amt">${rs(s.amt)}</span><button class="ib" data-del="${esc(s.id)}" aria-label="Hatao: ${esc(s.note||'Bill')}">${ic('x')}</button></li>`).join('')}</ul></details></li>`}).join('')||none('Koi udhaar nahi. Dosti safe hai.')}
+const BI={Subscription:'masti',EMI:'aur',SIP:'aur',Recharge:'phone',Rent:'ghar'};
+function drawBills(c){const l=all('sub').sort((a,b)=>a.next.localeCompare(b.next));$('billS').textContent=l.length?(c.bills?`${dl(c.z)} se pehle ${rs(c.bills)} jaane wale hain.`:`${dl(c.z)} tak koi bill baaki nahi.`):'Netflix, recharge, EMI, SIP: ek baar daal do, Gullu yaad rakhega.';
+ $('billL').innerHTML=l.map(b=>{const g=gap(c.t,b.next),w=g<0?`${-g} din late`:g===0?'Aaj hi dena hai':g===1?'Kal dena hai':`${g} din mein, ${dl(b.next)}`;return`<li class="r" style="flex-wrap:wrap">${tile(BI[b.type]||'aur')}<div><b>${esc(b.name)}</b><small class="${g<=3?'bad':''}">${w}</small></div><span class="amt">${rs(b.amt)}</span><div class="acts" style="flex:1 0 100%"><button class="${g<=3?'main':''}" data-paid="${esc(b.id)}">De diya</button><button data-del="${esc(b.id)}">Hatao</button></div></li>`}).join('')}
+/* actions */
+const last=()=>{try{return localStorage.getItem('gullu-pay')||'UPI'}catch{return'UPI'}};$('pay').value=last();$('pay').onchange=e=>{try{localStorage.setItem('gullu-pay',e.target.value)}catch{}};
+$('quick').innerHTML=[10,20,50,100,200,500].map(n=>`<button type="button" data-q="${n}">+${n}</button>`).join('');
+$('cats').innerHTML=CATS.slice(0,10).map(c=>`<button type="button" data-c="${c[0]}" style="${tint(c)}">${ic(c[0])}${c[1]}</button>`).join('')+`<button type="button" data-c="aur" style="grid-column:1/-1;height:44px;flex-direction:row;${tint(CATS[10])}">Aur kuch</button>`;
+$('sp-cat').innerHTML=$('e-cat').innerHTML=CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');$('s-day').innerHTML=Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1} tareekh</option>`).join('');
+$('add').onsubmit=e=>{e.preventDefault();say(num($('amt').value)?'Ab category dabao.':'Pehle amount daalo.')};
+$('quick').onclick=e=>{const q=e.target.dataset.q;if(q)$('amt').value=r2(num($('amt').value)+ +q)};$('clr').onclick=()=>{$('amt').value='';$('amt').focus()};
+$('cats').onclick=e=>{const k=e.target.closest('[data-c]')?.dataset.c;if(!k)return;const amt=num($('amt').value),t=ymd(),day=$('when').value||t;if(!amt){say('Pehle amount daalo.');return $('amt').focus()}if(day>t)return say('Future ka kharcha abhi nahi.');
+ const x={id:'e-'+uid(),kind:'exp',amt,cat:k,note:$('note').value.trim(),pay:$('pay').value,day,at:Date.now()},ch=[[x.id,x]];if(S.items['z-'+day])ch.push(['z-'+day,null]);
+ $('amt').value=$('note').value=$('when').value='';document.activeElement?.blur();put(ch,`${rs(amt)} ${cat(k)[1]} mein likha`);const g=$('gullu');g.classList.remove('drop');void g.getBoundingClientRect();g.classList.add('drop')};
+$('nospend').onclick=()=>{const d=ymd();put([['z-'+d,{id:'z-'+d,kind:'zero',day:d}]],'Zero kharcha din!')};
+$('setup').onsubmit=e=>{e.preventDefault();const b=num($('su-budget').value);if(!b)return say('Budget number mein likho, jaise 15000.');put([['meta',{...meta(),id:'meta',kind:'meta',budget:b}]],'Budget set!')};
+$('gear').onclick=()=>{const m=meta();$('s-budget').value=m.budget||'';$('s-day').value=m.payday;$('s-roast').checked=m.roast;$('syncS').firstChild.textContent=sync==='db'?'Sync on hai. Same Claude account se kisi bhi phone pe yahi khata khulega. Sirf tum dekh sakte ho.':sync==='err'?'Sync ruk gaya. Is phone pe saved hai, wapas try hoga.':'Abhi sirf is phone ke browser mein saved hai.';$('dSet').showModal()};
+$('dSet').firstChild.onsubmit=e=>{e.preventDefault();const b=num($('s-budget').value);if(!b)return $('s-budget').focus();$('dSet').close();off=0;put([['meta',{id:'meta',kind:'meta',budget:b,payday:+$('s-day').value,roast:$('s-roast').checked}]],'Settings save ho gayi')};
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+let ed=null;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.e){ed=S.items[d.e];if(!ed)return;$('e-amt').value=ed.amt;$('e-cat').value=ed.cat;$('e-day').value=ed.day;$('e-pay').value=ed.pay;$('e-note').value=ed.note;$('dEdit').showModal()}
+ if(d.del)put([[d.del,null]],'Hata diya');
+ if(d.settle)put(all('split').filter(s=>!s.done&&s.who.toLowerCase()===d.settle).map(s=>[s.id,{...s,done:true}]),'Hisaab barabar!');
+ if(d.copy)navigator.clipboard.writeText(d.copy).then(()=>say('Message copy ho gaya'),()=>say('Copy nahi hua, WhatsApp button try karo.'));
+ if(d.paid){const s=S.items[d.paid],t=ymd(),x={id:'e-'+uid(),kind:'exp',amt:s.amt,cat:BI[s.type]||'aur',note:s.name,pay:$('pay').value,day:t,at:Date.now(),sub:s.id};put([[x.id,x],[s.id,{...s,next:step(s)}],...(S.items['z-'+t]?[['z-'+t,null]]:[])],`${s.name} de diya`)}});
+$('dEdit').firstChild.onsubmit=e=>{e.preventDefault();const amt=num($('e-amt').value),day=$('e-day').value;if(!amt)return $('e-amt').focus();if(!day||day>ymd())return $('e-day').focus();$('dEdit').close();put([[ed.id,{...ed,amt,day,cat:$('e-cat').value,pay:$('e-pay').value,note:$('e-note').value.trim()}],...(S.items['z-'+day]?[['z-'+day,null]]:[])],'Badal diya')};
+$('e-del').onclick=()=>{$('dEdit').close();put([[ed.id,null]],'Delete ho gaya')};
+$('prev').onclick=()=>{off++;drawMonth(calc())};$('next').onclick=()=>{off=Math.max(0,off-1);drawMonth(calc())};$('find').oninput=drawAll;
+$('csv').onclick=()=>{const q=s=>'"'+String(s).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';navigator.clipboard.writeText(['Date,Category,Note,Payment,Amount',...view.map(e=>[e.day,cat(e.cat)[1],q(e.note),e.pay,e.amt].join(','))].join('\n')).then(()=>say('CSV copy ho gaya, Sheets mein paste karo'),()=>say('Copy nahi hua.'))};
+const sp=()=>{const T=num($('sp-amt').value),seen={},w=$('sp-who').value.split(',').map(s=>s.trim()).filter(s=>s&&!seen[s.toLowerCase()]&&(seen[s.toLowerCase()]=1)),me=$('by-me').checked,inn=$('sp-me').checked||!me,n=me?w.length+(inn?1:0):w.length+1,each=T&&w.length?Math.floor(T/n*100)/100:0;return{T,w,me,inn,each,mine:me?(inn?r2(T-each*w.length):0):each}};
+$('split').oninput=()=>{const s=sp();$('sp-me').parentNode.hidden=!s.me;$('sp-out').textContent=!s.each?'':s.me?`Har dost ${rs(s.each)} dega${s.mine?`, tumhara ${rs(s.mine)}`:''}`:s.w.length>1?'Dost ne diya ho toh sirf uska naam likho.':`Tum ${s.w[0]} ko ${rs(s.each)} doge`};
+$('split').onsubmit=e=>{e.preventDefault();const s=sp(),note=$('sp-note').value.trim(),at=Date.now(),day=ymd();if(!s.T)return say('Total bill daalo.');if(!s.w.length)return say('Dost ka naam likho.');if(!s.me&&s.w.length>1)return say('Jisne pay kiya, sirf uska naam likho.');
+ const ch=s.w.map(who=>{const i='s-'+uid();return[i,{id:i,kind:'split',who,amt:s.me?s.each:-s.each,note,day,at,done:false}]});if(s.mine){const i='e-'+uid();ch.push([i,{id:i,kind:'exp',amt:s.mine,cat:$('sp-cat').value,note:note||'Split bill',pay:$('pay').value,day,at}]);if(S.items['z-'+day])ch.push(['z-'+day,null])}
+ e.target.reset();$('split').oninput();put(ch,s.mine?`Baant diya. Tumhara ${rs(s.mine)} kharche mein.`:'Baant diya')};
+const BQ=[['Netflix','Subscription','m'],['Spotify','Subscription','m'],['Recharge','Recharge','28'],['SIP','SIP','m'],['Rent','Rent','m'],['EMI','EMI','m']];$('billQ').innerHTML=BQ.map((b,i)=>`<button type="button" data-b="${i}" style="flex-basis:30%">${b[0]}</button>`).join('');
+$('billQ').onclick=e=>{const b=BQ[e.target.dataset.b];if(b){$('b-name').value=b[0];$('b-type').value=b[1];$('b-cyc').value=b[2];$('b-amt').focus()}};
+$('bill').onsubmit=e=>{e.preventDefault();const name=$('b-name').value.trim(),amt=num($('b-amt').value),next=$('b-next').value;if(!name||!amt||!next)return say('Naam, amount aur date teeno chahiye.');const i='b-'+uid(),b={id:i,kind:'sub',name,amt,next,day:D(next).getDate(),type:$('b-type').value,cyc:$('b-cyc').value};e.target.reset();put([[i,b]],name+' add ho gaya')};
+function go(){let p=location.hash.slice(1);if(!$('p-'+p))p='aaj';document.body.dataset.p=p;document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',go);go();draw();connect();
+let seen=ymd();document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();flush()}});addEventListener('online',flush);setInterval(()=>{if(ymd()!==seen){seen=ymd();draw()}},60000);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
