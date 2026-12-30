@@ -1,1 +1,27 @@
-{"skill": "97be1c24.3de911f3", "harness": "1.1", "name": "Gullu Kharcha", "prompt": "Create an expense tracker widget for Indians, especially Gen Z friendly. Cute and cosy, Hinglish with roasts, safe to spend today, streaks and badges. For iPhone first, a real widget.", "look": {"level": 4, "style": "Gullu the gullak", "idea": "How much I can still spend today", "hero": "Rupees left for today, beside a clay pot with a face", "archetype": "level", "palette": "butter yellow, terracotta, plum", "type": "rounded, value 34"}, "hosts": [], "location": false, "settings": [], "input": true, "connector": null, "updates": [{"kind": "clock", "origin": "inferred", "every": 360}]}
+{
+ "skill": "97be1c24.234704a6",
+ "harness": "1.1",
+ "name": "Gullu Kharcha",
+ "prompt": "A simple expense tracker widget for iPhone, for Indians, cute and Hinglish: I put in the amount and what it was spent on, that is all.",
+ "look": {
+  "level": 4,
+  "style": "Gullu the gullak",
+  "idea": "Type the amount, tap what it was for",
+  "hero": "The amount being typed",
+  "archetype": "tiles",
+  "palette": "butter yellow, terracotta, plum",
+  "type": "rounded, amount 34"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "input": true,
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 360
+  }
+ ]
+}
